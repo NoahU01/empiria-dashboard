@@ -120,7 +120,7 @@
       '<p class="la-geprueft">Postfach zuletzt geprüft: ' + esc(datum(geprueft, true)) + " · stündlich</p></div>";
     var gruppe = null;
     var zeilen = liste.map(function (z) {
-      var g = z.auswahl === "raus" ? "Aussortiert" : golf(z) ? "Golf-Hybride und Cupra Leon" : "Weitere Fahrzeuge", kopfzeile = "";
+      var g = z.auswahl === "raus" ? "Aussortiert" : golf(z) ? "Golf-Hybride" : "Weitere Fahrzeuge", kopfzeile = "";
       if (g !== gruppe) { gruppe = g; kopfzeile = '<tr class="la-gruppe-zeile"><td colspan="8">' + esc(g) + "</td></tr>"; }
       var b = bestes(z), fehlt = pflichtFehlt(z);
       // je Art (Leasing, 3-Wege) das günstigste Angebot: Kosten der GmbH je Monat (bei 3-Wege inkl. Anzahlung, Vorsteuer, Umsatzsteuer auf die Schlussrate)
@@ -144,13 +144,13 @@
         return '<span class="la-angebot la-pv' + (x.p != null && x.p === min ? " la-best" : "") + '">' + (x.p != null ? "<b>" + euro(x.p) + "</b> " : '<span class="la-leer">Liste fehlt</span> ') + x.k + "</span>";
       }).join("");
       return kopfzeile + '<tr class="la-z la-z--' + esc(z.auswahl) + '">' +
-        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a><small class="la-unter">' + ezText(z) + " · " + fz(z.km_stand) + " km" + (z.preis_inserat ? " · " + euro(z.preis_inserat) : "") + '</small><small class="la-unter la-nur-mittel">' + esc(z.haendler) + ", " + esc(z.ort) + '</small><span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
+        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a><small class="la-unter">' + [ezText(z), z.km_stand != null ? fz(z.km_stand) + " km" : "", z.preis_inserat ? euro(z.preis_inserat) : ""].filter(Boolean).join(" · ") + '</small><small class="la-unter la-nur-mittel">' + [z.haendler, z.ort].filter(Boolean).map(esc).join(", ") + '</small><span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
         '<td class="la-bildzelle">' + (z.bild_url ? '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '" tabindex="-1"><img src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy"></a>' : "") + "</td>" +
         '<td class="la-mehr la-breit">' + esc(z.haendler) + '<small class="la-unter">' + esc(z.ort) + (z.fahrzeit ? " · " + esc(z.fahrzeit) : "") + "</small></td>" +
         '<td class="la-stand">' + standChip(z) + '<span class="la-nur-mobil">' + auswahlChip(z) + "</span></td>" +
         '<td class="la-mittel">' + ang + "</td>" +
         "<td>" + privat + '<small class="la-unter">' + esc(z.antrieb === "E" ? "0,25\u00a0%" : z.versteuerung && /Bescheinigung/.test(z.versteuerung) ? "0,5\u00a0% mit Bescheinigung" : "0,5\u00a0%") + (z.blp_brutto && /geschätzt/.test(z.blp_quelle || "") ? " · Liste geschätzt" : "") + "</small></td>" +
-        '<td class="la-mehr la-breit">' + (fehlt.length ? '<span class="la-fehlt">' + esc(fehlt.join(", ")) + " nicht aufgeführt</span>" : "✓ alle") + "</td>" +
+        '<td class="la-mehr la-breit">' + (!Object.keys(z.pflicht || {}).length ? '<span class="la-leer">noch offen</span>' : fehlt.length ? '<span class="la-fehlt">' + esc(fehlt.join(", ")) + " nicht aufgeführt</span>" : "✓ alle") + "</td>" +
         '<td class="la-mehr">' + auswahlChip(z) + "</td></tr>";
     }).join("");
     uebersicht.innerHTML = kopf +
