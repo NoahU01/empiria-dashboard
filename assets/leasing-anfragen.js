@@ -100,7 +100,7 @@
   function zeichneUebersicht(alle) {
     // Vergleichszeile „Unser ID.3 heute“ (art 'bestand') steht getrennt oben und zählt nicht zu den Anfragen
     var bestand = alle.filter(function (z) { return z.art === "bestand"; });
-    var liste = alle.filter(function (z) { return z.art !== "bestand"; });
+    var liste = alle.filter(function (z) { return z.art === "anfrage"; });  // „entfernt“ (z. B. EZ vor 2023, Daniel 30.11.2026) bleibt in der Datenbank, erscheint aber nicht
     if (!liste.length) { uebersicht.innerHTML = '<p class="lf-unter">Noch keine Anfragen.</p>'; return; }
     var n = function (f) { return liste.filter(f).length; };
     var geprueft = liste.reduce(function (m, z) { return z.geprueft_am && (!m || z.geprueft_am > m) ? z.geprueft_am : m; }, null);
