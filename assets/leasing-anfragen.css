@@ -132,3 +132,5 @@
 }
 .vg-zwischen { padding: var(--s4) 0 var(--s1); border-bottom: 1px solid var(--linie); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 .vg-privat { font-weight: 600; }
+.la-privatleasing { display: block; width: fit-content; margin: 4px 0 2px; padding: 1px 8px; border-radius: 999px; background: var(--hl); color: #1a1817; font-size: var(--fs-xs); font-weight: 600; }
+.la-privatleasing--kopf { display: inline-block; margin: 0; vertical-align: middle; }

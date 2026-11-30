@@ -41,6 +41,8 @@
   }
   function rechne(z, a) {
     var f = firmaMonat(a); if (f == null) return null;
+    // Privatleasing (Daniel, 30.11.2026, Golf R-Line ohne Stecker): Rate, Überführung und Benzin zahlt ihr privat und brutto; in der GmbH bleibt nichts, keine Versteuerung
+    if (z.privatleasing) { var eb = (energie(z) || 0) * 1.19; return { firma: null, monat: null, energie: eb, privatleasing: true, steuer: 0, privat: f * 1.19 + eb }; }
     var en = energie(z), firma = f + (en || 0);
     var r = { firma: firma, energie: en, monat: f };
     if (z.blp_brutto) { r.blp = Math.floor(z.blp_brutto / 100) * 100; r.steuer = r.blp * satz(z) * A.steuersatz; r.privat = firma * A.anteil_privat_firmenkosten + r.steuer; }
@@ -141,6 +143,7 @@
         var x = jeArt[k];
         return '<span class="la-angebot"><b>' + euro(x.w) + "</b> " + k + " · " + (x.a.laufzeit || "?") + "\u00a0Mon." + (x.a.quelle === "Händlerangebot" ? "" : " · laut Inserat") + "</span>";
       }).join("") || '<span class="la-leer">offen</span>';
+      if (z.privatleasing) ang = '<span class="la-leer">–</span><small class="la-unter">keine Kosten in der GmbH</small>';
       // je Variante die Kosten aus privater Sicht – auf gleicher Höhe wie „Monatlich netto“; die günstigere fett
       var arten = reihe;
       var pw = arten.map(function (k) { var r = rechne(z, jeArt[k].a); return { k: k, p: r && r.privat != null ? r.privat : null }; });
@@ -149,12 +152,12 @@
         return '<span class="la-angebot la-pv' + (x.p != null && x.p === min ? " la-best" : "") + '">' + (x.p != null ? "<b>" + euro(x.p) + "</b> " : '<span class="la-leer">Liste fehlt</span> ') + x.k + "</span>";
       }).join("");
       return kopfzeile + '<tr class="la-z la-z--' + esc(z.auswahl) + '">' +
-        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a><small class="la-unter">' + [ezText(z), z.km_stand != null ? fz(z.km_stand) + " km" : "", z.preis_inserat ? euro(z.preis_inserat) : ""].filter(Boolean).join(" · ") + '</small><small class="la-unter la-nur-mittel">' + [z.haendler, z.ort].filter(Boolean).map(esc).join(", ") + '</small><span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
+        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a>' + (z.privatleasing ? '<small class="la-privatleasing">Privatleasing</small>' : "") + '<small class="la-unter">' + [ezText(z), z.km_stand != null ? fz(z.km_stand) + " km" : "", z.preis_inserat ? euro(z.preis_inserat) : ""].filter(Boolean).join(" · ") + '</small><small class="la-unter la-nur-mittel">' + [z.haendler, z.ort].filter(Boolean).map(esc).join(", ") + '</small><span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
         '<td class="la-bildzelle">' + (z.bild_url ? '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '" tabindex="-1"><img src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy"></a>' : "") + "</td>" +
         '<td class="la-mehr la-breit">' + esc(z.haendler) + '<small class="la-unter">' + esc(z.ort) + (z.fahrzeit ? " · " + esc(z.fahrzeit) : "") + "</small></td>" +
         '<td class="la-stand">' + standChip(z) + '<span class="la-nur-mobil">' + auswahlChip(z) + "</span></td>" +
         '<td class="la-mittel">' + ang + "</td>" +
-        "<td>" + privat + '<small class="la-unter">' + esc(z.antrieb === "E" ? "0,25\u00a0%" : z.versteuerung && /Bescheinigung/.test(z.versteuerung) ? "0,5\u00a0% mit Bescheinigung" : "0,5\u00a0%") + (z.blp_brutto && /geschätzt/.test(z.blp_quelle || "") ? " · Liste geschätzt" : "") + "</small></td>" +
+        "<td>" + privat + '<small class="la-unter">' + (z.privatleasing ? "brutto mit Benzin, keine Versteuerung" : esc(z.antrieb === "E" ? "0,25\u00a0%" : z.versteuerung && /Bescheinigung/.test(z.versteuerung) ? "0,5\u00a0% mit Bescheinigung" : "0,5\u00a0%") + (z.blp_brutto && /geschätzt/.test(z.blp_quelle || "") ? " · Liste geschätzt" : "")) + "</small></td>" +
         '<td class="la-mehr la-breit">' + (!Object.keys(z.pflicht || {}).length ? '<span class="la-leer">noch offen</span>' : fehlt.length ? '<span class="la-fehlt">' + esc(fehlt.join(", ")) + " nicht aufgeführt</span>" : "✓ alle") + "</td>" +
         '<td class="la-mehr">' + auswahlChip(z) + "</td></tr>";
     }).join("");
@@ -204,14 +207,15 @@
       zeilen.map(function (x, i) {
         var z = x.z, a = x.a;
         return "<tr" + (i === 0 ? ' class="lf-vgl-top"' : "") + '><td><a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + "</a> <small>" + esc(ezText(z)) + "</small></td>" +
-          "<td><b>" + euro(x.r.privat) + "</b></td><td>" + euro(x.r.monat) + "</td>" +
-          '<td class="lf-vgl-mehr">' + esc(a.art === "Leasing" ? "Leasing" : "3-Wege") + " · " + a.laufzeit + "\u00a0Mon." + (a.zins ? " · " + fz(a.zins, 2) + "\u00a0%" : "") + "</td>" +
+          "<td><b>" + euro(x.r.privat) + "</b></td><td>" + (x.r.privatleasing ? '<span class="la-leer">–</span>' : euro(x.r.monat)) + "</td>" +
+          '<td class="lf-vgl-mehr">' + esc(x.r.privatleasing ? "Privatleasing" : a.art === "Leasing" ? "Leasing" : "3-Wege") + " · " + a.laufzeit + "\u00a0Mon." + (a.zins ? " · " + fz(a.zins, 2) + "\u00a0%" : "") + "</td>" +
           '<td class="lf-vgl-mehr">' + esc(z.haendler) + "<small> · " + esc(z.ort) + "</small></td></tr>";
       }).join("") + "</tbody></table>" +
       '<details class="lf-annahmen"><summary>So rechnen wir</summary><ul>' +
       "<li><b>Privat im Monat</b> = 50 % der Kosten der GmbH + Versteuerung der Privatnutzung. Die 50 % stehen für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme.</li>" +
       "<li><b>Kosten der GmbH</b>: Leasing = Rate netto + Überführung ÷ Laufzeit. 3-Wege-Finanzierung = (Anzahlung + alle Raten − Vorsteuer auf den Kaufpreis + Umsatzsteuer auf die Schlussrate bei Rückgabe) ÷ Laufzeit. Dazu die Energie bei " + fz(KM) + " km im Jahr.</li>" +
       "<li><b>Versteuerung</b>: Listenpreis (abgerundet auf volle 100 €) × 0,25 % Elektro, 0,5 % Plug-in-Hybrid, 1 % Hybrid ohne Stecker, davon 35 % Einkommensteuer.</li>" +
+      "<li><b>Privatleasing</b> (Golf R-Line ohne Stecker): Rate und Überführung brutto plus Benzin brutto bei " + fz(KM) + " km im Jahr, alles privat bezahlt. In der GmbH bleiben keine Kosten, eine Versteuerung fällt nicht an.</li>" +
       "<li><b>Nicht enthalten</b>: Versicherung, Kfz-Steuer, Reparaturen, Sozialversicherung auf den geldwerten Vorteil.</li></ul></details>";
   }
 
@@ -277,7 +281,7 @@
     var fehlt = pflichtFehlt(z);
     var h = '<p class="la-zurueck"><a href="/strategie/leasing-fahrzeug.html#angefragt">← Alle angefragten Fahrzeuge</a></p>' +
       '<div class="db-kopf"><div><p class="kicker">Angefragt bei ' + esc(z.haendler) + " · " + esc(z.ort) + '</p><h1 class="h-serif">' + esc(z.titel) + ".</h1></div></div>" +
-      '<div class="la-status">' + standChip(z) + auswahlChip(z) + "</div>" +
+      '<div class="la-status">' + standChip(z) + auswahlChip(z) + (z.privatleasing ? '<span class="la-privatleasing la-privatleasing--kopf">Privatleasing</span>' : "") + "</div>" +
       '<div class="la-wahlknoepfe" data-la-wahl><span>Deine Auswahl:</span>' +
       ["weiter", "raus", "offen"].map(function (w) { return '<button type="button" data-wahl="' + w + '"' + (z.auswahl === w ? ' aria-pressed="true"' : "") + ">" + esc(w === "offen" ? "Noch offen" : AUSWAHL[w]) + "</button>"; }).join("") +
       '<span class="la-meldung" data-la-meldung></span></div>';
@@ -295,20 +299,20 @@
         '<td class="la-mehr">' + (a.laufzeit || "–") + " Mon.<small class=\"la-unter\">" + (a.km_jahr ? fz(a.km_jahr) + " km/Jahr" : "") + "</small></td>" +
         "<td>" + (a.rate_netto != null ? euro2(a.rate_netto) : "–") + (a.rate_brutto ? '<small class="la-unter">' + euro2(a.rate_brutto) + " brutto</small>" : "") + "</td>" +
         '<td class="la-mehr">' + esc(details || "–") + (a.hinweis ? '<small class="la-unter">' + esc(a.hinweis) + "</small>" : "") + "</td>" +
-        '<td class="la-mehr">' + (r ? euro2(r.firma) : "–") + '<small class="la-unter">inkl. Energie</small></td>' +
+        '<td class="la-mehr">' + (r && r.firma != null ? euro2(r.firma) + '<small class="la-unter">inkl. Energie</small>' : "–") + "</td>" +
         "<td><b>" + (r && r.privat != null ? euro2(r.privat) : "–") + "</b></td></tr>";
     }).join("");
     h += '<h2 class="lf-h2">Konditionen</h2>' +
       (ang ? '<div class="la-tabelle"><table class="lf-vgl la-vgl"><thead><tr><th>Art</th><th class="la-mehr">Laufzeit</th><th>Rate netto</th><th class="la-mehr">Details</th><th class="la-mehr">Firma im Monat</th><th>Privat im Monat</th></tr></thead><tbody>' + ang + "</tbody></table></div>" : "") +
       '<p class="lf-unter">' + (z.stand === "angebot" ? "Konditionen laut Händler." : "Vom Händler liegen noch keine Konditionen vor." + (ang ? " Oben stehen die Werte aus dem Inserat." : " Sobald er antwortet, stehen sie hier.")) +
-      " Privat = 50 % der Firmenkosten (Rate und Energie bei 7.500 km) + Versteuerung × 35 %.</p>";
+      (z.privatleasing ? " <b>Gerechnet als Privatleasing:</b> Privat = Rate und Überführung brutto + Benzin brutto bei 7.500 km. In der GmbH bleibt nichts hängen, versteuert wird nichts. Das Angebot des Händlers gilt für Gewerbekunden; ob VW Leasing privat dieselbe Rate gibt, ist noch offen.</p>" : " Privat = 50 % der Firmenkosten (Rate und Energie bei 7.500 km) + Versteuerung × 35 %.</p>");
 
     // Steuer und Listenpreis
-    var pflichtHinweis = z.antrieb === "PHEV" ? (z.bescheinigung === "bestaetigt" ? "Händler hat die 0,5 % mit Bescheinigung bestätigt." : z.bescheinigung === "angefragt" ? "Bestätigung der 0,5 % beim Händler angefragt." : z.bescheinigung === "entwurf" ? "Entwurf an den Händler liegt in Outlook – bitte senden." : z.bescheinigung === "ticket" ? "Ich bereite den Entwurf an den Händler vor." : "Bestätigung der 0,5 % mit Übereinstimmungsbescheinigung noch nicht angefragt – kommt, sobald du das Fahrzeug als „Weiter interessant“ markierst.") : "Elektroauto: 0,25 %, keine Bescheinigung nötig.";
+    var pflichtHinweis = z.antrieb === "PHEV" ? (z.bescheinigung === "bestaetigt" ? "Händler hat die 0,5 % mit Bescheinigung bestätigt." : z.bescheinigung === "angefragt" ? "Bestätigung der 0,5 % beim Händler angefragt." : z.bescheinigung === "entwurf" ? "Entwurf an den Händler liegt in Outlook – bitte senden." : z.bescheinigung === "ticket" ? "Ich bereite den Entwurf an den Händler vor." : "Bestätigung der 0,5 % mit Übereinstimmungsbescheinigung noch nicht angefragt – kommt, sobald du das Fahrzeug als „Weiter interessant“ markierst.") : z.antrieb === "E" ? "Elektroauto: 0,25 %, keine Bescheinigung nötig." : z.privatleasing ? "Nicht nötig – Privatleasing." : "Hybrid ohne Stecker: 1 %, keine Bescheinigung möglich.";
     h += '<div class="la-raster">' +
       '<section class="la-box"><h2 class="la-h3">Steuer</h2><dl class="la-dl">' +
       "<div><dt>Bruttolistenpreis</dt><dd>" + (z.blp_brutto ? euro(z.blp_brutto) + "<small>" + esc(z.blp_quelle || "") + "</small>" : "offen – beim Händler angefragt") + "</dd></div>" +
-      "<div><dt>Versteuerung</dt><dd>" + esc(z.versteuerung || "–") + "</dd></div>" +
+      "<div><dt>Versteuerung</dt><dd>" + (z.privatleasing ? "keine – gerechnet als Privatleasing<small>Als Firmenwagen wären es " + esc(z.versteuerung || "1 %") + "</small>" : esc(z.versteuerung || "–")) + "</dd></div>" +
       (z.antrieb === "PHEV" ? "<div><dt>CO₂ / elektrisch</dt><dd>" + (z.co2_g_km != null ? fz(z.co2_g_km) + " g/km" : "CO₂ offen") + " · " + (z.el_reichweite_km ? fz(z.el_reichweite_km) + " km elektrisch" : "Reichweite offen") + "</dd></div>" : "") +
       "<div><dt>Bescheinigung</dt><dd>" + esc(pflichtHinweis) + "</dd></div></dl></section>" +
       '<section class="la-box"><h2 class="la-h3">Anfrage</h2><dl class="la-dl">' +
