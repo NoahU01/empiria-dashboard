@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var db = window.empiriaDb;
+  var privatListe = document.querySelector("[data-la-privat]");
   var uebersicht = document.querySelector("[data-la-uebersicht]"), detail = document.querySelector("[data-la-detail]"), vergleich = document.querySelector("[data-la-vergleich]");
   if (!db || (!uebersicht && !detail && !vergleich)) return;
   var ziel = uebersicht || detail || vergleich;
@@ -93,6 +94,7 @@
       if (r.error) { ziel.innerHTML = '<p class="la-fehler">Die Anfragen konnten nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
       if (vergleich) { zeichneVergleich((r.data || []).filter(function (z) { return z.vergleich && z.art === "anfrage"; })); return; }
       if (uebersicht) zeichneUebersicht(r.data || []);
+      if (privatListe) zeichnePrivat(r.data || []);
       else if (r.data && r.data[0]) zeichneDetail(r.data[0]);
       else ziel.innerHTML = '<p class="la-fehler">Dieses Fahrzeug gibt es nicht (mehr). <a href="/strategie/leasing-fahrzeug.html">Zur Übersicht</a></p>';
     });
@@ -181,6 +183,36 @@
       "<td>" + (r && r.privat != null ? "<b>" + euro(r.privat) + "</b>" : "–") + '<small class="la-unter">0,25\u00a0% · Liste geschätzt</small></td>' +
       '<td class="la-mehr la-breit"></td>' +
       '<td class="la-mehr"></td></tr>';
+  }
+
+  /* ---------- „Was euch jedes Auto privat kostet“ (Daniel, 30.11.2026): nur Fahrzeuge mit echtem Händlerangebot, je Fahrzeug die günstigste Variante ---------- */
+  function zeichnePrivat(alle) {
+    var zeilen = [];
+    alle.forEach(function (z) {
+      if (z.art !== "anfrage" || z.auswahl === "raus") return;
+      var beste = null;
+      (z.angebote || []).forEach(function (a) {
+        if (a.quelle !== "Händlerangebot") return;
+        var r = rechne(z, a); if (!r || r.privat == null) return;
+        if (!beste || r.privat < beste.r.privat) beste = { a: a, r: r };
+      });
+      if (beste) zeilen.push({ z: z, a: beste.a, r: beste.r });
+    });
+    zeilen.sort(function (p, q) { return p.r.privat - q.r.privat; });
+    if (!zeilen.length) { privatListe.innerHTML = '<p class="lf-unter">Noch kein Händlerangebot.</p>'; return; }
+    privatListe.innerHTML = '<table class="lf-vgl la-privat"><thead><tr><th>Fahrzeug</th><th>Privat im Monat</th><th>GmbH netto</th><th class="lf-vgl-mehr">Angebot</th><th class="lf-vgl-mehr">Händler</th></tr></thead><tbody>' +
+      zeilen.map(function (x, i) {
+        var z = x.z, a = x.a;
+        return "<tr" + (i === 0 ? ' class="lf-vgl-top"' : "") + '><td><a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + "</a> <small>" + esc(ezText(z)) + "</small></td>" +
+          "<td><b>" + euro(x.r.privat) + "</b></td><td>" + euro(x.r.monat) + "</td>" +
+          '<td class="lf-vgl-mehr">' + esc(a.art === "Leasing" ? "Leasing" : "3-Wege") + " · " + a.laufzeit + "\u00a0Mon." + (a.zins ? " · " + fz(a.zins, 2) + "\u00a0%" : "") + "</td>" +
+          '<td class="lf-vgl-mehr">' + esc(z.haendler) + "<small> · " + esc(z.ort) + "</small></td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<details class="lf-annahmen"><summary>So rechnen wir</summary><ul>' +
+      "<li><b>Privat im Monat</b> = 50 % der Kosten der GmbH + Versteuerung der Privatnutzung. Die 50 % stehen für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme.</li>" +
+      "<li><b>Kosten der GmbH</b>: Leasing = Rate netto + Überführung ÷ Laufzeit. 3-Wege-Finanzierung = (Anzahlung + alle Raten − Vorsteuer auf den Kaufpreis + Umsatzsteuer auf die Schlussrate bei Rückgabe) ÷ Laufzeit. Dazu die Energie bei " + fz(KM) + " km im Jahr.</li>" +
+      "<li><b>Versteuerung</b>: Listenpreis (abgerundet auf volle 100 €) × 0,25 % Elektro, 0,5 % Plug-in-Hybrid, 1 % Hybrid ohne Stecker, davon 35 % Einkommensteuer.</li>" +
+      "<li><b>Nicht enthalten</b>: Versicherung, Kfz-Steuer, Reparaturen, Sozialversicherung auf den geldwerten Vorteil.</li></ul></details>";
   }
 
   /* ---------- Vergleichsseite (Daniel, 30.11.2026): zwei Fahrzeuge nebeneinander, gleiche Dinge auf gleicher Höhe ---------- */
