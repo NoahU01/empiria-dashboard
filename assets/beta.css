@@ -2482,3 +2482,14 @@ html.nur-plan .nurplan-host .pr-n { margin: 0; border: 0; box-shadow: none; back
 html.nur-plan .nurplan-host { position: relative; }
 html.nur-plan .nurplan-host .ub-zoom:not(.ub-zoom--weit) { position: absolute; top: 0; right: 0; visibility: hidden; }
 html.nur-plan .nurplan-host .ub-zoom:not(.ub-zoom--weit) .ub-pop--legende { visibility: visible; }
+/* Kontakte · Budgetretter (Daniel, 01.12.2026) – wie Xmas: ja/nein je Person, Position unter dem Namen */
+.kt-br .kt-br-pos { display: block; font-size: var(--fs-xs); color: var(--grey-50); font-weight: 400; }
+.kt-br .kt-br-vers { font-size: var(--fs-xs); color: var(--grey-50); }
+.kt-br .kt-xmas-wahl button[data-j="true"][aria-pressed="true"] { background: var(--hl, #fff400); font-weight: 600; }
+@media (max-width: 600px) {
+  .kt-br tr { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 10px 14px !important; border-bottom: 1px solid #f2f1ef; }
+  .kt-br td { display: block !important; padding: 0 !important; border: 0 !important; }
+  .kt-br td:nth-child(1) { grid-column: 1; grid-row: 1; font-size: var(--fs-xs) !important; font-weight: 400 !important; color: var(--grey-50) !important; }
+  .kt-br td:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .kt-br td:nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+}

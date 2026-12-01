@@ -110,8 +110,10 @@
       db.from("kontakte").select("id, kontakt_nr, vorname, nachname, position, entscheidungsebene, prioritaet, beziehungsstatus, kontaktart, " +
         "rhythmus_tage, letzter_kontakt, naechster_kontakt, kontaktstopp, klaeren, weihnachtsgeschenk, weihnachtsmail, organisationen(id, name, gruppe, klaeren), kontakt_marken(marke, bestaetigt)").order("nachname"),
       db.from("vorschlaege").select("id, kontakt_id, feld, wert, beleg, quelle, sicherheit").eq("status", "offen").order("sicherheit"),
-      db.from("aufgaben").select(AUFGABEN_FELDER).eq("status", "offen").order("angelegt_am")
+      db.from("aufgaben").select(AUFGABEN_FELDER).eq("status", "offen").order("angelegt_am"),
+      db.from("kampagnen_teilnehmer").select("kontakt_id, status").eq("kampagne_id", BR_KAMPAGNE)
     ]).then(function (r) {
+      BR = {}; ((r[3] && r[3].data) || []).forEach(function (t) { BR[t.kontakt_id] = t.status; });
       if (r[0].error) { wurzel.innerHTML = '<div class="kb-hinweis"><p>Fehler: ' + esc(r[0].error.message) + "</p></div>"; return; }
       alle = r[0].data || []; vorschlaege = r[1].data || []; aufgaben = r[2].data || [];
       if (!alle.length) { wurzel.innerHTML = '<div class="kb-hinweis"><p>Keine Kontakte sichtbar – ist diese Mailadresse freigegeben?</p></div>'; return; }
@@ -131,12 +133,12 @@
   window.addEventListener("hashchange", function () { if (alle.length) { route(); window.scrollTo(0, 0); } });
 
   /* ---------- Übersicht ---------- */
-  var TABS = [["personen", "Personen"], ["firmen", "Firmen"], ["faellig", "Wieder dran"], ["todo", "To-dos"], ["marken", "Marken"], ["klaeren", "Klärfälle"], ["vorschlaege", "Vorschläge"], ["xmas", "Xmas"]];
+  var TABS = [["personen", "Personen"], ["firmen", "Firmen"], ["faellig", "Wieder dran"], ["todo", "To-dos"], ["marken", "Marken"], ["klaeren", "Klärfälle"], ["vorschlaege", "Vorschläge"], ["budgetretter", "Budgetretter"], ["xmas", "Xmas"]];
   function tabsHtml() {
     return '<nav class="kt-tabs" aria-label="Ansicht">' + TABS.filter(function (t) {
       return !(t[0] === "vorschlaege" && !vorschlaege.length) && !(t[0] === "todo" && !aufgaben.length);
     }).map(function (t) {
-      return '<a href="#' + t[0] + '"' + (t[0] === "xmas" ? ' class="kt-tab-leise"' : "") + ' aria-current="' + (zustand.tab === t[0] ? "page" : "false") + '">' + t[1] + "</a>";
+      return '<a href="#' + t[0] + '"' + (t[0] === "xmas" || t[0] === "budgetretter" ? ' class="kt-tab-leise"' : "") + ' aria-current="' + (zustand.tab === t[0] ? "page" : "false") + '">' + t[1] + "</a>";
     }).join("") + "</nav>";
   }
   function suchfeld(platzhalter) {
@@ -156,6 +158,7 @@
     if (t === "marken") html += suchfeld("Name oder Firma") + markenHtml();
     if (t === "vorschlaege") html += vorschlaegeHtml();
     if (t === "xmas") html += xmasHtml();
+    if (t === "budgetretter") html += suchfeld("Name, Firma oder Position") + budgetHtml(q);
     wurzel.innerHTML = html;
     var s = wurzel.querySelector("[data-suche]");
     if (s) s.oninput = function () { zustand.suche = s.value; var pos = s.selectionStart; uebersicht(); var n = wurzel.querySelector("[data-suche]"); n.focus(); n.setSelectionRange(pos, pos); };
@@ -164,6 +167,49 @@
     if (t === "marken") markenVerdrahten();
     if (t === "vorschlaege") vorschlaegeVerdrahten();
     if (t === "xmas") xmasVerdrahten();
+    if (t === "budgetretter") budgetVerdrahten();
+  }
+
+  /* ---------- Budgetretter (Daniel, 01.12.2026): je Person ja/nein, ob sie die Aktion bekommt ----------
+     Schreibt in die Kampagne K-2026-02 (kampagnen_teilnehmer): ja = freigegeben, nein = ausgeschlossen (Zeile bleibt, mit ihrem individuellen Bezug).
+     Bereits Versendete bleiben unverändert. Ausgewählte stehen oben und fett. */
+  var BR_KAMPAGNE = 2, BR = {};
+  function imBudget(id) { return BR[id] === "freigegeben" || BR[id] === "versendet"; }
+  function budgetHtml(q) {
+    var l = alle.filter(function (k) { return treffer(k, q); }).sort(function (a, b) {
+      var fa = a.organisationen ? a.organisationen.name : "", fb = b.organisationen ? b.organisationen.name : "";
+      return imBudget(b.id) - imBudget(a.id) || (!fa - !fb) || fa.localeCompare(fb, "de") || (a.nachname || "").localeCompare(b.nachname || "", "de");
+    });
+    var n = alle.filter(function (k) { return imBudget(k.id); }).length;
+    return '<p class="kt3-hinweis" data-br-zahl>' + n + (n === 1 ? " Person bekommt" : " Personen bekommen") + ' den Budgetretter. Ja oder nein je Person – gespeichert wird sofort.</p>' +
+      '<table class="kt3-tab kt-xmas kt-br"><thead><tr><th>Firma</th><th>Person</th><th>Budgetretter</th></tr></thead><tbody>' + l.map(function (k) {
+        var ja = imBudget(k.id), vers = BR[k.id] === "versendet";
+        return "<tr" + (ja ? ' class="kt-xmas-ja"' : "") + "><td>" + (k.organisationen ? '<a class="kt-xmas-link" href="#f=' + k.organisationen.id + '">' + esc(k.organisationen.name) + "</a>" : "–") + "</td>" +
+          '<td><a class="kt-xmas-link" href="#k=' + k.id + '">' + esc([k.nachname, k.vorname].filter(Boolean).join(", ")) + "</a>" + (k.position ? '<small class="kt-br-pos">' + esc(k.position) + "</small>" : "") + "</td>" +
+          "<td>" + (k.kontaktstopp ? '<small class="kt-stopp">Kontaktstopp</small>' : vers ? '<small class="kt-br-vers">versendet</small>' :
+            '<span class="kt-xmas-wahl" role="group" data-br="' + k.id + '">' + [[true, "ja"], [false, "nein"]].map(function (x) {
+              return '<button type="button" data-j="' + x[0] + '" aria-pressed="' + (ja === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</span>") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function budgetVerdrahten() {
+    wurzel.querySelectorAll("[data-br] [data-j]").forEach(function (b) {
+      b.onclick = function () {
+        var box = b.parentNode, id = +box.getAttribute("data-br"), ja = b.getAttribute("data-j") === "true", status = ja ? "freigegeben" : "ausgeschlossen";
+        box.classList.add("laedt");
+        var fertig = function (r) {
+          box.classList.remove("laedt");
+          if (r.error) { alert("Nicht gespeichert: " + r.error.message); return; }
+          BR[id] = status;
+          box.querySelectorAll("[data-j]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          box.closest("tr").classList.toggle("kt-xmas-ja", ja);
+          var n = alle.filter(function (k) { return imBudget(k.id); }).length, z = wurzel.querySelector("[data-br-zahl]");
+          if (z) z.firstChild.nodeValue = n + (n === 1 ? " Person bekommt" : " Personen bekommen") + " den Budgetretter. Ja oder nein je Person – gespeichert wird sofort.";
+        };
+        // vorhandene Zeile ändern (behält den individuellen Bezug), sonst neu anlegen
+        if (BR[id]) db.from("kampagnen_teilnehmer").update({ status: status }).eq("kampagne_id", BR_KAMPAGNE).eq("kontakt_id", id).then(fertig);
+        else db.from("kampagnen_teilnehmer").insert({ kampagne_id: BR_KAMPAGNE, kontakt_id: id, status: status, zuordnungsgrund: "Daniel, Auswahl in Kontakte · Budgetretter" }).then(fertig);
+      };
+    });
   }
 
   /* ---------- Xmas (Daniel, 13.10.2026): Weihnachtsgeschenk je Person – XL, groß, klein oder keines. Die Weihnachtsmail bekommen alle. ---------- */
