@@ -1,0 +1,3011 @@
+{
+ "stand": "02.12.2026",
+ "angebote_km": 10000,
+ "annahmen": {
+  "km_jahr": 7500,
+  "strom_kwh": 0.3,
+  "e_aufschlag": 1.18,
+  "phev_kwh_100": 17,
+  "phev_anteil_elektrisch": 0.8,
+  "verbrenner_l_100": 7,
+  "benzin_brutto": 1.938,
+  "anteil_privat_firmenkosten": 0.5,
+  "steuersatz": 0.35
+ },
+ "referenz": {
+  "id": "vw-id3",
+  "modell": "VW ID.3",
+  "variante": "Pro, 59 kWh netto (63 kWh brutto), 150 kW – Modellpflege-Stand 05/2024–04/2026",
+  "antrieb": "E",
+  "karosserie": "Kompaktklasse, 5-türiges Schrägheck",
+  "verfuegbar": "Nachfolger ID.3 Neo seit 07/2026",
+  "blp_brutto": 36425,
+  "blp_quelle": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/335648/",
+  "reichweite_km": 433,
+  "akku_kwh": 59.0,
+  "verbrauch_kwh_100": 15.3,
+  "el_reichweite_km": null,
+  "aussen": {
+   "laenge_mm": 4264,
+   "breite_mm": 1809,
+   "hoehe_mm": 1564,
+   "radstand_mm": 2770,
+   "quelle": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/335648/"
+  },
+  "innen": {
+   "kopf_vorne_mm": 1010,
+   "kopf_hinten_mm": 930,
+   "bein_vorne_mm": 1120,
+   "bein_hinten_mm": 860,
+   "breite_vorne_mm": 1460,
+   "breite_hinten_mm": 1420,
+   "quelle": "https://cars-data.com/en/volkswagen/id-3/2023/59kwh-204hp-pro--109189/specs",
+   "hinweis": "cars-data.com, Herstellerangaben, geräumigster Wert (oberer Wert der Spanne: Bein vorn 870–1.120, Kopf vorn 930–1.010, Bein hinten 610–860 mm); Breite = „interior width“ (cars-data nennt keine Schulterbreite gesondert). Geprüft an ID.3 Pro 59 kWh und Pure 52 kWh (2023–2026), Werte identisch, Median = Wert. ADAC-Autotest ID.3 Pro S 08/2023 (https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6326-vw-id3-pro-s-4-sitzer/vw-id3-pro-s-4-sitzer.pdf, Körpergrößen-Methode): vorn Beinfreiheit bis 1,95 m, Kopffreiheit bis etwa 2,10 m; hinten Knie erst über 2 m an der Lehne, Kopffreiheit bis knapp 1,85 m."
+  },
+  "kofferraum": {
+   "l": 385,
+   "l_max": 1267,
+   "frunk_l": null,
+   "quelle": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift/335648/"
+  },
+  "notiz": "Grundpreis 36.425 € = letzter ADAC-Katalogpreis des ID.3 Pro (bis 04/2026). Nachfolger ID.3 Neo 58 kWh Life (ab 07/2026): 4.265/1.809/1.561 mm, Radstand 2.769 mm, Kofferraum 383/1.336 l, 492 km, 39.195 € (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift-2/350740/)."
+ },
+ "modelle": [
+  {
+   "id": "byd-atto-2",
+   "modell": "ATTO 2",
+   "variante": "Comfort (64,8 kWh, 150 kW)",
+   "antrieb": "E",
+   "karosserie": "Kompakt-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 41990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX013030.json",
+   "reichweite_km": 430,
+   "akku_kwh": 64.8,
+   "verbrauch_kwh_100": 17.4,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4310,
+    "breite_mm": 1830,
+    "hoehe_mm": 1675,
+    "radstand_mm": 2620,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/261090_ATTO_2_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 450,
+    "l_max": 1370,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/261090_ATTO_2_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja",
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/261090_ATTO_2_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/BYD_Atto_2_DSC_8763.jpg/330px-BYD_Atto_2_DSC_8763.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/BYD_Atto_2_DSC_8763.jpg/960px-BYD_Atto_2_DSC_8763.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/BYD_Atto_2_DSC_8763.jpg/1920px-BYD_Atto_2_DSC_8763.jpg",
+     "titel": "File:BYD Atto 2 DSC 8763.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8763.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/BYD_Atto_2_IAA_2025_DSC_2130.jpg/330px-BYD_Atto_2_IAA_2025_DSC_2130.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/BYD_Atto_2_IAA_2025_DSC_2130.jpg/960px-BYD_Atto_2_IAA_2025_DSC_2130.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/BYD_Atto_2_IAA_2025_DSC_2130.jpg/1920px-BYD_Atto_2_IAA_2025_DSC_2130.jpg",
+     "titel": "File:BYD Atto 2 IAA 2025 DSC 2130.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_IAA_2025_DSC_2130.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/BYD_Atto_2_DSC_8765.jpg/330px-BYD_Atto_2_DSC_8765.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/BYD_Atto_2_DSC_8765.jpg/960px-BYD_Atto_2_DSC_8765.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/BYD_Atto_2_DSC_8765.jpg/1920px-BYD_Atto_2_DSC_8765.jpg",
+     "titel": "File:BYD Atto 2 DSC 8765.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DSC_8765.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 292.66,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-2",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: ATTO 2 Comfort. Fahrzeugpreis 25.190 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "ATTO 2 Comfort"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 247.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 21414.9,
+     "kaufpreis_brutto": 38990.0,
+     "zins_eff": 0.0,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-2",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 2 Comfort. Kaufpreis 41990 € zzgl. Überführung, Nachlass 3.000,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 215,01 €, 46 Folgeraten à 247.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "ATTO 2 Comfort",
+     "raten_summe": 11577.01
+    }
+   ],
+   "notiz": "Im Konfigurator (Stand 02.12.2026) nur noch Comfort gelistet; die Broschüre nennt zusätzlich Active und Boost (45,1 kWh, 312 km, Boost mit Sitzheizung und 360°-Kamera, Active ohne Sitzheizung). Konfigurator-Aktionspreis 25.990 € enthält BYD E-Bonus und mögliche staatliche Förderung (nur Privat). Akkuangabe laut BYD 'Batteriekapazität', netto/brutto nicht ausgewiesen. Mit 4.310 mm nur knapp länger als ein VW Golf (4.282 mm). Auf leasingmarkt.de am 02.12.2026 kein Gewerbeangebot für den ATTO 2 Elektro; 36 Monate daher offen.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-atto-2-dm-i",
+   "modell": "ATTO 2 DM-i",
+   "variante": "Boost (18,3 kWh)",
+   "antrieb": "PHEV",
+   "karosserie": "Kompakt-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 38990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX025001.json",
+   "reichweite_km": 1000,
+   "akku_kwh": 18.3,
+   "verbrauch_kwh_100": 15.8,
+   "el_reichweite_km": 90,
+   "aussen": {
+    "laenge_mm": 4330,
+    "breite_mm": 1830,
+    "hoehe_mm": 1675,
+    "radstand_mm": 2620,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_2_DMi_Brochure.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 425,
+    "l_max": 1335,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_2_DMi_Brochure.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (zusätzlich 360°-Kamera)",
+    "sitzheizung": "ja",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_2_DMi_Brochure.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg/330px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg/960px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg/1920px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg",
+     "titel": "File:BYD Atto 2 DM-i Comfort – f 04062026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_Comfort_%E2%80%93_f_04062026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg/330px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg/960px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg/1920px-BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg",
+     "titel": "File:BYD Atto 2 DM-i Comfort – h 04062026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_Comfort_%E2%80%93_h_04062026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/BYD_Atto_2_DM-i_IMG_7855.jpg/330px-BYD_Atto_2_DM-i_IMG_7855.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/BYD_Atto_2_DM-i_IMG_7855.jpg/960px-BYD_Atto_2_DM-i_IMG_7855.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/BYD_Atto_2_DM-i_IMG_7855.jpg/1920px-BYD_Atto_2_DM-i_IMG_7855.jpg",
+     "titel": "File:BYD Atto 2 DM-i IMG 7855.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_DM-i_IMG_7855.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 319.92,
+     "rate_brutto": 380.7,
+     "ueberfuehrung_netto": 1084.03,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Tabor GmbH, Kehl (Leasing: Renault Bank/RCI Banque)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13407640",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: ATTO 2 DM-i Boost, 0 € Anzahlung. Nur Gewerbekunden. Überführung 1.084,03 € (Gewerbeinserat, als netto gewertet). 48 Monate im selben Inserat: 298,34 € netto.",
+     "variante": "ATTO 2 DM-i Boost"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 268.07,
+     "rate_brutto": 319.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Fischer Automobile GmbH & Co. KG (Leasing: Arval Deutschland GmbH)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13180483",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: ATTO 2 DM-i Boost, 0 € Anzahlung. Inserat für Privat- und Gewerbekunden; Überführungskosten 1.299,00 € laut Inserat, ohne Angabe netto/brutto, daher nicht als netto eingetragen.",
+     "variante": "ATTO 2 DM-i Boost"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 182.18,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-2-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: ATTO 2 DM-i Active (nicht Referenz: ohne Sitzheizung, 7,8 kWh, 40 km elektrisch). Fahrzeugpreis 19.610 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "ATTO 2 DM-i Active",
+     "abweichend": true,
+     "abweichung": "ohne Sitzheizung, 7,8 kWh, 40 km elektrisch"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 169.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 4500,
+     "schlussrate_brutto": 20274.8,
+     "kaufpreis_brutto": 32716.51,
+     "zins_eff": 0.0,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-2-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 2 DM-i Boost. Kaufpreis 38990 € zzgl. Überführung, Nachlass 6.273,49 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 169,09 €, 46 Folgeraten à 169.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "ATTO 2 DM-i Boost",
+     "raten_summe": 7943.09
+    }
+   ],
+   "notiz": "Active (35.990 €): 7,8 kWh, 40 km elektrisch, ohne Sitzheizung, mit Rückfahrkamera. Verbrauch = elektrischer Verbrauch kombiniert; Gesamtreichweite 1.000 km. Broschüre nennt 4.330 mm Länge (Elektro-ATTO 2: 4.310 mm). Bei Riess Electric Mobility (Deutsche Leasing) gibt es den Active für Gewerbe: 36 Monate 264,46 €, 48 Monate 243,66 € netto bei 10.000 km (https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13374781).",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-atto-3-evo",
+   "modell": "ATTO 3 EVO",
+   "variante": "Design (74,8 kWh, Heckantrieb)",
+   "antrieb": "E",
+   "karosserie": "Kompakt-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 44990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX004031.json",
+   "reichweite_km": 510,
+   "akku_kwh": 74.8,
+   "verbrauch_kwh_100": 16.4,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4455,
+    "breite_mm": 1875,
+    "hoehe_mm": 1615,
+    "radstand_mm": 2720,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_3_Evo_Brochure.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1050,
+    "kopf_hinten_mm": 930,
+    "bein_vorne_mm": 1160,
+    "bein_hinten_mm": 870,
+    "breite_vorne_mm": 1450,
+    "breite_hinten_mm": 1430,
+    "quelle": "https://cars-data.com/en/byd/atto-3/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Werte gelten für die ATTO-3-Generation ab 2022 (EVO ist die Überarbeitung, Karosserie gleich); Breite = Schulterbreite."
+   },
+   "kofferraum": {
+    "l": 490,
+    "l_max": 1360,
+    "frunk_l": 95,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_3_Evo_Brochure.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (beheizt und belüftet)",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/ATTO_3_Evo_Brochure.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/BYD_Atto_3_Evo_IMG_6069.jpg/330px-BYD_Atto_3_Evo_IMG_6069.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/BYD_Atto_3_Evo_IMG_6069.jpg/960px-BYD_Atto_3_Evo_IMG_6069.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/BYD_Atto_3_Evo_IMG_6069.jpg/1920px-BYD_Atto_3_Evo_IMG_6069.jpg",
+     "titel": "File:BYD Atto 3 Evo IMG 6069.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_6069.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/BYD_Atto_3_Evo_IMG_6380.jpg/330px-BYD_Atto_3_Evo_IMG_6380.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/BYD_Atto_3_Evo_IMG_6380.jpg/960px-BYD_Atto_3_Evo_IMG_6380.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/BYD_Atto_3_Evo_IMG_6380.jpg/1920px-BYD_Atto_3_Evo_IMG_6380.jpg",
+     "titel": "File:BYD Atto 3 Evo IMG 6380.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_6380.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/BYD_Atto_3_Evo_IMG_7448.jpg/330px-BYD_Atto_3_Evo_IMG_7448.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/BYD_Atto_3_Evo_IMG_7448.jpg/960px-BYD_Atto_3_Evo_IMG_7448.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/BYD_Atto_3_Evo_IMG_7448.jpg/1920px-BYD_Atto_3_Evo_IMG_7448.jpg",
+     "titel": "File:BYD Atto 3 Evo IMG 7448.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_7448.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 349.46,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-3-evo",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: ATTO 3 EVO Design. Fahrzeugpreis 27.980 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "ATTO 3 EVO Design"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 370.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 20245.5,
+     "kaufpreis_brutto": 42490.0,
+     "zins_eff": 0.99,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/atto-3-evo",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 3 EVO Design. Kaufpreis 44990 € zzgl. Überführung, Nachlass 2.500,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 343,02 €, 46 Folgeraten à 370.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "ATTO 3 EVO Design",
+     "raten_summe": 17363.02
+    }
+   ],
+   "notiz": "Excellence (50.990 €): Allrad, 470 km, 17,8 kWh/100 km, zusätzlich Sitzheizung hinten. Kein Gewerbeangebot auf leasingmarkt.de am 02.12.2026; 36 Monate offen.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-dolphin",
+   "modell": "DOLPHIN",
+   "variante": "Comfort (60,4 kWh)",
+   "antrieb": "E",
+   "karosserie": "Kompaktwagen (Schrägheck)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 33990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX008064.json",
+   "reichweite_km": 427,
+   "akku_kwh": 60.4,
+   "verbrauch_kwh_100": 15.9,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4290,
+    "breite_mm": 1770,
+    "hoehe_mm": 1570,
+    "radstand_mm": 2700,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1000,
+    "kopf_hinten_mm": 920,
+    "bein_vorne_mm": 1135,
+    "bein_hinten_mm": 970,
+    "breite_vorne_mm": 1385,
+    "breite_hinten_mm": 1350,
+    "quelle": "https://cars-data.com/en/byd/dolphin/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Breite = Schulterbreite."
+   },
+   "kofferraum": {
+    "l": 345,
+    "l_max": 1310,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja",
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2024-08_BYD_Dolphin.jpg/330px-2024-08_BYD_Dolphin.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2024-08_BYD_Dolphin.jpg/960px-2024-08_BYD_Dolphin.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2024-08_BYD_Dolphin.jpg/1920px-2024-08_BYD_Dolphin.jpg",
+     "titel": "File:2024-08 BYD Dolphin.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2024-08_BYD_Dolphin.jpg",
+     "lizenz": "CC0",
+     "urheber": "Wikisympathisant"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BYD_Dolphin_%28Global_version%29_IMG_6365.jpg/330px-BYD_Dolphin_%28Global_version%29_IMG_6365.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BYD_Dolphin_%28Global_version%29_IMG_6365.jpg/960px-BYD_Dolphin_%28Global_version%29_IMG_6365.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BYD_Dolphin_%28Global_version%29_IMG_6365.jpg/1920px-BYD_Dolphin_%28Global_version%29_IMG_6365.jpg",
+     "titel": "File:BYD Dolphin (Global version) IMG 6365.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_(Global_version)_IMG_6365.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/BYD_Dolphin_%28Global_version%29_IMG_9507.jpg/330px-BYD_Dolphin_%28Global_version%29_IMG_9507.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/BYD_Dolphin_%28Global_version%29_IMG_9507.jpg/960px-BYD_Dolphin_%28Global_version%29_IMG_9507.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/BYD_Dolphin_%28Global_version%29_IMG_9507.jpg/1920px-BYD_Dolphin_%28Global_version%29_IMG_9507.jpg",
+     "titel": "File:BYD Dolphin (Global version) IMG 9507.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_(Global_version)_IMG_9507.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 287.91,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: DOLPHIN Comfort. Fahrzeugpreis 22.130 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "DOLPHIN Comfort"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 230.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 15975.3,
+     "kaufpreis_brutto": 31530.0,
+     "zins_eff": 1.49,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: DOLPHIN Comfort. Kaufpreis 33990 € zzgl. Überführung, Nachlass 2.460,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 204,38 €, 46 Folgeraten à 230.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "DOLPHIN Comfort",
+     "raten_summe": 10784.38
+    }
+   ],
+   "notiz": "Mit 4.290 mm so lang wie ein VW Golf (4.282 mm), also nicht größer. Design (35.990 €) mit Panoramadach; Active/Boost 44,9 kWh ohne Sitzheizung (Broschüre). Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-dolphin-g-dm-i",
+   "modell": "DOLPHIN G DM-i",
+   "variante": "Boost (18,3 kWh)",
+   "antrieb": "PHEV",
+   "karosserie": "Kompaktwagen (Schrägheck)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 31990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX027001.json",
+   "reichweite_km": 1040,
+   "akku_kwh": 18.3,
+   "verbrauch_kwh_100": 16.0,
+   "el_reichweite_km": 105,
+   "aussen": {
+    "laenge_mm": 4160,
+    "breite_mm": 1825,
+    "hoehe_mm": 1575,
+    "radstand_mm": 2610,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 425,
+    "l_max": 1225,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja",
+    "sitzheizung": "ja",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/Dolphin_G_DM-i_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/BYD_Dolphin_G_IMG_7407.jpg/330px-BYD_Dolphin_G_IMG_7407.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/BYD_Dolphin_G_IMG_7407.jpg/960px-BYD_Dolphin_G_IMG_7407.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/BYD_Dolphin_G_IMG_7407.jpg/1920px-BYD_Dolphin_G_IMG_7407.jpg",
+     "titel": "File:BYD Dolphin G IMG 7407.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7407.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/BYD_Dolphin_G_IMG_7424.jpg/330px-BYD_Dolphin_G_IMG_7424.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/BYD_Dolphin_G_IMG_7424.jpg/960px-BYD_Dolphin_G_IMG_7424.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/BYD_Dolphin_G_IMG_7424.jpg/1920px-BYD_Dolphin_G_IMG_7424.jpg",
+     "titel": "File:BYD Dolphin G IMG 7424.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7424.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/BYD_Dolphin_G_IMG_7419.jpg/330px-BYD_Dolphin_G_IMG_7419.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/BYD_Dolphin_G_IMG_7419.jpg/960px-BYD_Dolphin_G_IMG_7419.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/BYD_Dolphin_G_IMG_7419.jpg/1920px-BYD_Dolphin_G_IMG_7419.jpg",
+     "titel": "File:BYD Dolphin G IMG 7419.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_G_IMG_7419.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 209.18,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin-g-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: DOLPHIN G DM-i Active (nicht Referenz: ohne Sitzheizung, 7,4 kWh). Fahrzeugpreis 16.180 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "DOLPHIN G DM-i Active",
+     "abweichend": true,
+     "abweichung": "ohne Sitzheizung, 7,4 kWh"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 354.62,
+     "rate_brutto": 422.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Fischer Automobile GmbH & Co. KG (Leasing: Arval Deutschland GmbH)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-dolphin/13026324",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: DOLPHIN G DM-i Comfort, 0 € Anzahlung. Inserat für Privat- und Gewerbekunden; Überführung 'keine Angabe'. Nächstgelegene Variante zur Referenz Boost.",
+     "variante": "DOLPHIN G DM-i Comfort"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 89.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 4500,
+     "schlussrate_brutto": 16524.3,
+     "kaufpreis_brutto": 22493.36,
+     "zins_eff": 3.99,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin-g-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: DOLPHIN G DM-i Active (nicht Referenz). Kaufpreis 28990 € zzgl. Überführung, Nachlass 6.496,64 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 88,79 €, 46 Folgeraten à 89.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "DOLPHIN G DM-i Active",
+     "abweichend": true,
+     "raten_summe": 4182.79
+    }
+   ],
+   "notiz": "Mit 4.160 mm kürzer als ein VW Golf. Active 28.990 € (7,4 kWh, 40 km, ohne Sitzheizung), Comfort 33.490 € (360°-Kamera), Sport 34.490 €. Radstand laut Broschüre 2.610 mm (cars-data.com: 2.620 mm). Für die Referenz Boost kein Gewerbeangebot gefunden.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-dolphin-surf",
+   "modell": "DOLPHIN SURF",
+   "variante": "Boost (43,2 kWh, 4-Sitzer)",
+   "antrieb": "E",
+   "karosserie": "Kleinwagen",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 27490,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX017047.json",
+   "reichweite_km": 322,
+   "akku_kwh": 43.2,
+   "verbrauch_kwh_100": 15.6,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 3990,
+    "breite_mm": 1720,
+    "hoehe_mm": 1590,
+    "radstand_mm": 2500,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 980,
+    "kopf_hinten_mm": 920,
+    "bein_vorne_mm": 1080,
+    "bein_hinten_mm": 850,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/byd/dolphin-surf/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Keine Schulterbreite angegeben."
+   },
+   "kofferraum": {
+    "l": 308,
+    "l_max": 1037,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja",
+    "sitzheizung": "ja",
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/DOLPHIN-SURF-2026_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/BYD_Dolphin_Surf_IMG_3880.jpg/330px-BYD_Dolphin_Surf_IMG_3880.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/BYD_Dolphin_Surf_IMG_3880.jpg/960px-BYD_Dolphin_Surf_IMG_3880.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/BYD_Dolphin_Surf_IMG_3880.jpg/1920px-BYD_Dolphin_Surf_IMG_3880.jpg",
+     "titel": "File:BYD Dolphin Surf IMG 3880.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IMG_3880.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/BYD_Dolphin_Surf_IMG_3819.jpg/330px-BYD_Dolphin_Surf_IMG_3819.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/BYD_Dolphin_Surf_IMG_3819.jpg/960px-BYD_Dolphin_Surf_IMG_3819.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/BYD_Dolphin_Surf_IMG_3819.jpg/1920px-BYD_Dolphin_Surf_IMG_3819.jpg",
+     "titel": "File:BYD Dolphin Surf IMG 3819.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IMG_3819.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/BYD_Dolphin_Surf_IMG_3802.jpg/330px-BYD_Dolphin_Surf_IMG_3802.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/BYD_Dolphin_Surf_IMG_3802.jpg/960px-BYD_Dolphin_Surf_IMG_3802.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/BYD_Dolphin_Surf_IMG_3802.jpg/1920px-BYD_Dolphin_Surf_IMG_3802.jpg",
+     "titel": "File:BYD Dolphin Surf IMG 3802.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_Surf_IMG_3802.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 226.18,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin-surf",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: DOLPHIN SURF Active (nicht Referenz: 30 kWh, ohne Sitzheizung). Fahrzeugpreis 15.480 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "DOLPHIN SURF Active",
+     "abweichend": true,
+     "abweichung": "30 kWh, ohne Sitzheizung"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 149.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 10570.5,
+     "kaufpreis_brutto": 21067.0,
+     "zins_eff": 4.89,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/dolphin-surf",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: DOLPHIN SURF Active (nicht Referenz). Kaufpreis 23490 € zzgl. Überführung, Nachlass 2.423,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 103,28 €, 46 Folgeraten à 149.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "DOLPHIN SURF Active",
+     "abweichend": true,
+     "raten_summe": 6957.28
+    }
+   ],
+   "notiz": "Kleinwagen (3.990 mm), deutlich kleiner als ein VW Golf – erfüllt die Vorgabe nicht. Konfigurator nennt Boost/Comfort als 4-Sitzer; ein Fünfsitzer wurde im Oktober 2026 vorgestellt.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-seal",
+   "modell": "SEAL",
+   "variante": "Design (82,5 kWh, Heckantrieb)",
+   "antrieb": "E",
+   "karosserie": "Limousine",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 49990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX009017.json",
+   "reichweite_km": 570,
+   "akku_kwh": 82.5,
+   "verbrauch_kwh_100": 16.6,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4800,
+    "breite_mm": 1875,
+    "hoehe_mm": 1460,
+    "radstand_mm": 2920,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1000,
+    "kopf_hinten_mm": 920,
+    "bein_vorne_mm": 1140,
+    "bein_hinten_mm": 960,
+    "breite_vorne_mm": 1460,
+    "breite_hinten_mm": 1400,
+    "quelle": "https://cars-data.com/en/byd/seal/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Breite = Schulterbreite."
+   },
+   "kofferraum": {
+    "l": 485,
+    "l_max": null,
+    "frunk_l": 72,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (beheizt und belüftet)",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_2026_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/BYD_Seal_in_the_Netherlands%2C_front.jpg/330px-BYD_Seal_in_the_Netherlands%2C_front.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/BYD_Seal_in_the_Netherlands%2C_front.jpg/960px-BYD_Seal_in_the_Netherlands%2C_front.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/BYD_Seal_in_the_Netherlands%2C_front.jpg/1920px-BYD_Seal_in_the_Netherlands%2C_front.jpg",
+     "titel": "File:BYD Seal in the Netherlands, front.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_in_the_Netherlands,_front.jpg",
+     "lizenz": "CC BY 4.0",
+     "urheber": "Alexis Jazz"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BYD_Seal_DSC_8548.jpg/330px-BYD_Seal_DSC_8548.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BYD_Seal_DSC_8548.jpg/960px-BYD_Seal_DSC_8548.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BYD_Seal_DSC_8548.jpg/1920px-BYD_Seal_DSC_8548.jpg",
+     "titel": "File:BYD Seal DSC 8548.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_DSC_8548.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BYD_Seal_in_the_Netherlands%2C_rear.jpg/330px-BYD_Seal_in_the_Netherlands%2C_rear.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BYD_Seal_in_the_Netherlands%2C_rear.jpg/960px-BYD_Seal_in_the_Netherlands%2C_rear.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BYD_Seal_in_the_Netherlands%2C_rear.jpg/1920px-BYD_Seal_in_the_Netherlands%2C_rear.jpg",
+     "titel": "File:BYD Seal in the Netherlands, rear.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_in_the_Netherlands,_rear.jpg",
+     "lizenz": "CC BY 4.0",
+     "urheber": "Alexis Jazz"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 334.48,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/seal",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: SEAL Comfort (61,4 kWh) – nächstgelegene Variante. Fahrzeugpreis 29.240 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "SEAL Comfort (61"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 299.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 25434.7,
+     "kaufpreis_brutto": 45470.0,
+     "zins_eff": 0.0,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/seal",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: SEAL Comfort (nächstgelegene Variante). Kaufpreis 47990 € zzgl. Überführung, Nachlass 2.520,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 281,83 €, 46 Folgeraten à 299.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "SEAL Comfort (nächstgelegene Variante)",
+     "raten_summe": 14035.83
+    }
+   ],
+   "notiz": "Referenz Design statt Comfort, weil die Broschüre beim Comfort (47.990 €, 61,4 kWh, 460 km, 15,4 kWh/100 km) nur den Beifahrersitz beheizt ausweist; Fahrersitzheizung beim Comfort laut Broschüre nicht vorhanden – beim Händler prüfen. Kofferraum mit umgeklappten Sitzen nennt BYD nicht; ADAC misst 325 l / 745 l (eigene Methode, https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6432-byd-seal-design/byd-seal-design.pdf). Excellence AWD 53.990 €. Kein Gewerbeangebot auf leasingmarkt.de; 36 Monate offen.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-seal-6-dm-i-touring",
+   "modell": "SEAL 6 DM-i TOURING",
+   "variante": "Comfort (19 kWh)",
+   "antrieb": "PHEV",
+   "karosserie": "Kombi",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 49990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX023060.json",
+   "reichweite_km": 1350,
+   "akku_kwh": 19.0,
+   "verbrauch_kwh_100": 17.1,
+   "el_reichweite_km": 101,
+   "aussen": {
+    "laenge_mm": 4840,
+    "breite_mm": 1875,
+    "hoehe_mm": 1505,
+    "radstand_mm": 2790,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_6_DM-i_TOURING_Brochure.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 500,
+    "l_max": 1535,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_6_DM-i_TOURING_Brochure.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (beheizt und belüftet)",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/SEAL_6_DM-i_TOURING_Brochure.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg/330px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg/960px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg/1920px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg",
+     "titel": "File:BYD Seal 6 DM-i Touring IAA 2025 DSC 2119.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_2119.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg/330px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg/960px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg/1920px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg",
+     "titel": "File:BYD Seal 6 DM-i Touring IAA 2025 DSC 1655.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1655.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg/330px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg/960px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg/1920px-BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg",
+     "titel": "File:BYD Seal 6 DM-i Touring IAA 2025 DSC 1926.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_6_DM-i_Touring_IAA_2025_DSC_1926.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 309.0,
+     "rate_brutto": 367.71,
+     "ueberfuehrung_netto": 1252.1,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Ulmen GmbH & Co. KG (Leasing: BDK Bank Deutsches Kraftfahrzeuggewerbe)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/13301154",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: SEAL 6 DM-i Touring Boost (nicht Referenz), 0 € Anzahlung. Nur Gewerbekunden, Bestellfahrzeug, verfügbar 06/2027. 48 Monate im selben Inserat 299,00 € netto. Für Comfort kein Gewerbeangebot gefunden.",
+     "variante": "SEAL 6 DM-i Touring Boost",
+     "abweichend": true
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 207.03,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/seal-6-dm-i-touring",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: SEAL 6 DM-i Touring Boost (nicht Referenz: ohne Sitzheizung, 10,08 kWh, 54 km elektrisch). Fahrzeugpreis 21.680 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "SEAL 6 DM-i Touring Boost",
+     "abweichend": true,
+     "abweichung": "ohne Sitzheizung, 10,08 kWh, 54 km elektrisch"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 178.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 4500,
+     "schlussrate_brutto": 21065.1,
+     "kaufpreis_brutto": 31980.0,
+     "zins_eff": 1.99,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/seal-6-dm-i-touring",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: SEAL 6 DM-i Touring Boost (nicht Referenz). Kaufpreis 42990 € zzgl. Überführung, Nachlass 11.010,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 143,70 €, 46 Folgeraten à 178.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "SEAL 6 DM-i Touring Boost",
+     "abweichend": true,
+     "raten_summe": 8331.7
+    }
+   ],
+   "notiz": "Boost (42.990 €) ohne Sitzheizung und ohne Lenkradheizung, nur Rückfahrkamera, 10,08 kWh, 54 km elektrisch. Kofferraum 500 l bis Kopfstützen, 675 l bis Dach. Broschüre nennt zusätzlich Comfort Lite (nicht im Konfigurator). Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-seal-u-dm-i",
+   "modell": "SEAL U DM-i",
+   "variante": "Comfort (26,6 kWh, Facelift)",
+   "antrieb": "PHEV",
+   "karosserie": "Mittelklasse-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 47990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX007011.json",
+   "reichweite_km": 1030,
+   "akku_kwh": 26.6,
+   "verbrauch_kwh_100": 20.7,
+   "el_reichweite_km": 130,
+   "aussen": {
+    "laenge_mm": 4775,
+    "breite_mm": 1890,
+    "hoehe_mm": 1670,
+    "radstand_mm": 2765,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1140,
+    "kopf_hinten_mm": 980,
+    "bein_vorne_mm": 1180,
+    "bein_hinten_mm": 910,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/byd/seal-u/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Unsicher: cars-data.com fasst den SEAL U (Elektro und DM-i, vor dem Facelift, 4.781 mm) zusammen; Kopffreiheit vorne 1.140 mm wirkt hoch. ADAC: hinten ab 1,85 m Körpergröße zu wenig Kopffreiheit."
+   },
+   "kofferraum": {
+    "l": 530,
+    "l_max": 1545,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (auch hinten)",
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/preview/SEAL-U-DM-i_Facelift-2027_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/BYD_Seal_U_170140.jpg/330px-BYD_Seal_U_170140.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/BYD_Seal_U_170140.jpg/960px-BYD_Seal_U_170140.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/BYD_Seal_U_170140.jpg/1920px-BYD_Seal_U_170140.jpg",
+     "titel": "File:BYD Seal U 170140.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_170140.jpg",
+     "lizenz": "CC0",
+     "urheber": "Trop86"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg/330px-BYD_Seal_U_DM-i_DSC_9308.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg/960px-BYD_Seal_U_DM-i_DSC_9308.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/BYD_Seal_U_DM-i_DSC_9308.jpg/1920px-BYD_Seal_U_DM-i_DSC_9308.jpg",
+     "titel": "File:BYD Seal U DM-i DSC 9308.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9308.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/BYD_Seal_U_DM-i_DSC_9305.jpg/330px-BYD_Seal_U_DM-i_DSC_9305.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/BYD_Seal_U_DM-i_DSC_9305.jpg/960px-BYD_Seal_U_DM-i_DSC_9305.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/BYD_Seal_U_DM-i_DSC_9305.jpg/1920px-BYD_Seal_U_DM-i_DSC_9305.jpg",
+     "titel": "File:BYD Seal U DM-i DSC 9305.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Seal_U_DM-i_DSC_9305.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 290.23,
+     "rate_brutto": 345.37,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane SE, Garching (Leasinggeber)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: SEAL U DM-i Comfort, 0 € Anzahlung. Nur Gewerbekunden. Verfügbar erst 07/2027. Überführung 'keine Angabe'.",
+     "variante": "SEAL U DM-i Comfort"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 282.64,
+     "rate_brutto": 336.34,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane SE, Garching (Leasinggeber)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471",
+     "datum": "02.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: SEAL U DM-i Comfort, 0 € Anzahlung. Nur Gewerbekunden. Verfügbar erst 07/2027. Überführung 'keine Angabe'.",
+     "variante": "SEAL U DM-i Comfort"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 296.45,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/seal-u-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: SEAL U DM-i Boost (18,3 kWh, 80 km elektrisch). Fahrzeugpreis 24.870 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "SEAL U DM-i Boost (18"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 226.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 4500,
+     "schlussrate_brutto": 29114.4,
+     "kaufpreis_brutto": 41990.0,
+     "zins_eff": 1.69,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/seal-u-dm-i",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: SEAL U DM-i Design (nicht Referenz: Allrad, 51.990 €). Kaufpreis 51990 € zzgl. Überführung, Nachlass 10.000,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 225,82 €, 46 Folgeraten à 226.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "SEAL U DM-i Design",
+     "abweichend": true,
+     "abweichung": "Allrad, 51.990 €",
+     "raten_summe": 10621.82
+    }
+   ],
+   "notiz": "Boost 44.990 € (18,3 kWh, 80 km, ebenfalls Sitzheizung und 360°-Kamera), Design 51.990 € (Allrad, 114 km). Preise und Daten gelten für das Facelift (Broschüre 'Facelift 2027'). Zwei der drei Bilder zeigen die Version vor dem Facelift (2025), das erste das Facelift. Das günstige Allane-Angebot ist erst ab 07/2027 lieferbar.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-sealion-7",
+   "modell": "SEALION 7",
+   "variante": "Comfort (82,5 kWh, Heckantrieb)",
+   "antrieb": "E",
+   "karosserie": "Mittelklasse-SUV (Coupé-Form)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 49990,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX012026.json",
+   "reichweite_km": 482,
+   "akku_kwh": 82.5,
+   "verbrauch_kwh_100": 19.9,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4830,
+    "breite_mm": 1925,
+    "hoehe_mm": 1620,
+    "radstand_mm": 2930,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/260617_BYD_Leaflet_SEALION_7.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1000,
+    "kopf_hinten_mm": 900,
+    "bein_vorne_mm": 1090,
+    "bein_hinten_mm": 990,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/byd/sealion-7/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, je Maß der größte Wert (Sitz ganz hinten), Median über alle Varianten der Generation; keine eigene Messung wie beim ADAC. ADAC veröffentlicht in seinen Autotests keine Innenmaße in mm, daher einheitlich cars-data.com. Keine Schulterbreite angegeben."
+   },
+   "kofferraum": {
+    "l": 520,
+    "l_max": 1789,
+    "frunk_l": 58,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/260617_BYD_Leaflet_SEALION_7.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (beheizt und belüftet, hinten beheizt)",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/260617_BYD_Leaflet_SEALION_7.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg/330px-BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg/960px-BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg/1920px-BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg",
+     "titel": "File:BYD Sealion 7 Performance – f 09012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7_Performance_%E2%80%93_f_09012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg/330px-BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg/960px-BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg/1920px-BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg",
+     "titel": "File:BYD Sealion 7 Performance – h 09012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Sealion_7_Performance_%E2%80%93_h_09012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg/330px-2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg/960px-2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg/1920px-2025_BYD_Sealion_7_in_Leiden%2C_The_Netherlands.jpg",
+     "titel": "File:2025 BYD Sealion 7 in Leiden, The Netherlands.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2025_BYD_Sealion_7_in_Leiden,_The_Netherlands.jpg",
+     "lizenz": "CC BY 4.0",
+     "urheber": "Rutger van der Maar"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 398.94,
+     "rate_brutto": null,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
+     "url": "https://www.byd.com/de/angebot-2026/sealion-7",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: SEALION 7 Comfort. Fahrzeugpreis 33.400 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
+     "variante": "SEALION 7 Comfort"
+    },
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 359.0,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 6000,
+     "schlussrate_brutto": 26994.6,
+     "kaufpreis_brutto": 46527.0,
+     "zins_eff": 2.49,
+     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
+     "url": "https://www.byd.com/de/angebot-2026/sealion-7",
+     "datum": "02.12.2026",
+     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: SEALION 7 Comfort. Kaufpreis 49990 € zzgl. Überführung, Nachlass 3.463,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 349,61 €, 46 Folgeraten à 359.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
+     "variante": "SEALION 7 Comfort",
+     "raten_summe": 16863.61
+    }
+   ],
+   "notiz": "Design AWD 55.990 €, Excellence AWD 60.990 € (91,3 kWh, 502 km). Verbrauch im Datenblatt als 199,0 Wh/km angegeben. Werte aus dem Datenblatt per Bild abgelesen (Textebene der PDF defekt). leasingmarkt.de listet am 02.12.2026 kein aktives Sealion-7-Angebot; 36 Monate offen.",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-tang",
+   "modell": "TANG",
+   "variante": "Flagship (108,8 kWh, Allrad, 7 Sitze)",
+   "antrieb": "E",
+   "karosserie": "großes SUV (7-Sitzer)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 75000,
+   "blp_quelle": "https://cms-api.byd.com/car/byd/de/CX006007.json",
+   "reichweite_km": 530,
+   "akku_kwh": 108.8,
+   "verbrauch_kwh_100": 24.0,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4970,
+    "breite_mm": 1955,
+    "hoehe_mm": 1745,
+    "radstand_mm": 2820,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/TANG_Brochure_DE.pdf"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 235,
+    "l_max": 1655,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/TANG_Brochure_DE.pdf"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera)",
+    "sitzheizung": "ja (beheizt, belüftet, Massage)",
+    "quelle": "https://www.byd.com/material/byd-site/de/preview/TANG_Brochure_DE.pdf"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/2024_BYD_Tang_GIMS_2024_1X7A2258.jpg/330px-2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/2024_BYD_Tang_GIMS_2024_1X7A2258.jpg/960px-2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/2024_BYD_Tang_GIMS_2024_1X7A2258.jpg/1920px-2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+     "titel": "File:2024 BYD Tang GIMS 2024 1X7A2258.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2258.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/2024_BYD_Tang_GIMS_2024_1X7A2342.jpg/330px-2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/2024_BYD_Tang_GIMS_2024_1X7A2342.jpg/960px-2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/2024_BYD_Tang_GIMS_2024_1X7A2342.jpg/1920px-2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+     "titel": "File:2024 BYD Tang GIMS 2024 1X7A2342.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2342.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/2024_BYD_Tang_GIMS_2024_1X7A2306.jpg/330px-2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/2024_BYD_Tang_GIMS_2024_1X7A2306.jpg/960px-2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/2024_BYD_Tang_GIMS_2024_1X7A2306.jpg/1920px-2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+     "titel": "File:2024 BYD Tang GIMS 2024 1X7A2306.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2024_BYD_Tang_GIMS_2024_1X7A2306.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [],
+   "notiz": "Nur eine Variante, Listenpreis 75.000 € – weit über 50.000 €. Kofferraum 235 l mit dritter Reihe, 940 l mit umgeklappter dritter Reihe, 1.655 l maximal. Kein BYD-Angebot und kein Gewerbeleasing auf leasingmarkt.de gefunden. Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-atto-8",
+   "modell": "ATTO 8",
+   "variante": "Design RWD (115 kWh)",
+   "antrieb": "E",
+   "karosserie": "großes SUV (7-Sitzer)",
+   "verfuegbar": "angekündigt 03/2027",
+   "blp_brutto": null,
+   "blp_quelle": "https://www.byd.com/de/presse/byd-atto-8-paris-motor-show-2026",
+   "reichweite_km": 653,
+   "akku_kwh": 115.0,
+   "verbrauch_kwh_100": null,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": null,
+    "breite_mm": null,
+    "hoehe_mm": null,
+    "radstand_mm": null,
+    "quelle": "https://www.byd.com/de/presse/byd-atto-8-paris-motor-show-2026"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße)."
+   },
+   "kofferraum": {
+    "l": 270,
+    "l_max": 1960,
+    "frunk_l": 136,
+    "quelle": "https://www.byd.com/de/presse/byd-atto-8-paris-motor-show-2026"
+   },
+   "pflicht": {
+    "carplay": "unklar",
+    "rueckfahrkamera": "unklar",
+    "sitzheizung": "ja (Vordersitze beheizt, belüftet, Massage)",
+    "quelle": "https://www.byd.com/de/presse/byd-atto-8-paris-motor-show-2026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg/330px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg/960px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg/1920px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+     "titel": "File:BYD Atto 8 Auto Zuerich 2026 IMG 9279.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9279.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg/330px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg/960px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg/1920px-BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+     "titel": "File:BYD Atto 8 Auto Zuerich 2026 IMG 9280.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:BYD_Atto_8_Auto_Zuerich_2026_IMG_9280.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [],
+   "notiz": "BYD nennt als Verkaufsstart nur 'erstes Quartal 2027' (03/2027 = spätester Monat). Noch kein Preis, keine Maße, kein Verbrauch veröffentlicht. Kofferraum 270 l mit dritter Reihe, 1.960 l maximal. Excellence AWD: 570 kW, 602 km. Nur zwei Bilder auf Wikimedia Commons (Auto Zürich 2026).",
+   "marke": "BYD"
+  },
+  {
+   "id": "byd-shark",
+   "modell": "SHARK DMO",
+   "variante": "Design",
+   "antrieb": "PHEV",
+   "karosserie": "Pick-up (Doppelkabine)",
+   "verfuegbar": "angekündigt 02/2027",
+   "blp_brutto": null,
+   "blp_quelle": "https://www.byd.com/material/__EU/byd-site/de/news-de/press/2026/10.26/PR-261022_BYD-SHARK-Launch.pdf",
+   "reichweite_km": 675,
+   "akku_kwh": 32.2,
+   "verbrauch_kwh_100": null,
+   "el_reichweite_km": 90,
+   "aussen": {
+    "laenge_mm": 5457,
+    "breite_mm": 2155,
+    "hoehe_mm": 1925,
+    "radstand_mm": 3260,
+    "quelle": "https://www.byd.com/de/hybrid-fahrzeuge/shark"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße in mm gefunden (cars-data.com ohne Werte, ADAC ohne mm-Angaben, BYD-Datenblatt ohne Innenmaße). BYD nennt hinten 'nahezu 90 Zentimeter' Beinfreiheit (Pressemitteilung), kein genauer Wert."
+   },
+   "kofferraum": {
+    "l": null,
+    "l_max": null,
+    "frunk_l": null,
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/news-de/press/2026/10.26/PR-261022_BYD-SHARK-Launch.pdf"
+   },
+   "pflicht": {
+    "carplay": "unklar",
+    "rueckfahrkamera": "unklar",
+    "sitzheizung": "ja (beheizt und belüftet)",
+    "quelle": "https://www.byd.com/material/__EU/byd-site/de/news-de/press/2026/10.26/PR-261022_BYD-SHARK-Launch.pdf"
+   },
+   "bilder": [],
+   "angebote": [],
+   "notiz": "Laut BYD-Pressemitteilung vom 22.10.2026 Einführung in Deutschland 'Mitte des ersten Quartals 2027'. Kein Preis veröffentlicht, nicht im Konfigurator. Gewichteter Verbrauch 18,8 kWh/100 km plus 3,5 l/100 km (byd.com/de/hybrid-fahrzeuge/shark). Pick-up mit Ladefläche statt Kofferraum – als Zweitwagen eher ungeeignet. Keine Bilder gesucht.",
+   "marke": "BYD"
+  },
+  {
+   "id": "leapmotor-t03",
+   "modell": "T03",
+   "variante": "T03 (einzige Ausführung), 37,3 kWh, 70 kW",
+   "antrieb": "E",
+   "karosserie": "Kleinwagen, 5-türig (Schrägheck)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 18900,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7",
+   "reichweite_km": 275,
+   "akku_kwh": 37.3,
+   "verbrauch_kwh_100": 15.7,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 3620,
+    "breite_mm": 1652,
+    "hoehe_mm": 1577,
+    "radstand_mm": 2400,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1000,
+    "kopf_hinten_mm": 890,
+    "bein_vorne_mm": 1020,
+    "bein_hinten_mm": 820,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/t03/2024/37-3kwh-design-109805--109805/specs",
+    "hinweis": "cars-data.com, Herstellerangaben, geräumigster Wert (oberer Wert der Spanne: Bein vorn 820–1.020, Kopf vorn 950–1.000, Bein hinten 620–820 mm; Kopf hinten 890 mm); beide T03-Varianten identisch (Median = Wert). Innenbreite nicht angegeben. ADAC-Autotest (Körpergrößen-Methode): vorn Sitz für bis 1,85 m, Innenbreite schmal; hinten Beinfreiheit nur bis knapp 1,75 m, Kopffreiheit bis 1,90 m; Viersitzer."
+   },
+   "kofferraum": {
+    "l": 210,
+    "l_max": 880,
+    "frunk_l": null,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7"
+   },
+   "pflicht": {
+    "carplay": "unklar",
+    "rueckfahrkamera": "ja (Serie)",
+    "sitzheizung": "nein (nicht erhältlich)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/t03-documents/t03_brochure_de.pdf?sfvrsn=3af4aae0_7"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg/330px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg/960px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg/1920px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor T03 Auto Zuerich 2024 DSC 6327.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_Auto_Zuerich_2024_DSC_6327.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg/330px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg/960px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg/1920px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor T03 Auto Zuerich 2024 DSC 6323.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_Auto_Zuerich_2024_DSC_6323.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg/330px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg/960px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg/1920px-Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor T03 Auto Zuerich 2024 DSC 6325.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_Auto_Zuerich_2024_DSC_6325.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 170.59,
+     "rate_brutto": 203,
+     "ueberfuehrung_netto": 915.8,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane SE via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-t03/12860067",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor T03 Design - frei konfigurierbar!“, Privat- & Gewerbekunden, vsl. Mai 2027, Bruttolistenpreis laut Inserat 18.900,00 €. Überführung laut Inserat 1089.80 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Allane, frei konfigurierbar."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 142.02,
+     "rate_brutto": 169,
+     "ueberfuehrung_netto": 915.8,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane SE via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-t03/12860067",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor T03 Design - frei konfigurierbar!“, Privat- & Gewerbekunden, vsl. Mai 2027, Bruttolistenpreis laut Inserat 18.900,00 €. Überführung laut Inserat 1089.80 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Allane, frei konfigurierbar."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 5000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 175,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/t03",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 18900 € (T03 – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "T03",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Kleiner als ein VW Golf (3,62 m) – erfüllt das Kriterium „größer als Golf“ nicht. CarPlay widersprüchlich: ADAC-Autotest sagt „Apple CarPlay und Android Auto sind für den T03 nicht erhältlich“, ADAC-Autokatalog (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/t03/1generation/337001/) führt Smartphone-Integration als Serie, die Leapmotor-Ausstattungsliste 12/2026 nennt kein CarPlay. Sitzheizung laut ADAC-Autotest nicht erhältlich, in der Ausstattungsliste nicht enthalten. Nur Viersitzer. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-b03x",
+   "modell": "B03X",
+   "variante": "Design ProMax, 53,0 kWh, 145 kW",
+   "antrieb": "E",
+   "karosserie": "Kompakt-SUV (Crossover)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 30400,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b03x-documents/b03x_brochure_de.pdf?sfvrsn=ddfcccf5_7",
+   "reichweite_km": 382,
+   "akku_kwh": 53.0,
+   "verbrauch_kwh_100": 15.7,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4270,
+    "breite_mm": 1810,
+    "hoehe_mm": 1635,
+    "radstand_mm": 2605,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b03x-documents/b03x_brochure_de.pdf?sfvrsn=ddfcccf5_7"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/b03x/2026/53wh-promax-design--112294/specs",
+    "hinweis": "Methode wie BYD/Xpeng: cars-data.com (Herstellerangaben, geräumigster Wert = oberer Wert der Spanne, Sitz ganz hinten). Für dieses Modell führt cars-data.com keine Innenmaße (geprüft 02.12.2026); auch Leapmotor DE und ADAC (kein Autotest) liefern keine mm-Werte. "
+   },
+   "kofferraum": {
+    "l": 407,
+    "l_max": 1358,
+    "frunk_l": null,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b03x-documents/b03x_brochure_de.pdf?sfvrsn=ddfcccf5_7"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamera; Look nur Rückfahrkamera)",
+    "sitzheizung": "ja (nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b03x-documents/b03x_brochure_de.pdf?sfvrsn=ddfcccf5_7"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg/330px-Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg/960px-Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg/1920px-Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B03X Leonberg 2026 IMG 8589.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B03X_Leonberg_2026_IMG_8589.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg/330px-Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg/960px-Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg/1920px-Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B03X Leonberg 2026 IMG 8584.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B03X_Leonberg_2026_IMG_8584.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg/330px-Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg/960px-Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg/1920px-Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B03X Auto Zuerich 2026 IMG 8664.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B03X_Auto_Zuerich_2026_IMG_8664.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 275,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/b03x",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 25900 € (Look Pro – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "Look Pro",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Länge 4,27 m – etwa Golf-Länge, nicht größer. Andere Variante: Look Pro 39,8 kWh, 130 kW, 25.900 €, 292 km, ohne Sitzheizung. Kofferraumwerte laut Leapmotor inkl. „Giga Box“ (Unterflurfach): 407 l bis Laderaumabdeckung, 475 l bis Dach, 1.358 l umgeklappt bis Dach. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-b05",
+   "modell": "B05",
+   "variante": "Design ProMax, 67,1 kWh, 160 kW",
+   "antrieb": "E",
+   "karosserie": "Kompaktklasse, 5-türiges Schrägheck (Fastback)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 33400,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b05-documents/b05_brochure_de.pdf?sfvrsn=45673cad_9",
+   "reichweite_km": 482,
+   "akku_kwh": 67.1,
+   "verbrauch_kwh_100": 15.9,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4430,
+    "breite_mm": 1880,
+    "hoehe_mm": 1520,
+    "radstand_mm": 2735,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b05-documents/b05_brochure_de.pdf?sfvrsn=45673cad_9"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/b05/2026/67-1kwh-promax-design--112053/specs",
+    "hinweis": "Methode wie BYD/Xpeng: cars-data.com (Herstellerangaben, geräumigster Wert = oberer Wert der Spanne, Sitz ganz hinten). Für dieses Modell führt cars-data.com keine Innenmaße (geprüft 02.12.2026); auch Leapmotor DE und ADAC (kein Autotest) liefern keine mm-Werte. "
+   },
+   "kofferraum": {
+    "l": 295,
+    "l_max": 1205,
+    "frunk_l": null,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b05-documents/b05_brochure_de.pdf?sfvrsn=45673cad_9"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Panoramakamera, auch Look)",
+    "sitzheizung": "ja (nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b05-documents/b05_brochure_de.pdf?sfvrsn=45673cad_9"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Leapmotor_B05_IMG_8272.jpg/330px-Leapmotor_B05_IMG_8272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Leapmotor_B05_IMG_8272.jpg/960px-Leapmotor_B05_IMG_8272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Leapmotor_B05_IMG_8272.jpg/1920px-Leapmotor_B05_IMG_8272.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B05 IMG 8272.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B05_IMG_8272.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg/330px-Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg/960px-Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg/1920px-Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B05 front Poznań Motor Show 2026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Peżot"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg/330px-Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg/960px-Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg/1920px-Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B05 rear Poznań Motor Show 2026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B05_rear_Pozna%C5%84_Motor_Show_2026.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Peżot"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 309,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/b05",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 31400 € (Look ProMax – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "Look ProMax",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Andere Variante: Look ProMax 67,1 kWh, 31.400 €, ohne Sitzheizung. Kofferraum: 295 l bis Laderaumabdeckung, 357 l bis Dach, 803 l umgeklappt bis Abdeckung, 1.205 l bis Dach. Kofferraum kleiner als beim ID.3 (385 l). In der Broschüre steht in der Tabelle „Elektrische Reichweite 638 km“ – das ist laut ADAC der Innerorts-Wert (WLTP City 638 km); kombiniert 482 km. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-b10",
+   "modell": "B10",
+   "variante": "BEV ProMax EU-Design, 68,7 kWh, 160 kW (in Saragossa gebaut)",
+   "antrieb": "E",
+   "karosserie": "Kompakt-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 35400,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9",
+   "reichweite_km": 450,
+   "akku_kwh": 68.7,
+   "verbrauch_kwh_100": 17.6,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4515,
+    "breite_mm": 1885,
+    "hoehe_mm": 1655,
+    "radstand_mm": 2735,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/b10/2025/67-1kwh-promax-design--110828/specs",
+    "hinweis": "Methode wie BYD/Xpeng: cars-data.com (Herstellerangaben, geräumigster Wert = oberer Wert der Spanne, Sitz ganz hinten). Für dieses Modell führt cars-data.com keine Innenmaße (geprüft 02.12.2026); auch Leapmotor DE und ADAC (kein Autotest) liefern keine mm-Werte. "
+   },
+   "kofferraum": {
+    "l": 390,
+    "l_max": 1475,
+    "frunk_l": 25,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Panoramakamera, auch EU-Look)",
+    "sitzheizung": "ja (Vordersitze beheizt und belüftet, nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/330px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/960px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/1920px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 Design Pro Max – f 25012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/330px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/960px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/1920px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 Design Pro Max – h 25012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/330px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/960px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/1920px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 IAA 2025 DSC 1468.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_IAA_2025_DSC_1468.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 326.89,
+     "rate_brutto": 389,
+     "ueberfuehrung_netto": 1172.27,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Schwarzkopf GmbH via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor B10 BEV 67.1kWh Design Pro Max“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 35.050,00 €. Überführung laut Inserat 1395.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Nächstgelegene Variante: Design ProMax 67,1 kWh (älterer China-Bau, 434 km WLTP) statt EU-Design 68,7 kWh. Günstiger, aber ohne Sitzheizung: Allane EU-Life ProMax 68,7 kWh 281,51/252,10 € netto (36/48 Mon.), https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12777287",
+     "variante": "Design ProMax 67"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 300.84,
+     "rate_brutto": 358,
+     "ueberfuehrung_netto": 1172.27,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Schwarzkopf GmbH via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor B10 BEV 67.1kWh Design Pro Max“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 35.050,00 €. Überführung laut Inserat 1395.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Nächstgelegene Variante: Design ProMax 67,1 kWh statt EU-Design 68,7 kWh.",
+     "variante": "Design ProMax 67"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 335,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/b10",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (EU-Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "EU-Look",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Andere Varianten: EU-Look 33.400 € (ohne Sitzheizung), ProMax DYNAMIC designed by Irmscher 40.000 €. Leapmotor gibt den Kofferraum als Spanne an (390–490 l, umgeklappt 960–1.475 l); ADAC-Katalog nennt 490/1.475 l. Hier der untere Wert als „l“. Ältere Varianten mit 56,2/67,1 kWh (China-Bau) laufen aus; Händler bieten sie teils noch als Lagerwagen an. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-b10-hybrid-ev",
+   "modell": "B10 Hybrid EV",
+   "variante": "Hybrid EV Design, 18,8 kWh + 1,5-l-Benziner als Generator, 160 kW",
+   "antrieb": "REEV",
+   "karosserie": "Kompakt-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 34900,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9",
+   "reichweite_km": 900,
+   "akku_kwh": 18.8,
+   "verbrauch_kwh_100": 12.0,
+   "el_reichweite_km": 86,
+   "aussen": {
+    "laenge_mm": 4530,
+    "breite_mm": 1885,
+    "hoehe_mm": 1655,
+    "radstand_mm": 2735,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/b10/2026/hybrid-ev-design--111642/specs",
+    "hinweis": "Methode wie BYD/Xpeng: cars-data.com (Herstellerangaben, geräumigster Wert = oberer Wert der Spanne, Sitz ganz hinten). Für dieses Modell führt cars-data.com keine Innenmaße (geprüft 02.12.2026); auch Leapmotor DE und ADAC (kein Autotest) liefern keine mm-Werte. "
+   },
+   "kofferraum": {
+    "l": 305,
+    "l_max": 1415,
+    "frunk_l": null,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Panoramakamera, auch Look)",
+    "sitzheizung": "ja (Vordersitze beheizt und belüftet, nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/b10-documents/b10_brochure_de.pdf?sfvrsn=2f6d833_9"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/330px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/960px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/1920px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 Design Pro Max – f 25012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/330px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/960px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg/1920px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 Design Pro Max – h 25012026.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_%E2%80%93_h_25012026.jpg",
+     "lizenz": "CC BY-SA 3.0 de",
+     "urheber": "© M 93"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/330px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/960px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Leapmotor_B10_IAA_2025_DSC_1468.jpg/1920px-Leapmotor_B10_IAA_2025_DSC_1468.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor B10 IAA 2025 DSC 1468.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_IAA_2025_DSC_1468.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 297.48,
+     "rate_brutto": 354,
+     "ueberfuehrung_netto": 1000.0,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Hanser + Leiber GmbH & Co. KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12935872",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor B10 PLUG-IN-HYBRID Design - LAGERWAGEN - SOFORT VERFÜGBAR  IN 89073 ULM!! FÖRDERFÄHIG!!“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 34.550,00 €. Überführung laut Inserat 1190.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung 120 € brutto. Ohne Anzahlung. Lagerwagen, sofort verfügbar."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 278.15,
+     "rate_brutto": 331,
+     "ueberfuehrung_netto": 1000.0,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Hanser + Leiber GmbH & Co. KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12935872",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor B10 PLUG-IN-HYBRID Design - LAGERWAGEN - SOFORT VERFÜGBAR  IN 89073 ULM!! FÖRDERFÄHIG!!“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 34.550,00 €. Überführung laut Inserat 1190.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung 120 € brutto. Ohne Anzahlung. Lagerwagen, sofort verfügbar."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 325,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/b10",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "Hybrid EV Look",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Verbrauch WLTP gewichtet 12,0 kWh + 2,4 l/100 km; bei leerer Batterie 6,1 l/100 km; Tank 50 l; DC-Laden nur 46 kW. Andere Variante: Look 33.400 € (ohne Sitzheizung). Kofferraum laut Leapmotor 305–420 l, umgeklappt 875–1.415 l; kein Frunk ausgewiesen. Bilder zeigen den B10 BEV – Karosserie gleich, Antrieb auf Fotos nicht unterscheidbar. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-c10",
+   "modell": "C10",
+   "variante": "BEV Pro Design, 69,9 kWh, 165 kW",
+   "antrieb": "E",
+   "karosserie": "Mittelklasse-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 40600,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7",
+   "reichweite_km": 430,
+   "akku_kwh": 69.9,
+   "verbrauch_kwh_100": 18.3,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4739,
+    "breite_mm": 1900,
+    "hoehe_mm": 1680,
+    "radstand_mm": 2825,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/c10/2024-suv-5303/69-9kwh-design--109809/specs",
+    "hinweis": "cars-data.com führt für den C10 keine Innenmaße (geprüft 02.12.2026). Nur zur Orientierung, andere Quelle und Methode: CarExpert (Australien, Herstellerangabe C10 Design MJ 2025, https://www.carexpert.com.au/leapmotor/c10/2025/design/interior) nennt Kopf vorn 1.009, hinten 1.015, Bein vorn 937, hinten 951 mm – nicht mit den cars-data-Werten vergleichbar."
+   },
+   "kofferraum": {
+    "l": 435,
+    "l_max": 1600,
+    "frunk_l": 30,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamerasystem, auch Look)",
+    "sitzheizung": "ja (Sitzheizung und -belüftung vorne, nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg/330px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg/960px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg/1920px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:2027 Leapmotor C10 Auto Zuerich 2026 IMG 8659.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8659.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg/330px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg/960px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg/1920px-2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:2027 Leapmotor C10 Auto Zuerich 2026 IMG 8661.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2027_Leapmotor_C10_Auto_Zuerich_2026_IMG_8661.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg/330px-Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg/960px-Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg/1920px-Leapmotor_C10_Leonberg_2026_IMG_8600_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor C10 Leonberg 2026 IMG 8600 (cropped).jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_Leonberg_2026_IMG_8600_(cropped).jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 352.1,
+     "rate_brutto": 419,
+     "ueberfuehrung_netto": 1256.3,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Sieber Automobile GmbH & Co. KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/11682777",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor C10 Vollaustattung***Bestellung***“, Privat- & Gewerbekunden, vsl. Dezember 2026, Bruttolistenpreis laut Inserat 38.700,00 €. Überführung laut Inserat 1495.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Variante im Inserat nicht benannt („Vollausstattung“, 420 km, Sitzheizung/-belüftung vorne laut Ausstattungsliste) – entspricht dem C10 Design vor der Modellpflege 10/2026; beim Händler prüfen."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 335.29,
+     "rate_brutto": 399,
+     "ueberfuehrung_netto": 1256.3,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Sieber Automobile GmbH & Co. KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/11682777",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor C10 Vollaustattung***Bestellung***“, Privat- & Gewerbekunden, vsl. Dezember 2026, Bruttolistenpreis laut Inserat 38.700,00 €. Überführung laut Inserat 1495.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Variante nicht benannt (Vollausstattung, Sitzheizung) – beim Händler prüfen."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 385,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/c10",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Pro Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "Pro Look",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Andere Varianten: Pro Look 39.100 € (ohne Sitzheizung); ProMax Design 81,9 kWh, 220 kW, 510 km, 43.400 €; ProMax AWD Design 46.400 €; DYNAMIC 50.000/53.000 €. Kofferraum: 435 l bis Abdeckung, 580 l bis Dach, 1.090 l umgeklappt bis Abdeckung, 1.600 l bis Dach. Seit 10/2026 aktualisierter C10 (ADAC-Katalog „ab 10/26“, 165 kW statt 160 kW); CarPlay laut Ausstattungsliste 12/2026 Serie – frühere C10 hatten kein natives CarPlay (CarExpert-Bericht zu Hardware-Update). Anhängelast 1.500 kg. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "leapmotor-c10-hybrid-ev",
+   "modell": "C10 Hybrid EV",
+   "variante": "Hybrid EV Design, 28,4 kWh + 1,5-l-Benziner als Generator, 162 kW",
+   "antrieb": "REEV",
+   "karosserie": "Mittelklasse-SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 40600,
+   "blp_quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7",
+   "reichweite_km": 986,
+   "akku_kwh": 28.4,
+   "verbrauch_kwh_100": 16.1,
+   "el_reichweite_km": 124,
+   "aussen": {
+    "laenge_mm": 4739,
+    "breite_mm": 1900,
+    "hoehe_mm": 1680,
+    "radstand_mm": 2825,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://cars-data.com/en/leapmotor/c10/2024-suv-5304/reev-28-4kwh-design--110197/specs",
+    "hinweis": "cars-data.com führt für den C10 REEV keine Innenmaße (https://cars-data.com/en/leapmotor/c10/2024-suv-5304/reev-28-4kwh-design--110197/specs, geprüft 02.12.2026). Karosserie wie C10 BEV; zur Orientierung siehe Hinweis dort (CarExpert, andere Methode)."
+   },
+   "kofferraum": {
+    "l": 390,
+    "l_max": 1555,
+    "frunk_l": null,
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (360°-Kamerasystem, auch Look)",
+    "sitzheizung": "ja (Sitzheizung und -belüftung vorne, nur Design)",
+    "quelle": "https://www.leapmotor.net/docs/lpmiwebsitededelibraries/c10-documents/c10_brochure_de.pdf?sfvrsn=a22fd306_7"
+   },
+   "bilder": [
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg/330px-Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg/960px-Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg/1920px-Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor C10 EREV Auto Zuerich 2025 DSC 3449 (cropped).jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_EREV_Auto_Zuerich_2025_DSC_3449_(cropped).jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg/330px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg/960px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg/1920px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor C10 EREV Classic-Gala 2025 DSC 0779.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    },
+    {
+     "klein": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg/330px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "gross": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg/960px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "voll": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg/1920px-Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "titel": "File:Leapmotor C10 EREV Classic-Gala 2025 DSC 0780.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0780.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 342.86,
+     "rate_brutto": 408,
+     "ueberfuehrung_netto": 1084.03,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Tönnemann GmbH & Co KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor C10 REEV Design⚡️950KM REICHWEITE *SOFORT-VERFÜGBAR*360°KAMERA+20\\\\\"ALUFELGEN*“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 39.900,00 €. Überführung laut Inserat 1290.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung 249 € brutto. Ohne Anzahlung. REEV Design, sofort verfügbar. Ein Gromes-Inserat ist günstiger (322,59/304,99 € netto), nennt aber keine Variante: https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/13414356",
+     "variante": "https://www"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 321.01,
+     "rate_brutto": 382,
+     "ueberfuehrung_netto": 1084.03,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Autohaus Tönnemann GmbH & Co KG via leasingmarkt.de",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264",
+     "datum": "02.12.2026",
+     "hinweis": "Inserat „Leapmotor C10 REEV Design⚡️950KM REICHWEITE *SOFORT-VERFÜGBAR*360°KAMERA+20\\\\\"ALUFELGEN*“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 39.900,00 €. Überführung laut Inserat 1290.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung 249 € brutto. Ohne Anzahlung. REEV Design, sofort verfügbar."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 375,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
+     "url": "https://www.leapmotor.net/de-de/modelle/c10",
+     "datum": "02.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "variante": "Hybrid EV Look",
+     "abweichend": true
+    }
+   ],
+   "notiz": "Verbrauch WLTP gewichtet 16,1 kWh + 1,7 l/100 km; bei leerer Batterie 6,3 l/100 km; DC-Laden 65 kW; kein Frunk; Tank 50 l. Andere Variante: Look 39.100 € (ohne Sitzheizung). Kofferraum 390 l bis Abdeckung, 535 l bis Dach, 1.040/1.555 l umgeklappt. Bilder zeigen den C10 EREV vor der Modellpflege 10/2026. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
+   "marke": "Leapmotor"
+  },
+  {
+   "id": "xpeng-g6",
+   "modell": "G6",
+   "variante": "RWD Standard Range",
+   "antrieb": "E",
+   "karosserie": "SUV-Coupé",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 43600,
+   "blp_quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+   "reichweite_km": 480,
+   "akku_kwh": 68.5,
+   "verbrauch_kwh_100": 16.6,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4758,
+    "breite_mm": 1920,
+    "hoehe_mm": 1650,
+    "radstand_mm": 2890,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1085,
+    "kopf_hinten_mm": 990,
+    "bein_vorne_mm": 1120,
+    "bein_hinten_mm": 1040,
+    "breite_vorne_mm": 1455,
+    "breite_hinten_mm": 1420,
+    "quelle": "https://cars-data.com/en/xpeng/g6/dimensions",
+    "hinweis": "cars-data.com, Generation ab 2025 (Facelift): Herstellerangaben, „roomiest measurement (seat fully back)“, Median über alle Varianten; Breite = Schulterbreite. Kein ADAC-Innenmaß verfügbar (ADAC-Autotest nur Vor-Facelift, Platz nur als Körpergröße)."
+   },
+   "kofferraum": {
+    "l": 571,
+    "l_max": 1374,
+    "frunk_l": null,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe mit 360°-Kamera, Serie)",
+    "sitzheizung": "ja (beheizte Vordersitze, Serie)",
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg/330px-XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg/960px-XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg/1920px-XPeng_G6_%282025%29_IAA_2025_DSC_1710_%28cropped%29.jpg",
+     "titel": "File:XPeng G6 (2025) IAA 2025 DSC 1710 (cropped).jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G6_(2025)_IAA_2025_DSC_1710_(cropped).jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg/330px-XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg/960px-XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg/1920px-XPeng_G6_%282025%29_IAA_2025_DSC_1799.jpg",
+     "titel": "File:XPeng G6 (2025) IAA 2025 DSC 1799.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G6_(2025)_IAA_2025_DSC_1799.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg/330px-XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg/960px-XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg/1920px-XPeng_G6_%282025%29_IAA_2025_DSC_1804.jpg",
+     "titel": "File:XPeng G6 (2025) IAA 2025 DSC 1804.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G6_(2025)_IAA_2025_DSC_1804.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 359.0,
+     "rate_brutto": 427.21,
+     "ueberfuehrung_netto": 1189.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-g6/13349206",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range („Design“, 185 kW). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung laut Beispielrechnung 1.415,40 € brutto = 1.189,41 € netto gerechnet; Beispielrechnung nennt zusätzlich Schlusszahlung 1.308 € brutto. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen.",
+     "schlusszahlung_netto": 1099.16
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 315.0,
+     "rate_brutto": 374.85,
+     "ueberfuehrung_netto": 1189.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-g6/13349206",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range („Design“, 185 kW). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung laut Beispielrechnung 1.415,40 € brutto = 1.189,41 € netto gerechnet; Beispielrechnung (48 Mon.) nennt zusätzlich Schlusszahlung 1.308 € brutto, Kaufoptionspreis 19.838 € brutto. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen.",
+     "schlusszahlung_netto": 1099.16
+    }
+   ],
+   "notiz": "Weitere Varianten (Xpeng-Preisliste Stand 10/2026): RWD Long Range 47.600 € (80,8 kWh brutto, 525 km, 17,5 kWh/100 km), AWD Performance 51.600 € (510 km). Reichweite Standard Range widersprüchlich: Preisliste 10/2026 480 km (18 Zoll) bzw. 470 km (20 Zoll); Modellseite xpeng.com/de/model/g6 und ADAC-Autokatalog 455 km (ADAC: 17,3 kWh/100 km). Frunk nicht angegeben. Tech-Prämie 2.500 € brutto bei Barkauf bis 31.12.2026; 0,99-%-Finanzierung (12–48 Monate) bis 31.12.2026 bei teilnehmenden Händlern, ohne veröffentlichtes Rechenbeispiel. Keine 3-Wege-Rechnung gefunden.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-l03",
+   "modell": "L03",
+   "variante": "RWD Standard Range",
+   "antrieb": "E",
+   "karosserie": "SUV-Coupé",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 35600,
+   "blp_quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/37c883ebfd164c0d8287756b8c20ae93.pdf?name=Germany_L03_TechSpecs_112026",
+   "reichweite_km": 445,
+   "akku_kwh": 58.2,
+   "verbrauch_kwh_100": 15.3,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4650,
+    "breite_mm": 1920,
+    "hoehe_mm": 1600,
+    "radstand_mm": 2850,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/37c883ebfd164c0d8287756b8c20ae93.pdf?name=Germany_L03_TechSpecs_112026"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße gefunden (weder ADAC noch Hersteller noch cars-data.com)."
+   },
+   "kofferraum": {
+    "l": 367,
+    "l_max": 1131,
+    "frunk_l": 89,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/37c883ebfd164c0d8287756b8c20ae93.pdf?name=Germany_L03_TechSpecs_112026"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe mit 360°-Kamera, Serie)",
+    "sitzheizung": "ja (beheizte Vordersitze, Serie)",
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/37c883ebfd164c0d8287756b8c20ae93.pdf?name=Germany_L03_TechSpecs_112026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg/330px-XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg/960px-XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg/1920px-XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg",
+     "titel": "File:XPeng MONA L03 Auto Zuerich 2026 IMG 9075.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_MONA_L03_Auto_Zuerich_2026_IMG_9075.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/2026_Xpeng_L03_Long_Range_Ultra.jpg/330px-2026_Xpeng_L03_Long_Range_Ultra.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/2026_Xpeng_L03_Long_Range_Ultra.jpg/960px-2026_Xpeng_L03_Long_Range_Ultra.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/2026_Xpeng_L03_Long_Range_Ultra.jpg/1920px-2026_Xpeng_L03_Long_Range_Ultra.jpg",
+     "titel": "File:2026 Xpeng L03 Long Range Ultra.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:2026_Xpeng_L03_Long_Range_Ultra.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Chanokchon"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg/330px-XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg/960px-XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg/1920px-XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg",
+     "titel": "File:XPeng L03 EV Standard Range Rock Gray 02.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_L03_EV_Standard_Range_Rock_Gray_02.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Ethan Llamas"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "3-Wege-Finanzierung",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 299,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 4500,
+     "schlussrate_brutto": 18690,
+     "kaufpreis_brutto": 36535.0,
+     "zins_eff": 0.99,
+     "anbieter": "Autohaus Moll (Deal auf sparneuwagen.de)",
+     "url": "https://www.sparneuwagen.de/xpeng-l03-leasing-178204/",
+     "datum": "12.10.2026",
+     "hinweis": "Privatkunden, brutto. RWD Standard Range, 48 Monate, Gesamtlaufleistung 40.000 km, effektiver Jahreszins 0,99 %, Nettodarlehensbetrag 32.035 €, Gesamtbetrag 33.042 € (37.542 € inkl. Anzahlung). Kaufpreis nicht genannt (Nettodarlehen + Anzahlung = 36.535 €, gerechnet). Lieferzeit laut Deal ca. 240 Tage. Datum = Veröffentlichung des Deals; Stand heute nicht geprüft. Keine 36-Monats-Rechnung gefunden.",
+     "raten_summe": 14352.0
+    }
+   ],
+   "notiz": "Modellstart Deutschland laut ADAC 11/2026. Weitere Varianten (Preisliste Stand 10/2026): Long Range 38.600 € (71,1 kWh, 520 km), Performance AWD 41.600 €, Performance Ultra 46.600 €, PowerX Long Range (Range-Extender) 38.600 € (37,2 kWh, 215 km elektrisch, 1.017 km gesamt). Frunk 89 l nur RWD-Varianten (AWD 44 l, PowerX ohne). Kein aktuelles Gewerbe-Leasing gefunden: LeasingMarkt-Inserat 13271145 (Performance Ultra, 499 € brutto, 36 Mon., 5.000 km, Privat & Gewerbe) „derzeit nicht verfügbar“; GoLeasy am 02.12.2026: 0 Angebote. Auf Commons heißt das Modell teils „Mona L03“.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-p7plus",
+   "modell": "P7+",
+   "variante": "RWD Standard Range",
+   "antrieb": "E",
+   "karosserie": "Fließhecklimousine",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 46600,
+   "blp_quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf?name=Germany_P7%2B_TechSpecs_112026",
+   "reichweite_km": 455,
+   "akku_kwh": 61.7,
+   "verbrauch_kwh_100": 15.2,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 5071,
+    "breite_mm": 1937,
+    "hoehe_mm": 1512,
+    "radstand_mm": 3000,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf?name=Germany_P7%2B_TechSpecs_112026"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": 1480,
+    "breite_hinten_mm": 1440,
+    "quelle": "https://assets.adac.de/image/upload/v1792504472/xpeng-p7plus-long-range__2__ikt8jp.pdf",
+    "hinweis": "ADAC-Autotest P7+ Long Range (Messung ADAC): Innenbreite vorn 148 cm, hinten 144 cm. Kopf-/Beinfreiheit gibt der ADAC nur als Körpergröße an: Beinfreiheit vorn bis 1,93 m, Kopffreiheit vorn bis 2,11 m, Kopffreiheit hinten bis 1,91 m, Beinfreiheit hinten bis 2,20 m (Vordersitz auf 1,85 m) – daher keine mm-Werte."
+   },
+   "kofferraum": {
+    "l": 573,
+    "l_max": 1931,
+    "frunk_l": null,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf?name=Germany_P7%2B_TechSpecs_112026"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe mit 360°-Kamera, Serie)",
+    "sitzheizung": "ja (beheizte Vordersitze, Serie)",
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/48fbcb09ca414e8aa700f91dba452733.pdf?name=Germany_P7%2B_TechSpecs_112026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg/330px-XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg/960px-XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg/1920px-XPeng_P7%2B_%282026%29_Auto_Zuerich_2026_IMG_8745.jpg",
+     "titel": "File:XPeng P7+ (2026) Auto Zuerich 2026 IMG 8745.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_P7%2B_(2026)_Auto_Zuerich_2026_IMG_8745.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/XPeng_P7%2B_%282026%29_IMG_7245.jpg/330px-XPeng_P7%2B_%282026%29_IMG_7245.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/XPeng_P7%2B_%282026%29_IMG_7245.jpg/960px-XPeng_P7%2B_%282026%29_IMG_7245.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/XPeng_P7%2B_%282026%29_IMG_7245.jpg/1920px-XPeng_P7%2B_%282026%29_IMG_7245.jpg",
+     "titel": "File:XPeng P7+ (2026) IMG 7245.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_P7%2B_(2026)_IMG_7245.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/XPeng_P7%2B_%282026%29_IMG_7350.jpg/330px-XPeng_P7%2B_%282026%29_IMG_7350.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/XPeng_P7%2B_%282026%29_IMG_7350.jpg/960px-XPeng_P7%2B_%282026%29_IMG_7350.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/XPeng_P7%2B_%282026%29_IMG_7350.jpg/1920px-XPeng_P7%2B_%282026%29_IMG_7350.jpg",
+     "titel": "File:XPeng P7+ (2026) IMG 7350.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_P7%2B_(2026)_IMG_7350.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 413.0,
+     "rate_brutto": 491.47,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-p7/13344889",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range (61,7 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung laut Beispielrechnung 1.451,10 € brutto = 1.219,41 € netto gerechnet. Die Beispielrechnung im Inserat (48 Mon. à 475 € brutto) passt nicht zur Ratentabelle (370 € netto = 440,30 € brutto) – Tabellenwert übernommen. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 370.0,
+     "rate_brutto": 440.3,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-p7/13344889",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range (61,7 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung laut Beispielrechnung 1.451,10 € brutto = 1.219,41 € netto gerechnet; Beispielrechnung nennt Schlusszahlung 1.398 € brutto, Kaufoptionspreis 20.271 € brutto, aber Rate 475 € brutto (weicht von Tabelle ab). Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen.",
+     "schlusszahlung_netto": 1174.79
+    }
+   ],
+   "notiz": "Preisliste 10/2026 nennt „voraussichtliche technische Daten, vorbehaltlich Homologation“. Weitere Varianten: RWD Long Range 49.600 € (74,9 kWh, 530 km, 16,4 kWh/100 km) – passt ebenfalls unter 50.000 €; AWD Performance 53.600 €. Reichweite Standard Range mit 19-Zoll-Rädern. ADAC misst 415 l Kofferraum (bis 1.990 l, ADAC-Methode) statt 573 l VDA. Kein Frunk-Wert angegeben. Ab Long Range Sitzheizung auch hinten. Tech-Prämie 2.500 € bei Barkauf bis 31.12.2026; 0,99-%-Finanzierung ohne Rechenbeispiel.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-g9",
+   "modell": "G9",
+   "variante": "RWD Standard Range",
+   "antrieb": "E",
+   "karosserie": "SUV",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 59600,
+   "blp_quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+   "reichweite_km": 502,
+   "akku_kwh": 79.0,
+   "verbrauch_kwh_100": 18.4,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4891,
+    "breite_mm": 1937,
+    "hoehe_mm": 1680,
+    "radstand_mm": 2998,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026"
+   },
+   "innen": {
+    "kopf_vorne_mm": 1070,
+    "kopf_hinten_mm": 1030,
+    "bein_vorne_mm": 1070,
+    "bein_hinten_mm": 950,
+    "breite_vorne_mm": 1480,
+    "breite_hinten_mm": 1440,
+    "quelle": "https://cars-data.com/en/xpeng/g9/dimensions",
+    "hinweis": "cars-data.com: Herstellerangaben, „roomiest measurement (seat fully back)“, Median über alle Varianten der Generation 2023–heute (schließt Vor-Facelift ein); Breite = Schulterbreite. ADAC-Autotest (G9 Performance, Vor-Facelift) nennt Platz nur als Körpergröße."
+   },
+   "kofferraum": {
+    "l": 660,
+    "l_max": 1576,
+    "frunk_l": 71,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe mit 360°-Kamera, Serie)",
+    "sitzheizung": "ja (beheizte Vordersitze, Serie; auch hinten)",
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/XPeng_G9_%282025%29_IMG_6528.jpg/330px-XPeng_G9_%282025%29_IMG_6528.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/XPeng_G9_%282025%29_IMG_6528.jpg/960px-XPeng_G9_%282025%29_IMG_6528.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/XPeng_G9_%282025%29_IMG_6528.jpg/1920px-XPeng_G9_%282025%29_IMG_6528.jpg",
+     "titel": "File:XPeng G9 (2025) IMG 6528.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9_(2025)_IMG_6528.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/XPeng_G9_%282025%29_IMG_6524.jpg/330px-XPeng_G9_%282025%29_IMG_6524.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/XPeng_G9_%282025%29_IMG_6524.jpg/960px-XPeng_G9_%282025%29_IMG_6524.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/XPeng_G9_%282025%29_IMG_6524.jpg/1920px-XPeng_G9_%282025%29_IMG_6524.jpg",
+     "titel": "File:XPeng G9 (2025) IMG 6524.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9_(2025)_IMG_6524.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg/330px-XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg/960px-XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg/1920px-XPeng_G9_%282025%29_IAA_2025_DSC_2054_%28cropped%29.jpg",
+     "titel": "File:XPeng G9 (2025) IAA 2025 DSC 2054 (cropped).jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9_(2025)_IAA_2025_DSC_2054_(cropped).jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander-93"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 503.0,
+     "rate_brutto": 598.57,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-g9/13358549",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range (79 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto laut Beispielrechnung (exkl. MwSt.). Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 455.0,
+     "rate_brutto": 541.45,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-g9/13358549",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante RWD Standard Range (79 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto laut Beispielrechnung; Schlusszahlung 1.502,52 € netto, Kaufoptionspreis 22.788,23 € netto. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen."
+    }
+   ],
+   "notiz": "Listenpreis über 50.000 €. Weitere Varianten: RWD Long Range 63.600 € (93,1 kWh, 585 km), AWD Performance 72.600 € (Luftfederung, Höhe 1.670 mm). ADAC misst 445 l Kofferraum (+45 l Unterboden, bis 1.605 l). Tech-Prämie 5.000 € bei Barkauf bis 31.12.2026; Premium-Paket gratis nur ab Long Range.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-g9l",
+   "modell": "G9L",
+   "variante": "7-Sitzer RWD Long Range Ultra",
+   "antrieb": "E",
+   "karosserie": "SUV (7-Sitzer)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 74600,
+   "blp_quelle": "https://www.xpeng.com/de/model/G9L",
+   "reichweite_km": 591,
+   "akku_kwh": 110.0,
+   "verbrauch_kwh_100": 21.1,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 5120,
+    "breite_mm": 1999,
+    "hoehe_mm": 1788,
+    "radstand_mm": 3100,
+    "quelle": "https://www.xpeng.com/de/model/G9L"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße gefunden."
+   },
+   "kofferraum": {
+    "l": 259,
+    "l_max": 935,
+    "frunk_l": 65,
+    "quelle": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353136/"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe vorn und hinten mit Front- und Heckkamera)",
+    "sitzheizung": "unklar",
+    "quelle": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353136/"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg/330px-XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg/960px-XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg/1920px-XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg",
+     "titel": "File:XPeng G9L Auto Zuerich 2026 IMG 8675.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9L_Auto_Zuerich_2026_IMG_8675.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg/330px-XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg/960px-XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg/1920px-XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg",
+     "titel": "File:XPeng G9L Auto Zuerich 2026 IMG 8677.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9L_Auto_Zuerich_2026_IMG_8677.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/XPeng_G9L_003.jpg/330px-XPeng_G9L_003.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/XPeng_G9L_003.jpg/960px-XPeng_G9L_003.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/XPeng_G9L_003.jpg/1920px-XPeng_G9L_003.jpg",
+     "titel": "File:XPeng G9L 003.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_G9L_003.jpg",
+     "lizenz": "CC0",
+     "urheber": "JustAnotherCarDesigner"
+    }
+   ],
+   "angebote": [],
+   "notiz": "Listenpreis deutlich über 50.000 €. Akku 110 kWh brutto / 102 kWh netto laut ADAC-Autokatalog (nicht auf xpeng.com). Kofferraum laut ADAC 259 l (alle Reihen) / 935 l (7-Sitzer, 3. Reihe umgeklappt; 6-Sitzer 1.330 l); electrive nennt 367 l bei voller Bestuhlung – widersprüchlich. Sitzheizung vorne nicht ausdrücklich belegt (Hersteller: „klimatisierte Massagesitze“, electrive: Sitzheizung hinten). Varianten auf xpeng.com: 7-Sitzer AWD Performance Ultra 79.600 €, 6-Sitzer AWD Performance Ultra 85.600 € (electrive nennt die beiden AWD-Preise vertauscht). Bestellbar seit 13.10.2026 (electrive), erste Auslieferungen Dezember 2026; ADAC führt Modellstart 03/2027. Keine Herstellerpreisliste als PDF, kein Leasing- oder Finanzierungsangebot gefunden.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-x9",
+   "modell": "X9",
+   "variante": "FWD Standard Range",
+   "antrieb": "E",
+   "karosserie": "Van (7-Sitzer)",
+   "verfuegbar": "bestellbar",
+   "blp_brutto": 77600,
+   "blp_quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026",
+   "reichweite_km": 535,
+   "akku_kwh": 94.8,
+   "verbrauch_kwh_100": 20.0,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 5316,
+    "breite_mm": 1988,
+    "hoehe_mm": 1785,
+    "radstand_mm": 3160,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026",
+    "hinweis": "Hersteller nennt nur Innenraumhöhe 1.360 mm; keine Kopf-/Bein-/Breitenmaße gefunden."
+   },
+   "kofferraum": {
+    "l": 625,
+    "l_max": 2386,
+    "frunk_l": null,
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026"
+   },
+   "pflicht": {
+    "carplay": "ja",
+    "rueckfahrkamera": "ja (Einparkhilfe mit 360°-Kamera, Serie)",
+    "sitzheizung": "ja (beheizte und belüftete Sitze erste Reihe, Serie)",
+    "quelle": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/862978fe309a4f8992a54160720278b9.pdf?name=Germany_X9_TechSpecs_112026"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_X9_%282026%29_IMG_8189.jpg/330px-XPeng_X9_%282026%29_IMG_8189.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_X9_%282026%29_IMG_8189.jpg/960px-XPeng_X9_%282026%29_IMG_8189.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/XPeng_X9_%282026%29_IMG_8189.jpg/1920px-XPeng_X9_%282026%29_IMG_8189.jpg",
+     "titel": "File:XPeng X9 (2026) IMG 8189.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_X9_(2026)_IMG_8189.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/XPeng_X9_%282026%29_IMG_8194.jpg/330px-XPeng_X9_%282026%29_IMG_8194.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/XPeng_X9_%282026%29_IMG_8194.jpg/960px-XPeng_X9_%282026%29_IMG_8194.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/XPeng_X9_%282026%29_IMG_8194.jpg/1920px-XPeng_X9_%282026%29_IMG_8194.jpg",
+     "titel": "File:XPeng X9 (2026) IMG 8194.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_X9_(2026)_IMG_8194.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Alexander Migl"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/XPeng_X9_2026_in_Guangzhou_20260223.jpg/330px-XPeng_X9_2026_in_Guangzhou_20260223.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/XPeng_X9_2026_in_Guangzhou_20260223.jpg/960px-XPeng_X9_2026_in_Guangzhou_20260223.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/XPeng_X9_2026_in_Guangzhou_20260223.jpg/1920px-XPeng_X9_2026_in_Guangzhou_20260223.jpg",
+     "titel": "File:XPeng X9 2026 in Guangzhou 20260223.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_X9_2026_in_Guangzhou_20260223.jpg",
+     "lizenz": "CC BY-SA 4.0",
+     "urheber": "Tim Wu"
+    }
+   ],
+   "angebote": [
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 654.0,
+     "rate_brutto": 778.26,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto laut Beispielrechnung (exkl. MwSt.). Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen."
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 599.0,
+     "rate_brutto": 712.81,
+     "ueberfuehrung_netto": 1219.41,
+     "anzahlung_brutto": 0,
+     "schlussrate_brutto": null,
+     "kaufpreis_brutto": null,
+     "zins_eff": null,
+     "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267",
+     "datum": "02.12.2026",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto; Schlusszahlung 1.956,30 € netto, Kaufoptionspreis 29.670,59 € netto laut Beispielrechnung. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen."
+    }
+   ],
+   "notiz": "Listenpreis deutlich über 50.000 €. Kofferraum 625 l bei voller Bestuhlung, 2.386 l umgeklappt (VDA). Weitere Varianten: Long Range 81.600 € (110 kWh NCM, 615 km), Performance AWD 86.600 €. Verbrauch Standard Range: Preisliste 20,0 kWh/100 km, Modellseite 20,2 kWh/100 km. Tech-Prämie 5.000 € bei Barkauf bis 31.12.2026.",
+   "marke": "Xpeng"
+  },
+  {
+   "id": "xpeng-l05",
+   "modell": "L05",
+   "variante": "noch offen (Europa-Daten nicht veröffentlicht)",
+   "antrieb": "E",
+   "karosserie": "SUV",
+   "verfuegbar": "angekündigt 01/2027",
+   "blp_brutto": null,
+   "blp_quelle": "https://www.electrive.net/2026/11/02/xpeng-stellt-mittelklasse-suv-l05-vor-und-kuendigt-deutschlandstart-an/",
+   "reichweite_km": null,
+   "akku_kwh": null,
+   "verbrauch_kwh_100": null,
+   "el_reichweite_km": null,
+   "aussen": {
+    "laenge_mm": 4870,
+    "breite_mm": 1930,
+    "hoehe_mm": 1636,
+    "radstand_mm": 2940,
+    "quelle": "https://insideevs.de/news/813833/xpeng-l05-vorstellung-daten-preise/"
+   },
+   "innen": {
+    "kopf_vorne_mm": null,
+    "kopf_hinten_mm": null,
+    "bein_vorne_mm": null,
+    "bein_hinten_mm": null,
+    "breite_vorne_mm": null,
+    "breite_hinten_mm": null,
+    "quelle": null,
+    "hinweis": "Keine Innenmaße veröffentlicht."
+   },
+   "kofferraum": {
+    "l": 702,
+    "l_max": 1913,
+    "frunk_l": 102,
+    "quelle": "https://insideevs.de/news/813833/xpeng-l05-vorstellung-daten-preise/"
+   },
+   "pflicht": {
+    "carplay": "unklar",
+    "rueckfahrkamera": "unklar",
+    "sitzheizung": "unklar",
+    "quelle": "https://www.xpeng.com/de/campaign/L05-Teaser"
+   },
+   "bilder": [
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/XPeng_Mona_L05_MY2027_IMG01.jpg/330px-XPeng_Mona_L05_MY2027_IMG01.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/XPeng_Mona_L05_MY2027_IMG01.jpg/960px-XPeng_Mona_L05_MY2027_IMG01.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/XPeng_Mona_L05_MY2027_IMG01.jpg/1920px-XPeng_Mona_L05_MY2027_IMG01.jpg",
+     "titel": "File:XPeng Mona L05 MY2027 IMG01.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_Mona_L05_MY2027_IMG01.jpg",
+     "lizenz": "CC0",
+     "urheber": "Poprace"
+    },
+    {
+     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/XPeng_Mona_L05_001.jpg/330px-XPeng_Mona_L05_001.jpg",
+     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/XPeng_Mona_L05_001.jpg/960px-XPeng_Mona_L05_001.jpg",
+     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/XPeng_Mona_L05_001.jpg/1920px-XPeng_Mona_L05_001.jpg",
+     "titel": "File:XPeng Mona L05 001.jpg",
+     "seite": "https://commons.wikimedia.org/wiki/File:XPeng_Mona_L05_001.jpg",
+     "lizenz": "CC0",
+     "urheber": "JustAnotherCarDesigner"
+    }
+   ],
+   "angebote": [],
+   "notiz": "Nur angekündigt: Xpeng-Teaserseite „Demnächst“; Marktstart Deutschland „Anfang 2027“, Europapremiere und deutsche Preise auf der Brussels Motor Show (8.–17.01.2027). Monat 01/2027 = Premiere, Auslieferung offen. Alle Maße und Kofferraum sind Werte der China-Version (Mona L05); electrive nennt Höhe 1,64 m. China: Akku 58,2 bzw. 71,1 kWh LFP, außerdem Range-Extender (EREV) mit 37,2 kWh; ob der REEV nach Europa kommt, ist offen. WLTP 439/521 km sind Schätzungen von CarNewsChina, nicht offiziell – daher null. Nur zwei Commons-Bilder vorhanden (China-Version).",
+   "marke": "Xpeng"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+/* Leasing Fahrzeug › BYD, Leapmotor, Xpeng – ergänzt leasing-fahrzeug.css und leasing-anfragen.css */
+.db-kopf + [data-lc-stand] { margin-top: var(--s3); }
+.lc-scroll { margin: 0 0 var(--s3); }
+.lc-groesse, .lc-preise { min-width: 100%; }
+.lc-groesse th, .lc-groesse td { vertical-align: top; }
+.lc-groesse td, .lc-groesse th { padding-right: var(--s3); }
+.lc-groesse .lc-neu { padding-left: var(--s3); border-left: 1px solid var(--linie); }
+.lc-gruppen th { padding-bottom: 2px; border-bottom: 0; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.lc-gruppen th + th { padding-left: var(--s3); border-left: 1px solid var(--linie); }
+.lc-name { min-width: 9.5rem; }
+.lc-name small { display: block; margin: 2px 0 0 !important; }
+.la-vgl td.lc-name a { font-weight: 500; }
+.lc-ref td { color: var(--ink); }
+/* Abweichung zum ID.3: mehr schwarz, weniger grau */
+.la-vgl td small.lc-d { display: block; margin: 2px 0 0; font-size: var(--fs-xs); }
+.la-vgl td small.lc-d--mehr { color: var(--ink); font-weight: 600; }
+.la-vgl td small.lc-d--weniger, .la-vgl td small.lc-d--gleich { color: var(--grey-50); }
+/* Längenbalken: Fläche = Länge des Modells, Strich = Länge des ID.3 */
+.lc-balken { position: relative; display: block; width: 7.5rem; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--linie-leicht); }
+.lc-balken i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--ink); }
+.lc-balken b { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--hl); box-shadow: 0 0 0 1px var(--ink); }
+.lc-ref .lc-balken i { background: var(--grey-50); }
+/* Preise: Zellen dürfen umbrechen */
+.lc-preise td { white-space: normal; min-width: 10.5rem; vertical-align: top; }
+.lc-preise td small.la-unter { display: block; margin: 2px 0 0; }
+.lc-privatangebot { font-style: italic; }
+.lc-q { white-space: nowrap; }
+.lc-ohne { margin-top: var(--s3); }
+/* Modellkarten */
+.lc-marke { margin: var(--s7) 0 var(--s4); font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 600; }
+.lc-marke:first-child { margin-top: var(--s3); }
+.lc-passt { margin: var(--s2) 0 0; font-size: var(--fs-s); font-weight: 600; color: var(--ink); }
+.lc-passt--nein { font-weight: 500; color: var(--grey-70); }
+.lc-pflicht { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s3) 0 0; }
+.lc-pf { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--linie); font-size: var(--fs-xs); font-weight: 500; color: var(--grey-70); }
+.lc-pf--ja { border-color: var(--ink); color: var(--ink); }
+.lc-pf--nein { text-decoration: line-through; color: var(--grey-50); }
+@media (max-width: 760px) {
+  .lc-name { position: sticky; left: 0; z-index: 1; min-width: 8rem; background: #fff; }
+  .lc-ref .lc-name { background: var(--linie-leicht); }
+  .lc-balken { width: 5rem; }
+}

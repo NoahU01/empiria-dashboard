@@ -2418,6 +2418,27 @@ html[data-farbe="dunkel"] .vg-box ul { color: var(--ink); }
 html[data-farbe="dunkel"] .vg-zwischen { border-bottom: 1px solid var(--linie); color: var(--ink); }
 html[data-farbe="dunkel"] .la-privatleasing { background: var(--hl); color: #f2f2f7; }
 
+/* ---- assets/leasing-china.css ---- */
+html[data-farbe="dunkel"] .lc-groesse .lc-neu { border-left: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .lc-gruppen th { color: var(--ink); }
+html[data-farbe="dunkel"] .lc-gruppen th + th { border-left: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .lc-ref td { color: var(--ink); }
+html[data-farbe="dunkel"] .la-vgl td small.lc-d--mehr { color: var(--ink); }
+html[data-farbe="dunkel"] .la-vgl td small.lc-d--weniger, html[data-farbe="dunkel"] .la-vgl td small.lc-d--gleich { color: var(--grey-50); }
+html[data-farbe="dunkel"] .lc-balken { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .lc-balken i { background: var(--ink); }
+html[data-farbe="dunkel"] .lc-balken b { background: var(--hl); box-shadow: 0 0 0 1px var(--ink); }
+html[data-farbe="dunkel"] .lc-ref .lc-balken i { background: var(--grey-50); }
+html[data-farbe="dunkel"] .lc-passt { color: var(--ink); }
+html[data-farbe="dunkel"] .lc-passt--nein { color: var(--grey-70); }
+html[data-farbe="dunkel"] .lc-pf { border: 1px solid var(--linie); color: var(--grey-70); }
+html[data-farbe="dunkel"] .lc-pf--ja { border-color: var(--ink); color: var(--ink); }
+html[data-farbe="dunkel"] .lc-pf--nein { color: var(--grey-50); }
+@media (max-width: 760px) {
+html[data-farbe="dunkel"] .lc-name { background: #1c1c1e; }
+html[data-farbe="dunkel"] .lc-ref .lc-name { background: var(--linie-leicht); }
+}
+
 /* ---- assets/leasing-fahrzeug.css ---- */
 html[data-farbe="dunkel"] .lf-profil div { border-top: 1px solid var(--linie); }
 html[data-farbe="dunkel"] .lf-profil dt { color: var(--grey-50); }
@@ -2766,4 +2787,7 @@ html[data-farbe="dunkel"] .vg-hinweis, html[data-farbe="dunkel"] .vg-hinweis b {
 html[data-farbe="dunkel"] .lf-deal { background: #2c2c2e; color: #f2f2f7; }
 /* Leasing: „la-leer“ heißt auch ein Kasten der LinkedIn-Seite – in den Leasing-Tabellen ohne dessen Fläche */
 html[data-farbe="dunkel"] .lf-vgl .la-leer, html[data-farbe="dunkel"] .vg-wert .la-leer { background: none; color: var(--grey-50); }
+/* Leasing › BYD, Leapmotor, Xpeng: feste Namensspalte am Telefon auf dem schwarzen Seitengrund */
+html[data-farbe="dunkel"] .lc-name { background: #000; }
+html[data-farbe="dunkel"] .lc-ref .lc-name { background: var(--linie-leicht); }
 
