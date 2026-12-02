@@ -24,3 +24,10 @@ html[data-farbe="dunkel"] .k7-etikett.k7-e-tinte { color: #1c1c1e; }
   body.d3 .d3-farbe { position: absolute; top: 4px; right: clamp(16px, 3vw, 40px); margin: 0; background: #fff; }
   html[data-farbe="dunkel"] body.d3 .d3-farbe { background: #1c1c1e; }
 }
+/* Leasing: gelbe Etiketten (Rückfrage an dich, Privatleasing, Hinweis im Vergleich) behalten dunkle Schrift */
+html[data-farbe="dunkel"] .la-chip--neu, html[data-farbe="dunkel"] .la-privatleasing,
+html[data-farbe="dunkel"] .vg-hinweis, html[data-farbe="dunkel"] .vg-hinweis b { color: #1a1817; }
+/* Leasing: Angebotskarten („Außergewöhnlich gut“, „Gebraucht“) bleiben dunkle Karten mit heller Schrift */
+html[data-farbe="dunkel"] .lf-deal { background: #2c2c2e; color: #f2f2f7; }
+/* Leasing: „la-leer“ heißt auch ein Kasten der LinkedIn-Seite – in den Leasing-Tabellen ohne dessen Fläche */
+html[data-farbe="dunkel"] .lf-vgl .la-leer, html[data-farbe="dunkel"] .vg-wert .la-leer { background: none; color: var(--grey-50); }

@@ -1551,6 +1551,13 @@ html[data-farbe="dunkel"] .kt-look .kt-info-tags { color: #a1a1a6; }
 html[data-farbe="dunkel"] .kt-look .db-kopf .kicker, html[data-farbe="dunkel"] .kt-look .db-kopf .kicker a { color: #a1a1a6 !important; }
 html[data-farbe="dunkel"].nur-plan body { background: #1c1c1e; }
 html[data-farbe="dunkel"].nur-plan .nurplan-host .pr-n { box-shadow: none; background: none; }
+html[data-farbe="dunkel"] .kt-br .kt-br-pos { color: var(--grey-50); }
+html[data-farbe="dunkel"] .kt-br .kt-br-vers { color: var(--grey-50); }
+html[data-farbe="dunkel"] .kt-br .kt-xmas-wahl button[data-j="true"][aria-pressed="true"] { background: var(--hl, #fff400); }
+@media (max-width: 600px) {
+html[data-farbe="dunkel"] .kt-br tr { border-bottom: 1px solid #38383a; }
+html[data-farbe="dunkel"] .kt-br td:nth-child(1) { color: var(--grey-50) !important; }
+}
 
 /* ---- assets/cockpit.css ---- */
 html[data-farbe="dunkel"] body.ck .ck-entwurf { color: var(--grey-50); }
@@ -2318,6 +2325,98 @@ html[data-farbe="dunkel"] .pj-verlauf-liste li > span { color: #a1a1a6; }
 html[data-farbe="dunkel"] .pj-verlauf-liste b { color: var(--tinte); }
 html[data-farbe="dunkel"] .pj-verlauf-liste small { color: #a1a1a6; }
 html[data-farbe="dunkel"] .pj-verlauf-liste p { color: #c7c7cc; }
+html[data-farbe="dunkel"] .pj-wege .e-k[aria-pressed="true"] { background: var(--tinte); border-color: var(--tinte); color: #fff; color: #1c1c1e; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .pj-wege .e-k[aria-pressed="true"] { background: #2c2c2e; color: #f2f2f7; }
+html[data-farbe="dunkel"] .pb-liste li { border-top: 1px solid #38383a; }
+html[data-farbe="dunkel"] .pb-d { color: var(--tinte); }
+html[data-farbe="dunkel"] .pb-d small, html[data-farbe="dunkel"] .pb-liste li div small { color: #a1a1a6; }
+html[data-farbe="dunkel"] .pb-liste li div b { color: var(--tinte); }
+html[data-farbe="dunkel"] .pb-ueber .pb-d, html[data-farbe="dunkel"] .pb-ueber div small { color: #c62828; }
+html[data-farbe="dunkel"] .pb-mehr { color: #a1a1a6; }
+html[data-farbe="dunkel"] .pb-lagebericht { border-top: 1px solid #38383a; background: none !important; box-shadow: none !important; }
+html[data-farbe="dunkel"] .pb-lagebericht summary h2 { color: #c7c7cc !important; }
+html[data-farbe="dunkel"] .pb-seite .pj-seite { border-top: 1px solid #38383a; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-liste li, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-lagebericht, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-seite .pj-seite { border-color: #e5e5ea; }
+html[data-farbe="dunkel"] .pb-raum > .lg-kasten, html[data-farbe="dunkel"] .pb-raum .pj-steckbrief, html[data-farbe="dunkel"] .pb-raum .pj-stand, html[data-farbe="dunkel"] .pb-raum .pj-spalte, html[data-farbe="dunkel"] .pb-raum .pj-klapp { background: none !important; box-shadow: none !important; }
+html[data-farbe="dunkel"] .pb-raum-titel { color: var(--tinte); }
+html[data-farbe="dunkel"] .pb-lage .pj-sb-details > summary h2 { color: #a1a1a6 !important; }
+html[data-farbe="dunkel"] .pb-lage .pj-sb-ziel { color: var(--tinte); }
+html[data-farbe="dunkel"] .pb-lage .pj-stand { border-top: 1px solid #38383a; }
+html[data-farbe="dunkel"] .pb-lage .pj-ampel { color: #c7c7cc; }
+html[data-farbe="dunkel"] .pb-aufgaben .pj-a { background: none; border-top: 1px solid #38383a; }
+html[data-farbe="dunkel"] .pb-aufgaben .pj-a.ist-offen { box-shadow: none; }
+html[data-farbe="dunkel"] .pb-aufgaben .pj-spalte-leer::after { border-top: 1px solid #38383a; color: #a1a1a6; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-lage .pj-stand, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-aufgaben .pj-a, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-aufgaben .pj-spalte-leer::after { border-color: #e5e5ea; }
+
+/* ---- assets/leasing-anfragen.css ---- */
+html[data-farbe="dunkel"] .la-lage { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .la-lage p { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-lage b { color: var(--ink); }
+html[data-farbe="dunkel"] .la-geprueft { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-vgl td small, html[data-farbe="dunkel"] .la-unter { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-ueb td:nth-child(3) { color: var(--ink); }
+html[data-farbe="dunkel"] .la-leer { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-fehlt { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-bildzelle img { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .la-z--raus td, html[data-farbe="dunkel"] .la-z--raus td a, html[data-farbe="dunkel"] .la-z--raus td b { color: #a1a1a6; }
+html[data-farbe="dunkel"] .la-chip, html[data-farbe="dunkel"] .la-wahl { border: 1px solid var(--linie); color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-chip--neu { background: var(--hl); border-color: var(--hl); color: #f2f2f7; }
+html[data-farbe="dunkel"] .la-chip--gut { background: var(--ink); border-color: var(--ink); color: var(--white); color: #1c1c1e; }
+html[data-farbe="dunkel"] .la-chip--warn { border-color: var(--ink); color: var(--ink); }
+html[data-farbe="dunkel"] .la-wahl--weiter { background: var(--ink); border-color: var(--ink); color: var(--white); color: #1c1c1e; }
+@media (max-width: 760px) {
+html[data-farbe="dunkel"] img.la-daumen { background: var(--linie-leicht); }
+}
+html[data-farbe="dunkel"] .la-zurueck a { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-zurueck a:hover { color: var(--ink); }
+html[data-farbe="dunkel"] .la-wahlknoepfe { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-wahlknoepfe button { border: 1px solid var(--linie); background: transparent; color: var(--ink); }
+html[data-farbe="dunkel"] .la-wahlknoepfe button:hover { border-color: var(--ink); }
+html[data-farbe="dunkel"] .la-wahlknoepfe button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); color: #1c1c1e; }
+html[data-farbe="dunkel"] .la-meldung { color: var(--ink); }
+html[data-farbe="dunkel"] .la-box { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .la-h3 { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-dl div { border-top: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .la-dl dt { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-dl dd { color: var(--ink); }
+html[data-farbe="dunkel"] .la-dl dd small { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-dl a { color: inherit; }
+html[data-farbe="dunkel"] .la-bild { background: var(--linie); }
+html[data-farbe="dunkel"] .la-pflicht li { border-top: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .la-ok { color: var(--ink); }
+html[data-farbe="dunkel"] .la-offen { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-klein { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-gruppe { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-v { border-top: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .la-v span { color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-v b { color: var(--ink); }
+html[data-farbe="dunkel"] .la-v p { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-fehler { color: var(--ink); }
+html[data-farbe="dunkel"] .la-angebot { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-heute td { background: var(--linie-leicht); border-bottom: 2px solid var(--ink); }
+html[data-farbe="dunkel"] .la-chip--heute { border-color: var(--grey-50); color: var(--ink); }
+html[data-farbe="dunkel"] .la-vgl td .la-pv b { color: var(--grey-70); }
+html[data-farbe="dunkel"] .la-vgl td .la-pv.la-best b, html[data-farbe="dunkel"] .la-vgl td .la-pv:only-child b { color: var(--ink); }
+html[data-farbe="dunkel"] .la-ueb tr.la-gruppe-zeile td { border-bottom: 1px solid var(--ink); color: var(--grey-50); }
+html[data-farbe="dunkel"] .la-vgl-link a { color: var(--ink); }
+html[data-farbe="dunkel"] .vg-titel { color: var(--ink); }
+html[data-farbe="dunkel"] .vg-titel span { color: var(--grey-70); }
+html[data-farbe="dunkel"] .vg-bild { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .vg-daumen button { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .vg-daumen button[aria-pressed="true"] { border-color: var(--ink); }
+html[data-farbe="dunkel"] .vg-hinweis { background: var(--hl); color: #f2f2f7; }
+html[data-farbe="dunkel"] .vg-tabelle { border-top: 1px solid var(--ink); }
+html[data-farbe="dunkel"] .vg-zeile { border-bottom: 1px solid var(--linie); }
+html[data-farbe="dunkel"] .vg-kopfzeile { color: var(--grey-50); }
+html[data-farbe="dunkel"] .vg-label { color: var(--grey-50); }
+html[data-farbe="dunkel"] .vg-wert { color: var(--ink); }
+html[data-farbe="dunkel"] .vg-wert small { color: var(--grey-50); }
+html[data-farbe="dunkel"] .vg-wichtig { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .vg-wichtig .vg-label { color: var(--ink); }
+html[data-farbe="dunkel"] .vg-box { background: var(--linie-leicht); }
+html[data-farbe="dunkel"] .vg-box ul { color: var(--ink); }
+html[data-farbe="dunkel"] .vg-zwischen { border-bottom: 1px solid var(--linie); color: var(--ink); }
+html[data-farbe="dunkel"] .la-privatleasing { background: var(--hl); color: #f2f2f7; }
 
 /* ---- assets/leasing-fahrzeug.css ---- */
 html[data-farbe="dunkel"] .lf-profil div { border-top: 1px solid var(--linie); }
@@ -2419,6 +2518,37 @@ html[data-farbe="dunkel"] .la-leer { background: #2c2c2e; color: var(--grey-70);
 html[data-farbe="dunkel"] .la-bm { background: var(--hl); color: var(--ink); }
 html[data-farbe="dunkel"] .la-beitrag { color: var(--grey-70); }
 html[data-farbe="dunkel"] .la-mehr { background: none; color: var(--grey-50); }
+
+/* ---- assets/oekosystem-2.css ---- */
+html[data-farbe="dunkel"] .oe2-unter { color: var(--grey-70); }
+html[data-farbe="dunkel"] .oe2-rolle { background: rgba(28,28,30,0.08); color: #fff; box-shadow: inset 0 0 0 1px #38383a; }
+html[data-farbe="dunkel"] .oe2-rolle:hover { background: var(--hl); color: var(--ink); box-shadow: none; }
+html[data-farbe="dunkel"] .oe-knoten--gross.is-offen .oe2-rolle { color: var(--ink); background: rgba(0,0,0,.06); box-shadow: inset 0 0 0 1px #e5e5ea; }
+html[data-farbe="dunkel"] .oe-knoten.ist-fehler:not(.is-offen) { border: 1.5px solid #f0495a; background: #2c2c2e; }
+html[data-farbe="dunkel"] .oe-knoten.ist-fehler::after { background: #f0495a; color: #fff; }
+html[data-farbe="dunkel"] .oe-draht.oe-draht--fehler { stroke: #f0495a; }
+html[data-farbe="dunkel"] .oe-draehte.ist-gefiltert .oe-draht--fehler.ist-hell { stroke: #f0495a; }
+html[data-farbe="dunkel"] .oe2 .oe-raum:has(.oe-plan--verdrahtung) .oe-feld { border: 1px solid #48484a; box-shadow: 0 0 0 100vmax rgba(26,24,23,.28), 0 24px 60px rgba(0,0,0,.18); }
+html[data-farbe="dunkel"] .oe-marke--laeuft { background: #2c2c2e; color: var(--grey-70); }
+html[data-farbe="dunkel"] .oe-marke--fehler { background: #f0495a; color: #fff; }
+html[data-farbe="dunkel"] .oe2-fehler .oe-feld-tag { color: #d6283a; }
+html[data-farbe="dunkel"] .oe2-fehler .oe-feld-liste li { color: var(--ink); }
+html[data-farbe="dunkel"] .oe2-fehler .oe-feld-liste li::before { background: #f0495a; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe-knoten.ist-fehler:not(.is-offen) { background: rgba(240,73,90,.14); }
+html[data-farbe="dunkel"] .oe2-regler-wort { color: var(--ink); }
+html[data-farbe="dunkel"] .oe2-regler-wort--geplant { color: var(--grey-50); }
+html[data-farbe="dunkel"] .oe2-schalter { background: #3a3a3c; }
+html[data-farbe="dunkel"] .oe2-schalter i { background: #1c1c1e; box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 0 0 .5px rgba(0,0,0,.06); }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2-schalter { background: #f2f2f7; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2-regler-wort { color: #fff; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2-regler-wort--geplant { color: #a1a1a6; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross { background: #f2f2f7; border-color: #636366; color: #fff; color: #1c1c1e; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross:hover { background: #f2f2f7; border-color: #636366; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross .oe-knoten-unter { color: rgba(255,255,255,.62); }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-marke--ausfuehrung, html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-marke--ansicht { background: rgba(255,244,0,.13); color: #fff400; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten.is-offen, html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross.is-offen { background: #f2f2f7; border-color: #fff400; color: #fff; color: #1c1c1e; }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten.is-offen .oe-knoten-unter, html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross.is-offen .oe-knoten-unter { color: rgba(255,255,255,.62); }
+html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross.is-offen .oe-marke--ausfuehrung, html[data-farbe="dunkel"][data-farbe="dunkel"] .oe2 .oe-knoten--gross.is-offen .oe-marke--ansicht { background: rgba(255,244,0,.13); color: #fff400; }
 
 /* ---- assets/oekosystem.css ---- */
 html[data-farbe="dunkel"] .oe-band { border: 1px solid #48484a; border-radius: var(--radius-card); background: #1c1c1e; }
@@ -2629,4 +2759,11 @@ html[data-farbe="dunkel"] .k7-etikett.k7-e-tinte { color: #1c1c1e; }
   body.d3 .d3-farbe { position: absolute; top: 4px; right: clamp(16px, 3vw, 40px); margin: 0; background: #fff; }
   html[data-farbe="dunkel"] body.d3 .d3-farbe { background: #1c1c1e; }
 }
+/* Leasing: gelbe Etiketten (Rückfrage an dich, Privatleasing, Hinweis im Vergleich) behalten dunkle Schrift */
+html[data-farbe="dunkel"] .la-chip--neu, html[data-farbe="dunkel"] .la-privatleasing,
+html[data-farbe="dunkel"] .vg-hinweis, html[data-farbe="dunkel"] .vg-hinweis b { color: #1a1817; }
+/* Leasing: Angebotskarten („Außergewöhnlich gut“, „Gebraucht“) bleiben dunkle Karten mit heller Schrift */
+html[data-farbe="dunkel"] .lf-deal { background: #2c2c2e; color: #f2f2f7; }
+/* Leasing: „la-leer“ heißt auch ein Kasten der LinkedIn-Seite – in den Leasing-Tabellen ohne dessen Fläche */
+html[data-farbe="dunkel"] .lf-vgl .la-leer, html[data-farbe="dunkel"] .vg-wert .la-leer { background: none; color: var(--grey-50); }
 
