@@ -48,78 +48,6 @@
    "lieferzeit_quelle": "https://www.volkswagen-automobile-hannover.de/grosskunden/lieferzeiten"
   },
   {
-   "id": "vw-golf-ehybrid",
-   "gruppe": "Deutsche Marken",
-   "marke": "VW",
-   "modell": "Golf eHybrid",
-   "antrieb": "PHEV",
-   "notiz": "Kompakt",
-   "bilder": [
-    {
-     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg/330px-Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg",
-     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg/960px-Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg",
-     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg/1920px-Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg",
-     "titel": "File:Volkswagen Golf VIII Facelift IMG 0375.jpg",
-     "seite": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Facelift_IMG_0375.jpg",
-     "lizenz": "CC BY-SA 4.0",
-     "urheber": "Alexander-93"
-    },
-    {
-     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg/330px-Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg",
-     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg/960px-Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg",
-     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg/1920px-Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg",
-     "titel": "File:Volkswagen Golf VIII Facelift IMG 9440.jpg",
-     "seite": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_Facelift_IMG_9440.jpg",
-     "lizenz": "CC BY-SA 4.0",
-     "urheber": "Alexander-93"
-    },
-    {
-     "klein": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg/330px-Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg",
-     "gross": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg/960px-Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg",
-     "voll": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg/1920px-Volkswagen_Golf_VIII_phase_2_%28int%C3%A9rieur%29.jpg",
-     "titel": "File:Volkswagen Golf VIII phase 2 (intérieur).jpg",
-     "seite": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_phase_2_(int%C3%A9rieur).jpg",
-     "lizenz": "CC BY-SA 4.0",
-     "urheber": "Y.Leclercq"
-    }
-   ],
-   "eckdaten": {
-    "reichweite_km": 143,
-    "kofferraum_l": 273
-   },
-   "verbrauch": {},
-   "lieferzeit_neu": "ca. 2 Monate für den Golf (VW-Großkundenliste); frühere eHybrid-Bestellangebote nannten 01–03/2027 (Stand 25.10.2026)",
-   "lieferzeit_quelle": "https://www.volkswagen-automobile-hannover.de/grosskunden/lieferzeiten",
-   "angebot": {
-    "anbieter": "VW Automobile Berlin, Spandau (leasingmarkt.de)",
-    "url": "https://www.leasingmarkt.de/leasing/pkw/volkswagen-golf/13098677",
-    "laufzeit": 48,
-    "rate_netto": 259.0,
-    "ueberfuehrung_netto": 1242.85,
-    "blp_brutto": 48955,
-    "lieferung": "03/2027, Bestellfahrzeug",
-    "version_ausstattung": "Golf GTE eHybrid, 131 km elektrisch; CarPlay, Rückfahrkamera, LED, 12,9-Zoll-Display; Sitzheizung nicht aufgeführt",
-    "pflicht_erfuellt": "unklar (Sitzheizung)",
-    "dezember": "nein",
-    "km_jahr": 10000,
-    "leasingfaktor": 0.63
-   },
-   "angebot_dez": {
-    "anbieter": "Auto Schütz, Groß-Umstadt (leasingmarkt.de)",
-    "url": "https://www.leasingmarkt.de/leasing/pkw/volkswagen-golf/13177317",
-    "laufzeit": 48,
-    "rate_netto": 277.0,
-    "ueberfuehrung_netto": 1294.1100000000001,
-    "blp_brutto": 62235,
-    "lieferung": "Lager, sofort",
-    "version_ausstattung": "Golf GTE eHybrid, Business-Premium-Paket, 128 km elektrisch; CarPlay, Rückfahrkamera, Sitzheizung, IQ.LIGHT Matrix, 12,9-Zoll-Display",
-    "pflicht_erfuellt": "ja",
-    "dezember": "ja",
-    "km_jahr": 10000,
-    "leasingfaktor": 0.53
-   }
-  },
-  {
    "id": "audi-a3-tfsie",
    "gruppe": "Deutsche Marken",
    "marke": "Audi",
@@ -1158,29 +1086,6 @@
  },
  "deals": [
   {
-   "marke": "VW",
-   "modell": "Golf GTE eHybrid, Lagerwagen",
-   "kurzname": "Golf GTE (Deal)",
-   "in_liste": true,
-   "anbieter": "Auto Schütz, Groß-Umstadt (leasingmarkt.de)",
-   "url": "https://www.leasingmarkt.de/leasing/pkw/volkswagen-golf/13177317",
-   "kunde": "Gewerbe",
-   "laufzeit": 48,
-   "km_jahr": 10000,
-   "sonderzahlung": 0,
-   "rate_netto": 277.0,
-   "ueberfuehrung_netto": 1294.11,
-   "blp_brutto": 62235,
-   "lieferung": "Lager, sofort",
-   "leasingfaktor": 0.53,
-   "antrieb": "PHEV",
-   "dezember": "ja",
-   "warum_so_gut": "Voll ausgestatteter Lagerwagen (Business-Premium-Paket, Matrix, Panoramadach, Standheizung), Rate mitten in der „Black Leasing Week“ bis 22.11.",
-   "haken": "Listenpreis 62.235 € – die 0,5 % ergeben rund 311 € geldwerten Vorteil im Monat. Kofferraum nur 273 l.",
-   "beleg_url": "https://www.leasingmarkt.de/leasing/pkw/volkswagen-golf/13177317",
-   "hinweis": "Auf der Seite 48 Monate und 10.000 km wählen."
-  },
-  {
    "marke": "Hyundai",
    "modell": "IONIQ 5 84 kWh Centriq, Lagerwagen",
    "kurzname": "IONIQ 5 84 kWh (Deal)",
@@ -1335,31 +1240,6 @@
   {
    "art": "3-Wege-Finanzierung",
    "marke": "VW",
-   "modell": "Golf GTE eHybrid",
-   "antrieb": "PHEV",
-   "ez": "12/2025",
-   "km_stand": 13900,
-   "reichweite_km": 115,
-   "blp_brutto": 51000,
-   "blp_hinweis": "geschätzt (Grundpreis 46.745 € plus Head-up-Display, Standheizung)",
-   "rate_netto": 236.0,
-   "rate_hinweis": "Kaufpreis 32.685 € (MwSt. ausweisbar), VW Bank 1,49 %, 0 € Anzahlung, Rate 281,91 €, Schlussrate 24.079 €; Monatskosten bei Rückgabe an den Händler nach Vorsteuer und Umsatzsteuer auf die Schlussrate",
-   "laufzeit": 36,
-   "km_jahr": 10000,
-   "ueberfuehrung_netto": 0,
-   "haendler": "Koch-BAG-Auto, Ellwangen",
-   "fahrzeit": "ca. 25 Min.",
-   "bewertung_haendler": "5 von 5 (39 Bewertungen)",
-   "ausstattung": "CarPlay, Rückfahrkamera, Sitzheizung, LED, Head-up-Display, Standheizung; Kofferraum 273 l",
-   "url": "https://www.autoscout24.de/angebote/volkswagen-golf-viii-gte-navi-led-kamera-head-up-elektro-benzin-weiss-cat_ma74gr100101ge8va177mt4089tr480888-7274cf26-b209-42cb-8a8a-155f3b4cc0b5",
-   "einordnung": "Am nächsten an Crailsheim und mit Aktionszins. Inserat zeigt das Beispiel mit 4.902,75 € Anzahlung und 138,72 € Rate.",
-   "leasingfaktor": 0.55,
-   "dezember": "ja",
-   "lieferung": "sofort · ca. 25 Min."
-  },
-  {
-   "art": "3-Wege-Finanzierung",
-   "marke": "VW",
    "modell": "ID.3 Pro Move 58 kWh",
    "antrieb": "E",
    "ez": "06/2024",
@@ -1384,32 +1264,6 @@
    "leasingfaktor": 0.7,
    "dezember": "ja",
    "lieferung": "sofort · ca. 1:10 Std."
-  },
-  {
-   "art": "Leasing",
-   "marke": "VW",
-   "modell": "Golf GTE eHybrid",
-   "antrieb": "PHEV",
-   "ez": "02/2026",
-   "km_stand": 3415,
-   "reichweite_km": 132,
-   "blp_brutto": 57040,
-   "blp_hinweis": "laut Inserat (ehem. UPE)",
-   "rate_netto": 251.26,
-   "rate_hinweis": "299 € brutto ÷ 1,19",
-   "laufzeit": 36,
-   "km_jahr": 10000,
-   "ueberfuehrung_netto": 836.1344537815127,
-   "ueberfuehrung_text": "Sonderzahlung 995 € brutto",
-   "haendler": "Autohaus Stiglmayr, Schrobenhausen",
-   "fahrzeit": "ca. 1:40 Std.",
-   "bewertung_haendler": "3,5 von 5 (3 Bewertungen)",
-   "ausstattung": "CarPlay kabellos, Rückfahrkamera, Sitzheizung, IQ.LIGHT Matrix, 12,9-Zoll-Display, Head-up-Display; VW-zertifiziert",
-   "url": "https://www.autoscout24.de/angebote/volkswagen-golf-gte-1-5-ehybrid-dsg-+hud+iq-light-elektro-benzin-rot-cat_ma74gr100101ge8va177mt4089tr480888-9b406449-42a1-49f0-8769-2972de262ea0",
-   "einordnung": "Niedrige Rate, aber 0,5 % auf 57.040 € und weit weg.",
-   "leasingfaktor": 0.52,
-   "dezember": "ja",
-   "lieferung": "sofort · ca. 1:40 Std."
   }
  ],
  "gebraucht_steuer": [

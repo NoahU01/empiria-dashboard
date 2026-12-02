@@ -6,9 +6,9 @@
   "use strict";
   var db = window.empiriaDb;
   var privatListe = document.querySelector("[data-la-privat]");
-  var uebersicht = document.querySelector("[data-la-uebersicht]"), detail = document.querySelector("[data-la-detail]"), vergleich = document.querySelector("[data-la-vergleich]");
-  if (!db || (!uebersicht && !detail && !vergleich)) return;
-  var ziel = uebersicht || detail || vergleich;
+  var uebersicht = document.querySelector("[data-la-uebersicht]"), detail = document.querySelector("[data-la-detail]");
+  if (!db || (!uebersicht && !detail)) return;
+  var ziel = uebersicht || detail;
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var fz = function (n, st) { st = st == null ? 0 : st; return Number(n).toLocaleString("de-DE", { minimumFractionDigits: st, maximumFractionDigits: st }); };
   var euro = function (n) { return n == null ? "–" : fz(Math.round(n)) + " €"; };
@@ -83,7 +83,7 @@
       ziel.innerHTML = '<div class="kb-hinweis"><p>Bitte einmal auf der <a href="/strategie/kontakte.html?zurueck=' + encodeURIComponent(location.pathname + location.search) + '">Kontaktseite</a> anmelden, dann erscheinen hier die angefragten Fahrzeuge.</p></div>';
       return;
     }
-    fetch("/assets/leasing-fahrzeug.json?v=202611212000").then(function (r) { return r.json(); }).then(function (d) {
+    fetch("/assets/leasing-fahrzeug.json?v=202612021300").then(function (r) { return r.json(); }).then(function (d) {
       Object.keys(d.annahmen || {}).forEach(function (k) { if (A[k] != null) A[k] = d.annahmen[k]; });
     }).catch(function () {}).then(laden);
   });
@@ -91,10 +91,8 @@
   function laden() {
     var abfrage = db.from("leasing_anfragen").select("*").order("reihenfolge");
     if (detail) abfrage = abfrage.eq("id", Number(new URLSearchParams(location.search).get("id")));
-    if (vergleich) abfrage = abfrage.not("vergleich", "is", null);
     abfrage.then(function (r) {
       if (r.error) { ziel.innerHTML = '<p class="la-fehler">Die Anfragen konnten nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
-      if (vergleich) { zeichneVergleich((r.data || []).filter(function (z) { return z.vergleich && z.art === "anfrage"; })); return; }
       if (uebersicht) zeichneUebersicht(r.data || []);
       if (privatListe) zeichnePrivat(r.data || []);
       else if (r.data && r.data[0]) zeichneDetail(r.data[0]);
@@ -111,12 +109,10 @@
     var n = function (f) { return liste.filter(f).length; };
     var geprueft = liste.reduce(function (m, z) { return z.geprueft_am && (!m || z.geprueft_am > m) ? z.geprueft_am : m; }, null);
     var RANG = { weiter: 0, offen: 1, raus: 2 }, SR = { rueckfrage: 0, angebot: 1, antwort: 2, reserviert: 3, bestaetigt: 4, angefragt: 5, entwurf: 6 };
-    // Reihenfolge (Daniel, 23.11.2026): Golf-Hybride zuerst, dann alle anderen; je Gruppe die günstigste Variante (privat) oben, „Raus“ ans Ende
-    var golf = function (z) { return /golf|leon/i.test(z.modell || z.titel) && z.antrieb === "PHEV"; };  // Golf und Cupra Leon e-Hybrid (gleiche Technik)
+    // Reihenfolge: die günstigste Variante (privat) oben, „Raus“ ans Ende. Alle VW Golf sind seit 02.12.2026 aussortiert (Daniel: zu klein), die Golf-Gruppe und der Golf-Vergleich entfallen
     var guenstig = function (z) { var b = bestes(z); return b ? (b.r.privat != null ? b.r.privat : b.r.firma) : Infinity; };
-    liste.sort(function (a, b) { return ((a.auswahl === "raus") - (b.auswahl === "raus")) || (golf(b) - golf(a)) || (guenstig(a) - guenstig(b)) || (a.reihenfolge - b.reihenfolge); });
-    var mitVergleich = liste.filter(function (z) { return z.vergleich; }).length > 1;
-    var kopf = (mitVergleich ? '<p class="la-vgl-link"><a href="/strategie/leasing-vergleich.html">Vergleich der beiden Golf GTE mit Angebot: Ellwangen und Stuttgart →</a></p>' : "") + '<div class="la-lage">' +
+    liste.sort(function (a, b) { return ((a.auswahl === "raus") - (b.auswahl === "raus")) || (guenstig(a) - guenstig(b)) || (a.reihenfolge - b.reihenfolge); });
+    var kopf = '<div class="la-lage">' +
       '<p><b>' + n(function (z) { return z.stand !== "entwurf"; }) + "</b> angefragt</p>" +
       (n(function (z) { return z.stand === "entwurf"; }) ? "<p><b>" + n(function (z) { return z.stand === "entwurf"; }) + "</b> als Entwurf, noch senden</p>" : "") +
       "<p><b>" + n(function (z) { return z.stand === "angebot"; }) + "</b> mit Angebot</p>" +
@@ -127,8 +123,8 @@
       '<p class="la-geprueft">Postfach zuletzt geprüft: ' + esc(datum(geprueft, true)) + " · stündlich</p></div>";
     var gruppe = null;
     var zeilen = liste.map(function (z) {
-      var g = z.auswahl === "raus" ? "Aussortiert" : golf(z) ? "Golf-Hybride" : "Weitere Fahrzeuge", kopfzeile = "";
-      if (g !== gruppe) { gruppe = g; kopfzeile = '<tr class="la-gruppe-zeile"><td colspan="8">' + esc(g) + "</td></tr>"; }
+      var g = z.auswahl === "raus" ? "Aussortiert" : null, kopfzeile = "";
+      if (g && g !== gruppe) { gruppe = g; kopfzeile = '<tr class="la-gruppe-zeile"><td colspan="8">' + esc(g) + "</td></tr>"; }
       var b = bestes(z), fehlt = pflichtFehlt(z);
       // je Art (Leasing, 3-Wege) das günstigste Angebot: Kosten der GmbH je Monat (bei 3-Wege inkl. Anzahlung, Vorsteuer, Umsatzsteuer auf die Schlussrate)
       var jeArt = {};
@@ -215,64 +211,7 @@
       "<li><b>Privat im Monat</b> = 50 % der Kosten der GmbH + Versteuerung der Privatnutzung. Die 50 % stehen für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme.</li>" +
       "<li><b>Kosten der GmbH</b>: Leasing = Rate netto + Überführung ÷ Laufzeit. 3-Wege-Finanzierung = (Anzahlung + alle Raten − Vorsteuer auf den Kaufpreis + Umsatzsteuer auf die Schlussrate bei Rückgabe) ÷ Laufzeit. Dazu die Energie bei " + fz(KM) + " km im Jahr.</li>" +
       "<li><b>Versteuerung</b>: Listenpreis (abgerundet auf volle 100 €) × 0,25 % Elektro, 0,5 % Plug-in-Hybrid, 1 % Hybrid ohne Stecker, davon 35 % Einkommensteuer.</li>" +
-      "<li><b>Privatleasing</b> (Golf R-Line ohne Stecker): Rate und Überführung brutto plus Benzin brutto bei " + fz(KM) + " km im Jahr, alles privat bezahlt. In der GmbH bleiben keine Kosten, eine Versteuerung fällt nicht an.</li>" +
       "<li><b>Nicht enthalten</b>: Versicherung, Kfz-Steuer, Reparaturen, Sozialversicherung auf den geldwerten Vorteil.</li></ul></details>";
-  }
-
-  /* ---------- Vergleichsseite (Daniel, 30.11.2026): zwei Fahrzeuge nebeneinander, gleiche Dinge auf gleicher Höhe ---------- */
-  function zeichneVergleich(liste) {
-    liste.sort(function (a, b) { return a.reihenfolge - b.reihenfolge; });
-    if (liste.length < 2) { vergleich.innerHTML = '<p class="lf-unter">Für den Vergleich fehlen noch Daten.</p>'; return; }
-    var A = liste.slice(0, 2);
-    var zelle = function (f) { return A.map(function (z) { return '<div class="vg-wert">' + f(z) + "</div>"; }).join(""); };
-    var zeile = function (label, f, klasse) { return '<div class="vg-zeile' + (klasse ? " " + klasse : "") + '"><div class="vg-label">' + esc(label) + "</div>" + zelle(f) + "</div>"; };
-    var bestText = function (z) { var b = bestes(z); return b && b.r.privat != null ? "<b class=\"vg-gross\">" + euro(b.r.privat) + "</b><small>" + esc(b.a.art === "Leasing" ? "Leasing" : "3-Wege-Finanzierung") + ", " + b.a.laufzeit + " Monate" + (b.a.zins ? ", " + fz(b.a.zins, 2) + " %" : "") + "</small>" : "–"; };
-    // 36 und 48 Monate gegenübergestellt (Daniel, 30.11.2026): je Laufzeit Leasing und 3-Wege, GmbH und privat
-    var art = function (artName, l) { return function (z) {
-      var t = (z.angebote || []).filter(function (a) { return a.art === artName && a.laufzeit === l && a.quelle === "Händlerangebot"; });
-      var offen = (z.vergleich.offen || {})[artName + " " + l];
-      if (!t.length) return offen ? '<span class="la-leer">' + esc(offen) + "</span>" : '<span class="la-leer">nicht angeboten</span>';
-      return t.map(function (a) { var r = rechne(z, a);
-        return '<b class="vg-privat">' + euro(r.privat) + ' privat</b><small>GmbH ' + euro(r.monat) + " · Rate " + euro2(a.rate_netto) + (artName === "Leasing" ? " netto" : ", Anzahlung " + euro(a.anzahlung) + ", Schlussrate " + euro(a.schlussrate) + ", " + fz(a.zins, 2) + " %") + "</small>"; }).join("");
-    }; };
-    var h = '<p class="la-zurueck"><a href="/strategie/leasing-fahrzeug.html#angefragt">← Alle angefragten Fahrzeuge</a></p>' +
-      '<div class="db-kopf"><div><p class="kicker">Vergleich</p><h1 class="h-serif">Golf GTE: ' + esc(A[0].ort.split(/[-,]/)[0]) + " oder " + esc(A[1].ort.split(/[-,]/)[0]) + ".</h1></div></div>" +
-      '<p class="lf-unter">Zwei weiße Golf GTE eHybrid mit 272 PS, beide mit Angebot des Händlers. Privat = 50 % der Firmenkosten (Fahrzeug und Energie bei 7.500 km) + 0,5 % des Listenpreises × 35 %.</p>';
-    // Bilder
-    h += '<div class="vg-spalten">' + A.map(function (z, i) {
-      var b = (z.vergleich.bilder || []);
-      return '<section class="vg-auto"><a class="vg-titel" href="/strategie/leasing-anfrage.html?id=' + z.id + '"><b>' + esc(z.vergleich.kurz) + '</b><span>' + esc(ezText(z)) + " · " + fz(z.km_stand) + "\u00a0km · " + euro(z.preis_inserat) + "</span></a>" +
-        '<button type="button" class="vg-bild" data-vg-gross="' + i + '"><img src="' + esc(b[0] || z.bild_url) + '" alt="' + esc(z.titel) + '"></button>' +
-        '<div class="vg-daumen">' + b.map(function (u, j) { return '<button type="button" data-vg-auto="' + i + '" data-vg-bild="' + esc(u) + '"' + (j === 0 ? ' aria-pressed="true"' : "") + '><img src="' + esc(u.replace(/\/\d+x\d+\.jpg$/, "/250x188.jpg")) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" +
-        (z.vergleich.hinweis ? '<p class="vg-hinweis"><b>Hinweis</b> ' + esc(z.vergleich.hinweis) + "</p>" : "") + "</section>";
-    }).join("") + "</div>";
-    // Kennzahlen, Zeile für Zeile
-    h += '<h2 class="lf-h2">Was es kostet: 36 und 48 Monate</h2><div class="vg-tabelle">' + '<div class="vg-zeile vg-kopfzeile"><div class="vg-label"></div>' + zelle(function (z) { return esc(z.vergleich.kurz); }) + "</div>" +
-      zeile("Privat im Monat, günstigste Variante", bestText, "vg-wichtig") +
-      '<div class="vg-zwischen">36 Monate</div>' + zeile("Leasing", art("Leasing", 36)) + zeile("3-Wege-Finanzierung", art("3-Wege-Finanzierung", 36)) +
-      '<div class="vg-zwischen">48 Monate</div>' + zeile("Leasing", art("Leasing", 48)) + zeile("3-Wege-Finanzierung", art("3-Wege-Finanzierung", 48)) +
-      zeile("Listenpreis (für die 0,5 %)", function (z) { return euro(z.blp_brutto); }) +
-      zeile("Verhandlungshebel", function (z) { return esc((z.vergleich.hebel || "–").replace(/ %/g, "\u00a0%")); }) + "</div>";
-    h += '<h2 class="lf-h2">Das Auto</h2><div class="vg-tabelle">' +
-      '<div class="vg-zeile vg-kopfzeile"><div class="vg-label"></div>' + zelle(function (z) { return esc(z.vergleich.kurz); }) + "</div>" +
-      zeile("Erstzulassung · km", function (z) { return esc(ezText(z)) + " · " + fz(z.km_stand) + "\u00a0km"; }) +
-      zeile("Licht", function (z) { return esc(z.vergleich.licht); }) +
-      zeile("Felgen", function (z) { return esc(z.vergleich.felgen); }) +
-      zeile("Kamera", function (z) { return esc(z.vergleich.kamera); }) +
-      zeile("Elektrisch (laut Inserat)", function (z) { return z.el_reichweite_km ? z.el_reichweite_km + "\u00a0km" : "–"; }) +
-      zeile("Fahrzeit ab Crailsheim", function (z) { return esc(z.fahrzeit || "–"); }) + "</div>";
-    // Unterschiede und Gemeinsames
-    h += '<h2 class="lf-h2">Was nur der eine hat</h2><div class="vg-spalten">' + A.map(function (z) {
-      return '<section class="vg-box"><p class="la-h3">Nur ' + esc(z.vergleich.kurz) + "</p><ul>" + (z.vergleich.nur || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
-    }).join("") + "</div>";
-    h += '<h2 class="lf-h2">Was beide haben</h2><section class="vg-box vg-breit"><ul>' + (A[0].vergleich.gemeinsam || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
-    vergleich.innerHTML = h;
-    vergleich.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-vg-bild]"); if (!t) return;
-      var i = t.getAttribute("data-vg-auto"), sec = vergleich.querySelectorAll(".vg-auto")[i];
-      sec.querySelector(".vg-bild img").src = t.getAttribute("data-vg-bild");
-      sec.querySelectorAll("[data-vg-bild]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); });
-    });
   }
 
   /* ---------- Einzelseite ---------- */

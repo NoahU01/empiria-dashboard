@@ -89,7 +89,7 @@
       '<a class="lf-link" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.anbieter) + " ↗</a></article>";
   }
 
-  fetch("/assets/leasing-fahrzeug.json?v=202611301000").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("/assets/leasing-fahrzeug.json?v=202612021300").then(function (r) { return r.json(); }).then(function (d) {
     A = d.annahmen || {};
     var vergleich = document.querySelector("[data-lf-vergleich]");
     if (vergleich) {
