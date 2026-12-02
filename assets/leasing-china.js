@@ -45,12 +45,12 @@
   }
   function name(m) { return m.marke + " " + m.modell; }
 
-  fetch("/assets/leasing-china.json?v=202612021400").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("/assets/leasing-china.json?v=202612021600").then(function (r) { return r.json(); }).then(function (d) {
     Object.keys(d.annahmen || {}).forEach(function (k) { A[k] = d.annahmen[k]; });
     var stand = document.querySelector("[data-lc-stand]");
     if (stand) stand.textContent = "Alle in Deutschland bestellbaren Modelle der drei Marken, gemessen am ID.3. Stand " + d.stand + ". Jeder Wert mit Quelle; was nicht zu finden war, steht als „–“.";
     var unter = document.querySelector("[data-lc-preis-unter]");
-    if (unter) unter.innerHTML = "Für die GmbH, ohne Sonderzahlung, " + fz(d.angebote_km || 10000) + " km im Jahr. Je Modell die gefundene Variante; groß steht, was es euch privat im Monat kostet, darunter die Kosten der GmbH. Sortiert nach dem günstigsten Wert.";
+    if (unter) unter.innerHTML = "Für die GmbH, ohne Sonderzahlung, " + fz(d.angebote_km || 10000) + " km im Jahr. Je Modell die gefundene Variante; groß steht, was es euch privat im Monat kostet, darunter die Kosten der GmbH und die Lieferung – fett, wenn das Auto bis zur Rückgabe des ID.3 da sein kann. Sortiert nach dem günstigsten Wert.";
     zeichneGroesse(d);
     zeichnePreise(d);
     zeichneModelle(d);
@@ -91,7 +91,9 @@
         '<a href="#lc-' + esc(m.id) + '">' + esc(m.modell) + "</a><small>" + esc(m.marke) + (m.verfuegbar && m.verfuegbar !== "bestellbar" ? " · " + esc(m.verfuegbar) : "") + "</small>") +
         "</td>" + sp.map(function (s, i) {
           var v = s.f(m), neu = i === 0 || sp[i - 1].g !== s.g;
-          return "<td" + (neu ? ' class="lc-neu"' : "") + ">" + (v == null ? '<span class="la-leer">–</span>' : wert(v, s.e) + (istRef ? "" : abw(v, s.f(ref), s.e))) + (i === 0 ? balken(m.aussen.laenge_mm) : "") + "</td>";
+          // Innenmaße mit anderer Messart (Herstellerangabe statt cars-data.com): Wert ohne Abweichung zum ID.3
+          var anders = s.g === "Innen hinten" && m.innen && m.innen.anders_gemessen;
+          return "<td" + (neu ? ' class="lc-neu"' : "") + ">" + (v == null ? '<span class="la-leer">–</span>' : wert(v, s.e) + (istRef ? "" : anders ? '<small class="lc-d lc-d--gleich">anders gemessen</small>' : abw(v, s.f(ref), s.e))) + (i === 0 ? balken(m.aussen.laenge_mm) : "") + "</td>";
         }).join("") + "</tr>";
     };
     var hinweise = [];
@@ -110,7 +112,21 @@
     var t = (m.angebote || []).filter(function (a) { return a.art === art && a.laufzeit === n; })
       .map(function (a) { return { a: a, r: rechne(m, a) }; }).filter(function (x) { return x.r; })
       .sort(function (p, q) { return (!!p.a.abweichend - !!q.a.abweichend) || (p.r.privat || p.r.firma) - (q.r.privat || q.r.firma); });
-    return t[0] || null;
+    if (!t[0]) return null;
+    // Kommt das günstigste Angebot erst später, steht das günstigste rechtzeitig lieferbare darunter
+    if (!rechtzeitig(t[0].a)) t[0].frueh = t.filter(function (x) { return rechtzeitig(x.a) && !x.a.lieferung_modell; })[0] || null;
+    return t[0];
+  }
+  function rechtzeitig(a) {
+    var l = a.lieferung || "";
+    return /sofort|lager/i.test(l) || /(^|\D)(1[0-2])\/2026/.test(l) || /dezember 2026/i.test(l);
+  }
+  // Lieferung (Daniel, 02.12.2026): rechtzeitig = sofort, Lagerwagen oder bis 12/2026 – der ID.3 geht um den 20.12.2026 zurück
+  function liefer(a) {
+    var l = a.lieferung;
+    if (!l) return '<small class="la-unter lc-liefer lc-liefer--offen">Lieferzeit nicht genannt</small>';
+    var frueh = rechtzeitig(a);
+    return '<small class="la-unter lc-liefer' + (frueh ? " lc-liefer--ja" : "") + '">' + (a.lieferung_modell ? "Lieferzeit des Modells: " : "Lieferung: ") + esc(l) + "</small>";
   }
   function kurzAnbieter(t) {
     t = String(t || "Quelle").split(/ \(| über | via |, /)[0].replace(/ (S\.p\.A\.|SE|GmbH)( .*)?$/, "");
@@ -133,7 +149,8 @@
         '<small class="la-unter">GmbH ' + euro(r.firma) + " · " + info + (a.km_jahr && a.km_jahr !== (d.angebote_km || 10000) ? " · " + fz(a.km_jahr) + " km" : "") + "</small>" +
         (a.abweichend ? '<small class="la-unter lc-privatangebot">Andere Variante: ' + esc(a.variante || "") + (a.abweichung ? ", " + esc(a.abweichung) : "") + "</small>" : "") +
         (a.gewerbe === false ? '<small class="la-unter lc-privatangebot">' + (a.art === "Leasing" ? "Privatangebot, netto gerechnet" : "Rechenbeispiel für Privatkunden") + "</small>" : "") +
-        '<small class="la-unter">' + LINK(a.url, kurzAnbieter(a.anbieter)).replace(/^ /, "") + "</small></td>";
+        liefer(a) + '<small class="la-unter">' + LINK(a.url, kurzAnbieter(a.anbieter)).replace(/^ /, "") + "</small>" +
+        (x.frueh ? '<small class="la-unter lc-frueh"><b>' + euro(x.frueh.r.privat) + "</b> privat, wenn es " + (/sofort|lager/i.test(x.frueh.a.lieferung) ? "sofort" : esc(x.frueh.a.lieferung)) + " da sein soll" + LINK(x.frueh.a.url, kurzAnbieter(x.frueh.a.anbieter)) + "</small>" : "") + "</td>";
     };
     zP.innerHTML = '<div class="la-tabelle lc-scroll"><table class="lf-vgl la-vgl lc-preise"><thead><tr><th>Modell</th><th>Leasing 36 Monate</th><th>Leasing 48 Monate</th><th>3-Wege 36 Monate</th><th>3-Wege 48 Monate</th></tr></thead><tbody>' +
       mitPreis.map(function (x) {

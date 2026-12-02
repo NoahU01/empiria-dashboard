@@ -24,6 +24,9 @@
 .lc-preise td { white-space: normal; min-width: 10.5rem; vertical-align: top; }
 .lc-preise td small.la-unter { display: block; margin: 2px 0 0; }
 .lc-privatangebot { font-style: italic; }
+.la-vgl td small.lc-liefer--ja { color: var(--ink); font-weight: 600; }
+.la-vgl td small.lc-liefer--offen { color: var(--grey-50); }
+.la-vgl td small.lc-frueh { margin-top: var(--s2) !important; padding-top: var(--s2); border-top: 1px solid var(--linie); color: var(--ink); }
 .lc-q { white-space: nowrap; }
 .lc-ohne { margin-top: var(--s3); }
 /* Modellkarten */
