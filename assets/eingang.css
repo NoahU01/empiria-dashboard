@@ -1038,5 +1038,5 @@ html[data-farbe="dunkel"] .pb-lage .pj-stand, html[data-farbe="dunkel"] .pb-aufg
 .e-beleg-titel input:focus { outline: 2px solid #8613a1; outline-offset: 1px; border-color: transparent; }
 
 /* Empfehlung: erst die Lage, dann der Vorschlag (Daniel, 03.12.2026) */
-.lg-ausgang { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--tinte); }
-.lg-vorschlag-marke { margin: 0 0 4px; font-size: 13px; font-weight: 500; color: #86868b; }
+.lg-emp > p.lg-ausgang, .lage .lg-emp > p.lg-ausgang { margin: 0 0 16px; padding: 0; background: none; box-shadow: none; font-size: 15px; line-height: 1.55; color: var(--tinte); }
+.lg-emp > p.lg-vorschlag-marke, .lage .lg-emp > p.lg-vorschlag-marke { margin: 0 0 4px; padding: 0; background: none; box-shadow: none; font-size: 13px; font-weight: 500; line-height: 1.4; color: #86868b; }
