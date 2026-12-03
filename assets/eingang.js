@@ -60,12 +60,17 @@
   // Technische Zuordnungen (Kalender-ID, Projekt- und Termin-Nummer) sind für Claude, nicht für Daniel – nicht anzeigen
   function ohneTechnik(t) { return String(t || "").split(/\n/).filter(function (z) { return !/^\s*(graph_id|projekt_id|termin_id|ical_uid|ticket_id)\s*:/i.test(z); }).join("\n")
     .replace(/\s*\((?:termin|projekt_punkte|projekt_id|aufgabe|ereignis|ticket|id)\b[^)]*\d[^)]*\)/gi, "").trim(); }
+  function euro(b) { return b == null ? "" : Number(b).toLocaleString("de-DE", { style: "currency", currency: "EUR" }); }
+  // Papierkram-Fehler lesbar: aus „Anlegen 422: {…"message":"…"}“ wird die Meldung selbst
+  function fehlerKlartext(f) { f = String(f || ""); var m = f.match(/"message"\s*:\s*"([^"]+)"/); return m ? m[1] : f; }
   function absaetze(t) { return ohneTechnik(t).split(/\n+/).filter(Boolean).map(function (z) { return "<p>" + esc(z) + "</p>"; }).join(""); }
   var TYP = {
     impuls: ["Empfehlung", "cl"], nachbereitung: ["Wie lief es?", "bl"], abnahme: ["Abnahme", "cl"], rueckfrage: ["Rückfrage", "cl"], freigabe: ["Freigabe", "or"], termin: ["Termin", "bl"],
-    aufgabe: ["Aufgabe", "sw"], entscheidung: ["Entscheiden", "gr"], ansehen: ["Ansehen", "gr"], info: ["Info", "gr"], wartet: ["Wartet", "gy"]
+    aufgabe: ["Aufgabe", "sw"], beleg: ["Beleg", "cl"], entscheidung: ["Entscheiden", "gr"], ansehen: ["Ansehen", "gr"], info: ["Info", "gr"], wartet: ["Wartet", "gy"]
   };
-  var GRUPPEN = [["heute", "Heute"], ["woche", "Diese Woche"], ["spaeter", "Später"], ["wartet", "Wartet auf andere"]];
+  var GRUPPEN_ALLE = [["heute", "Heute"], ["woche", "Diese Woche"], ["spaeter", "Später"], ["wartet", "Wartet auf andere"], ["belege", "Belege"]];
+  /* Belege (Daniel, 03.12.2026): eigener Knopf im Eingang, nur wenn einer zur Freigabe wartet – nicht auf der Startseite, nicht im Zähler „wartet auf dich“ */
+  var GRUPPEN = GRUPPEN_ALLE.slice(0, 4);
   /* Eine Zählweise überall (Daniel, 20.11.2026: „Die Werte passen nicht zueinander“): „Wartet auf dich“ = was jetzt einen Schritt von
      Daniel braucht. Dieselbe Zahl am Menüpunkt, im Eingang (Kopf und Knopf „Heute“) und im Briefing. Termine stehen unter „Heute“, zählen nicht. */
   function wartetAufDich(e) {
@@ -74,12 +79,13 @@
   }
   function anzahl(g) { return g === "heute" ? E.filter(wartetAufDich).length : inGruppe(g).length; }
   function gruppeVon(e) {
+    if (e.typ === "beleg") return "belege";
     if (e.typ === "wartet") return "wartet";
     if (wartetAufDich(e) || e.typ === "termin") return "heute";
     if (e.frist && e.frist <= plus(7)) return "woche";
     return "spaeter";
   }
-  function rang(e) { var o = { impuls: -1, abnahme: 0, rueckfrage: 0, nachbereitung: 1, freigabe: 1, aufgabe: 2, entscheidung: 4, ansehen: 5, info: 6, wartet: 7, termin: 9 }; return o[e.typ]; }
+  function rang(e) { var o = { impuls: -1, abnahme: 0, rueckfrage: 0, nachbereitung: 1, freigabe: 1, beleg: 1.5, aufgabe: 2, entscheidung: 4, ansehen: 5, info: 6, wartet: 7, termin: 9 }; return o[e.typ]; }
   function sortieren(a, b) {
     if (a.typ === "termin" && b.typ === "termin") return String(a.angelegt).localeCompare(String(b.angelegt));
     return rang(a) - rang(b) || String(a.frist || "9").localeCompare(String(b.frist || "9")) || String(b.angelegt).localeCompare(String(a.angelegt));
@@ -92,11 +98,15 @@
   }
   // im Detail: Rot nur bei echter Frist (Aufgabe, Freigabe), sonst das Datum grau (Daniel, 21.11.2026)
   function detailFrist(e) {
+    if (e.typ === "beleg") return e.frist ? "Beleg vom " + datum(e.frist) + e.frist.slice(0, 4) : "";
     if (e.typ === "termin" || e.typ === "aufgabe" || e.typ === "freigabe" || e.typ === "wartet" || !e.frist) return frist(e);
     return e.frist < HEUTE ? "seit " + datum(e.frist) : frist(e);
   }
-  function projekt(e) { var p = P[e.projekt_id]; return p ? p.name : (e.person && e.quelle === "posting" ? e.person : ""); }
+  function projekt(e) { var p = P[e.projekt_id]; return p ? p.name : (e.person && (e.quelle === "posting" || e.quelle === "beleg") ? e.person : ""); }
   function schluessel(e) { return e.quelle + ":" + e.qid; }
+  /* Empfehlungen beginnen mit der Lage (Daniel, 03.12.2026: „Ich lese das und kapiere überhaupt nicht, was du von mir willst.“):
+     erst Thema und Ausgangslage, dann der Vorschlag. Ältere Empfehlungen ohne Ausgangslage bleiben wie bisher. */
+  function empLage(e) { var x = e.extra || {}; return x.ausgangslage ? '<p class="lg-ausgang">' + esc(x.ausgangslage) + '</p><p class="lg-vorschlag-marke">Mein Vorschlag</p>' : ""; }
   function marke(e) { var t = TYP[e.typ] || ["", "gy"]; return '<span class="e-typ e-' + t[1] + '">' + t[0] + (nr(e) ? " " + nr(e) : "") + "</span>"; }
 
   /* ---------- Laden ---------- */
@@ -119,6 +129,8 @@
       E.sort(sortieren);
       var m = location.hash.match(/s=([a-z]+:\d+)/);
       if (m) { var z = E.filter(function (e) { return schluessel(e) === m[1]; })[0]; if (z) { gruppe = z.gruppe; auswahl = z; } }
+      GRUPPEN = GRUPPEN_ALLE.filter(function (g) { return g[0] !== "belege" || inGruppe("belege").length; });
+      if (/(^|[#&])g=belege/.test(location.hash) && inGruppe("belege").length) gruppe = "belege";
       kennungen(zeichnen);
     });
   });
@@ -143,10 +155,11 @@
 
   /* ---------- Detail je Art: genau die angeklickte Sache ---------- */
   function detail(e) {
-    var x = e.extra, kopf = '<div class="e-d-kopf">' + marke(e) + '<span class="e-d-meta">' + esc(projekt(e)) + (detailFrist(e) ? " · " + detailFrist(e) : "") + "</span></div><h2>" + esc(e.titel) + "</h2>";
+    var x = e.extra, kopf = '<div class="e-d-kopf">' + marke(e) + '<span class="e-d-meta">' + esc(projekt(e)) + (detailFrist(e) ? " · " + detailFrist(e) : "") + "</span></div><h2>" + esc(e.typ === "impuls" && x.thema && x.ausgangslage ? x.thema : e.titel) + "</h2>";
     var inhalt = "", knoepfe = "";
     if (e.typ === "impuls") {
-      inhalt = '<div class="e-block e-vorschlag"><h3>Empfehlung von Claude als Stabschef</h3>' + absaetze(e.kern) + "</div>" +
+      inhalt = (x.thema && x.ausgangslage ? '<div class="e-block"><h3>Worum es geht</h3><p>' + esc(x.ausgangslage) + '</p></div><div class="e-block e-vorschlag"><h3>Mein Vorschlag</h3><p><b>' + esc(e.titel) + "</b></p>" + absaetze(e.kern) + "</div>"
+          : '<div class="e-block e-vorschlag"><h3>Empfehlung von Claude als Stabschef</h3>' + absaetze(e.kern) + "</div>") +
         (x.knopf ? '<p class="e-klein">Mit „' + esc(x.knopf) + '“ setzt Claude die Empfehlung um, als Ticket in der Sofort-Spur.</p>' : "");
       knoepfe = '<button class="e-k e-k-voll" data-a="ja">' + esc(x.knopf || "Passt, umsetzen") + '</button><button class="e-k" data-a="text" data-modus="anders">Anders</button>';
     } else if (e.typ === "nachbereitung") {
@@ -170,6 +183,19 @@
         (e.person ? '<div class="e-block"><h3>Mit</h3><p>' + esc(e.person) + "</p></div>" : "") +
         '<div class="e-block"><h3>Vorbereitung</h3><p>' + ({ offen: "Noch nicht vorbereitet.", laeuft: "Vorbereitung läuft.", vorbereitet: "Vorbereitet.", nicht_noetig: "Keine Vorbereitung nötig." }[e.kern] || "Keine Vorbereitung hinterlegt.") + "</p>" + absaetze(e.vorschlag) + "</div>";
       knoepfe = '<button class="e-k e-k-voll" data-a="text" data-modus="hinweis">Hinweis an Claude</button>' + (e.projekt_id ? '<a class="e-k" href="/strategie/projekte.html#p=' + e.projekt_id + '">Projekt öffnen</a>' : "");
+    } else if (e.typ === "beleg") {
+      /* Belege freigeben (Daniel, 03.12.2026: „bau die Belege unter Eingang ein“) – schreibt wie Steuerung › Belege freigeben;
+         nach „Hochladen“ legt der Mac den Beleg binnen einer Minute in Papierkram an (belege_hochladen.py). */
+      var privat = x.zuordnung === "privat";
+      inhalt = '<div class="e-block e-beleg-fakten"><p class="e-beleg-betrag">' + euro(x.betrag) + "</p><p>" + esc([x.kategorie, x.ust ? "USt. " + x.ust : ""].filter(Boolean).join(" · ")) + "</p>" +
+          '<p class="e-beleg-links">' + (x.pdf ? '<a class="e-link" href="' + esc(x.pdf) + '" target="_blank" rel="noopener">Rechnung öffnen</a>' : "") +
+          (x.mail ? '<a class="e-link" href="' + esc(x.mail) + '" target="_blank" rel="noopener">Mail öffnen</a>' : "") + "</p></div>" +
+        '<div class="e-block"><h3>' + (privat ? "Einschätzung: privat" : x.zuordnung === "gmbh" ? "Einschätzung: empiria GmbH" : "Einschätzung: unklar") + "</h3>" + absaetze(e.kern) + "</div>" +
+        (x.status === "fehler" ? '<div class="e-block e-frage"><h3>Fehler beim Hochladen</h3><p>' + esc(fehlerKlartext(e.vorschlag)) + "</p></div>" : "") +
+        '<label class="e-beleg-titel"><span>Titel in Papierkram</span><input type="text" value="' + esc(e.titel) + '"></label>';
+      knoepfe = privat
+        ? '<button class="e-k e-k-voll" data-a="privat">Privat, nicht hochladen</button><button class="e-k" data-a="hochladen">Doch hochladen</button><button class="e-k" data-a="text" data-modus="kommando">Anders</button>'
+        : '<button class="e-k e-k-voll" data-a="hochladen">' + (x.status === "fehler" ? "Nochmal hochladen" : "Hochladen") + '</button><button class="e-k" data-a="privat">Privat</button><button class="e-k" data-a="nein">Nicht hochladen</button><button class="e-k" data-a="text" data-modus="kommando">Anders</button>';
     } else if (e.typ === "aufgabe" || e.typ === "wartet") {
       inhalt = (e.kern ? '<div class="e-block">' + absaetze(e.kern) + "</div>" : "") + (e.vorschlag ? '<div class="e-block"><h3>Hinweis</h3>' + absaetze(e.vorschlag) + "</div>" : "") +
         (e.typ === "wartet" ? '<div class="e-block"><h3>Wartet auf</h3><p>' + esc(e.person || "nicht eingetragen") + (x.gesendet ? " · Mail gesendet am " + datum(String(x.gesendet).slice(0, 10)) : "") + "</p></div>" : "") +
@@ -228,6 +254,9 @@
     else if (e.quelle === "nachbereitung" && a === "text")
       q = protokollTicket({ betreff: e.titel, start: e.extra.start, ende: e.extra.ende, graph_id: e.extra.graph_id, id: e.qid }, e.projekt_id, txt).then(function (r) {
         return r.error ? r : db.from("termine").update({ nachbereitet: true }).eq("id", e.qid); });
+    else if (e.quelle === "beleg" && a === "hochladen") q = db.from("belege_eingang").update({ status: "freigegeben", titel: txt || e.titel, entschieden_am: jetzt() }).eq("id", e.qid);
+    else if (e.quelle === "beleg" && (a === "privat" || a === "nein")) q = db.from("belege_eingang").update({ status: a === "privat" ? "privat" : "abgelehnt", entschieden_am: jetzt() }).eq("id", e.qid);
+    else if (e.quelle === "beleg" && a === "text") q = db.from("belege_eingang").update({ status: "anweisung", anweisung: txt, anweisung_am: jetzt() }).eq("id", e.qid);
     else if (e.quelle === "nachbereitung" && a === "nichts") q = db.from("termine").update({ nachbereitet: true }).eq("id", e.qid);
     else if (a === "text" && (e.quelle === "posting" || e.quelle === "termin" || e.quelle === "aufgabe" || e.quelle === "wartet"))
       q = ticket(e, (e.quelle === "posting" ? "Posting überarbeiten: " : e.quelle === "wartet" ? "Nachhaken: " : "Hinweis von Daniel: ") + txt);
@@ -242,6 +271,9 @@
     protokoll: "Übergeben. Claude legt Protokollpunkte und Aufgaben im Projekt an und legt dir das Ergebnis zur Abnahme vor.",
     nichts: "Vermerkt: zu diesem Termin ist nichts festzuhalten.",
     hinweis: "Dein Hinweis ist als Ticket bei Claude (Sofort-Spur). Das Ergebnis kommt zur Abnahme in den Eingang.",
+    hochladen: "Freigegeben. Der Mac legt den Beleg in der nächsten Minute in Papierkram an.",
+    privat: "Als privat vermerkt. Der Beleg geht nicht nach Papierkram.", nein: "Vermerkt: wird nicht hochgeladen.",
+    kommando: "Dein Hinweis ist bei Claude. Die stündliche Prüfung setzt ihn um.",
     gelesen: "Als gelesen abgelegt.", erledigt: "Erledigt.", freigeben: "Freigegeben. Das Posting erscheint wie geplant."
   };
   function verdrahten(wurzel, weiter) {
@@ -250,7 +282,9 @@
       var d = b.closest(".e-detail"), e = E.filter(function (x) { return schluessel(x) === d.getAttribute("data-s"); })[0]; if (!e) return;
       var a = b.getAttribute("data-a");
       if (a === "text") { var f = d.querySelector(".e-text"); f.hidden = !f.hidden; f.dataset.modus = b.getAttribute("data-modus"); if (!f.hidden) f.querySelector("textarea").focus(); return; }
-      ausfuehren(d, e, a, null, a, weiter);
+      var ti = d.querySelector(".e-beleg-titel input");
+      if (a === "hochladen" && ti && !ti.value.trim()) { ti.focus(); return; }
+      ausfuehren(d, e, a, a === "hochladen" && ti ? ti.value.trim() : null, a, weiter);
     });
     wurzel.addEventListener("submit", function (ev) {
       var f = ev.target.closest(".e-text"); if (!f) return; ev.preventDefault();
@@ -357,10 +391,11 @@
   // Legende und Punkte stimmen überein (Daniel, 21.11.2026): rot nur, wenn eine echte Frist (Aufgabe, Freigabe) überschritten ist
   function k7Farbe(e) {
     if ((e.typ === "aufgabe" || e.typ === "freigabe") && e.frist && e.frist < HEUTE) return "rot";
-    return { impuls: "cl", abnahme: "cl", rueckfrage: "cl", freigabe: "ma", aufgabe: "tinte", termin: "cy", nachbereitung: "cy" }[e.typ] || "grau";
+    return { impuls: "cl", abnahme: "cl", rueckfrage: "cl", beleg: "cl", freigabe: "ma", aufgabe: "tinte", termin: "cy", nachbereitung: "cy" }[e.typ] || "grau";
   }
   // Datum in der Liste nur bei echten Fristen und Terminen, ohne Alarmfarbe; „seit …“ steht nur rechts im Detail
   function listenFrist(e) {
+    if (e.typ === "beleg") return euro(e.extra && e.extra.betrag);
     if (e.typ === "termin") return frist(e);
     if (!(e.typ === "aufgabe" || e.typ === "freigabe" || e.typ === "wartet") || !e.frist) return "";
     return e.frist < HEUTE ? "fällig " + datum(e.frist) : frist(e);
@@ -387,7 +422,7 @@
         // Zeile (Daniel, 18.11.2026): oben klein Art · Projekt · Frist, darunter der volle Titel – beim Durchscrollen sehen, worum es geht
         var f = k7Farbe(e), trenn = gruppe === "heute" && e.typ === "termin" && (i === 0 || l[i - 1].typ !== "termin") ? '<li class="k7-trenn">Heute im Kalender · zählt nicht mit</li>' : "";
         return trenn + '<li data-s="' + esc(schluessel(e)) + '"' + (e === auswahl ? ' aria-current="true"' : "") + '><div class="k7-z-kopf"><i class="k7-f-' + f + '"></i><span class="k7-art">' + (TYP[e.typ] || [""])[0] + (nr(e) ? ' <span class="k7-nr">' + nr(e) + "</span>" : "") + "</span>" +
-          (projekt(e) ? '<span class="k7-proj">· ' + esc(projekt(e)) + "</span>" : "") + (listenFrist(e) ? '<span class="k7-frist">' + listenFrist(e) + "</span>" : "") + "</div><b>" + esc(e.titel) + "</b></li>";
+          (e.typ === "impuls" && e.extra && e.extra.thema ? '<span class="k7-proj">· ' + esc(e.extra.thema) + "</span>" : projekt(e) ? '<span class="k7-proj">· ' + esc(projekt(e)) + "</span>" : "") + (listenFrist(e) ? '<span class="k7-frist">' + listenFrist(e) + "</span>" : "") + "</div><b>" + esc(e.titel) + "</b></li>";
       }).join("") : '<li class="e-leer">Nichts in dieser Gruppe.</li>') + "</ul>" +
       '<div class="k7-detail">' + (auswahl ? '<button type="button" class="e-zurueck" data-zurueck>‹ Eingang</button>' + detail(auswahl) : '<p class="e-leer">Wähle links einen Eintrag.</p>') + "</div></div></section></div>";
     reiterVerdrahten(klar);
@@ -477,8 +512,8 @@
       '<div class="lg-links"><div class="lg-emp-titel"><h2>Meine Empfehlungen</h2>' + reiter + "</div>" + (emp.length ? emp.map(function (e) {
         return '<article class="e-detail lg-emp" data-s="' + esc(schluessel(e)) + '"><div class="lg-emp-kopf"><span class="lg-art lg-art-' + (ARTE[e.art] ? e.art : "empfehlung") + '">' + (ARTE[e.art] || "Empfehlung") + "</span>" +
           (nr(e) ? '<span class="lg-nr">Empfehlung ' + nr(e) + "</span>" : "") +
-          (P[e.projekt_id] ? '<span class="lg-proj">' + esc(P[e.projekt_id].name) + " · " + esc(P[e.projekt_id].marke) + "</span>" : e.marke ? '<span class="lg-proj">' + esc(e.marke) + "</span>" :
-            /^Stoßrichtung: ([^:]{2,40}):/.test(e.begruendung || "") ? '<span class="lg-proj">' + esc(e.begruendung.match(/^Stoßrichtung: ([^:]{2,40}):/)[1]) + "</span>" : "") + "</div><h3>" + esc(e.titel) + "</h3>" + (e.kern ? "<p>" + esc(e.kern) + "</p>" : "") +
+          (e.extra.thema ? '<span class="lg-proj">' + esc(e.extra.thema) + "</span>" : P[e.projekt_id] ? '<span class="lg-proj">' + esc(P[e.projekt_id].name) + " · " + esc(P[e.projekt_id].marke) + "</span>" : e.marke ? '<span class="lg-proj">' + esc(e.marke) + "</span>" :
+            /^Stoßrichtung: ([^:]{2,40}):/.test(e.begruendung || "") ? '<span class="lg-proj">' + esc(e.begruendung.match(/^Stoßrichtung: ([^:]{2,40}):/)[1]) + "</span>" : "") + "</div>" + empLage(e) + "<h3>" + esc(e.titel) + "</h3>" + (e.kern ? "<p>" + esc(e.kern) + "</p>" : "") +
           (e.begruendung ? '<details class="lg-warum"><summary>Warum jetzt</summary><p>' + esc(e.begruendung) + "</p></details>" : "") +
           '<div class="e-knoepfe"><button class="e-k e-k-voll" data-a="ja">' + esc(e.extra.knopf || "Passt, umsetzen") + '</button><button class="e-k" data-a="text" data-modus="anders">Anders</button></div>' +
           '<form class="e-text" hidden><textarea rows="3" placeholder="Was soll ich stattdessen tun?"></textarea><button class="e-k e-k-voll" type="submit">Senden</button></form><p class="e-ok" hidden></p></article>';
@@ -689,7 +724,7 @@
       // Empfehlungen
       '<div class="lg-links"><div class="lg-emp-titel"><h2>Empfehlungen des Strategen</h2></div>' + (emp.length ? emp.map(function (e) {
         return '<article class="e-detail lg-emp" data-s="' + esc(schluessel(e)) + '"><div class="lg-emp-kopf"><span class="lg-art lg-art-' + (ARTE[e.art] ? e.art : "empfehlung") + '">' + (ARTE[e.art] || "Empfehlung") + "</span>" +
-          '<span class="lg-proj">' + esc([e.marke, P[e.projekt_id] && P[e.projekt_id].name].filter(Boolean).join(" · ")) + "</span></div><h3>" + esc(e.titel) + "</h3>" + (e.kern ? "<p>" + esc(e.kern) + "</p>" : "") +
+          '<span class="lg-proj">' + esc(e.extra.thema || [e.marke, P[e.projekt_id] && P[e.projekt_id].name].filter(Boolean).join(" · ")) + "</span></div>" + empLage(e) + "<h3>" + esc(e.titel) + "</h3>" + (e.kern ? "<p>" + esc(e.kern) + "</p>" : "") +
           (e.begruendung ? '<details class="lg-warum"><summary>Beleg und Stoßrichtung</summary><p>' + esc(e.begruendung) + "</p></details>" : "") +
           '<div class="e-knoepfe"><button class="e-k e-k-voll" data-a="ja">' + esc(e.extra.knopf || "Passt, umsetzen") + '</button><button class="e-k" data-a="text" data-modus="anders">Anders</button></div>' +
           '<form class="e-text" hidden><textarea rows="3" placeholder="Was soll ich stattdessen tun?"></textarea><button class="e-k e-k-voll" type="submit">Senden</button></form><p class="e-ok" hidden></p></article>';

@@ -2347,6 +2347,11 @@ html[data-farbe="dunkel"] .pb-aufgaben .pj-a { background: none; border-top: 1px
 html[data-farbe="dunkel"] .pb-aufgaben .pj-a.ist-offen { box-shadow: none; }
 html[data-farbe="dunkel"] .pb-aufgaben .pj-spalte-leer::after { border-top: 1px solid #38383a; color: #a1a1a6; }
 html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-lage .pj-stand, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-aufgaben .pj-a, html[data-farbe="dunkel"][data-farbe="dunkel"] .pb-aufgaben .pj-spalte-leer::after { border-color: #e5e5ea; }
+html[data-farbe="dunkel"] .e-beleg-fakten p { color: var(--text2); }
+html[data-farbe="dunkel"] .e-beleg-fakten .e-beleg-betrag { color: var(--tinte); }
+html[data-farbe="dunkel"] .e-beleg-titel span { color: var(--text2); }
+html[data-farbe="dunkel"] .e-beleg-titel input { color: var(--tinte); border: 1px solid var(--linie); background: #1c1c1e; }
+html[data-farbe="dunkel"] .e-beleg-titel input:focus { outline: 2px solid #8613a1; border-color: transparent; }
 
 /* ---- assets/leasing-anfragen.css ---- */
 html[data-farbe="dunkel"] .la-lage { background: var(--linie-leicht); }

@@ -1026,3 +1026,17 @@ html[data-farbe="dunkel"] .pb-lage .pj-stand, html[data-farbe="dunkel"] .pb-aufg
 .pb2 .tp-zeile .tp-d { grid-row: 1 / 3; grid-column: 1; }
 .pb2 .tp-zeile b, .pb2 .tp-zeile small { grid-column: 2; }
 @media (max-width: 900px) { .pb2 .tp { grid-template-columns: minmax(0, 1fr); } }
+
+/* Belege freigeben im Eingang (Daniel, 03.12.2026): Betrag groß, Links zur Rechnung und Mail, Titel in Papierkram änderbar */
+.e-beleg-fakten .e-beleg-betrag { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
+.e-beleg-fakten p { color: var(--text2); }
+.e-beleg-fakten .e-beleg-betrag { color: var(--tinte); }
+.e-beleg-links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px !important; }
+.e-beleg-titel { display: block; }
+.e-beleg-titel span { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
+.e-beleg-titel input { width: 100%; font: inherit; color: var(--tinte); padding: 10px 12px; border: 1px solid var(--linie); border-radius: 12px; background: #fff; }
+.e-beleg-titel input:focus { outline: 2px solid #8613a1; outline-offset: 1px; border-color: transparent; }
+
+/* Empfehlung: erst die Lage, dann der Vorschlag (Daniel, 03.12.2026) */
+.lg-ausgang { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--tinte); }
+.lg-vorschlag-marke { margin: 0 0 4px; font-size: 13px; font-weight: 500; color: #86868b; }
