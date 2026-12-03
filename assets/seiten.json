@@ -316,17 +316,17 @@
    "pos": 999
   },
   {
-   "datei": "leasing-fahrzeug.html",
-   "titel": "Leasing Fahrzeug",
+   "datei": "leasing-china.html",
+   "titel": "BYD, Leapmotor, Xpeng – Leasing Fahrzeug",
    "gruppe": "ohne Menü",
    "eltern": null,
    "kurz": "",
-   "im_diagramm": true,
+   "im_diagramm": false,
    "pos": 999
   },
   {
-   "datei": "leasing-vergleich.html",
-   "titel": "Vergleich Golf GTE",
+   "datei": "leasing-fahrzeug.html",
+   "titel": "Leasing Fahrzeug",
    "gruppe": "ohne Menü",
    "eltern": null,
    "kurz": "",
@@ -370,5 +370,5 @@
    "pos": 999
   }
  ],
- "stand": "01.12.2026, 16:09 Uhr"
+ "stand": "03.12.2026, 06:30 Uhr"
 }
