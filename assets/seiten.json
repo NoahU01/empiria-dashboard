@@ -321,7 +321,7 @@
    "gruppe": "ohne Menü",
    "eltern": null,
    "kurz": "",
-   "im_diagramm": false,
+   "im_diagramm": true,
    "pos": 999
   },
   {
@@ -370,5 +370,5 @@
    "pos": 999
   }
  ],
- "stand": "03.12.2026, 06:30 Uhr"
+ "stand": "06.12.2026, 18:08 Uhr"
 }
