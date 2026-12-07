@@ -597,7 +597,8 @@ window.UBahnPlan = function (wurzel, D, OPT) {
         var bx = xHalt(x.id);
         if (bx > mitte && nl + bn > bx - 4 && nl < bx) { var neu = bx - 4 - nl; if (neu >= 60) bn = neu; }
       });
-      if (!KOMPAKT[s.strang]) namen += '<button type="button" class="ub-name ub-name--' + z + (obenL ? " ub-name--oben" : "") + (schwach ? " ub-name--blass" : "") +
+      // Punkte ohne Namen (Statustermine, Daniel, 07.12.2026): nur der Kreis, anklickbar – der Name steht im Fenster
+      if (!KOMPAKT[s.strang] && !s.ohneName) namen += '<button type="button" class="ub-name ub-name--' + z + (obenL ? " ub-name--oben" : "") + (schwach ? " ub-name--blass" : "") +
         '" data-station="' + s.id + '" style="left:' + nl + "px;" + (rechtsBuendig ? "text-align:left;" : "") + "top:" + (obenL ? cy - r - 8 : cy + r + 8) + "px;width:" + bn + 'px">' + trenn(s.titel) + "</button>";
       namen += '<button type="button" class="ub-treffer" data-station="' + s.id + '" aria-label="' + esc(s.titel) + '" style="left:' + (mitte - 16) + "px;top:" + (cy - 16) + "px" + (lang > 1 ? ";width:" + (lang + 32) + "px;margin-left:" + (-lang / 2) + "px" : "") + '"></button>';
     });
@@ -759,7 +760,7 @@ window.UBahnPlan = function (wurzel, D, OPT) {
     var punkt = planEl.querySelector('.ub-treffer[data-station="' + id + '"]'), flaeche = planEl.querySelector(".ub-flaeche");
     if (!punkt || !flaeche) return;
     var vor = (s.braucht || []).filter(function (b) { return S[b] && S[b].status !== "erreicht"; }).map(function (b) { return S[b].titel; });
-    var meta = s.dauer ? [st.verantwortung, "Dauerthema", s.termin].filter(Boolean) : [st.verantwortung + (s.wer ? " (" + s.wer + ")" : ""), ZTEXT[z]].concat(s.termin ? [s.termin] : zeitraum(s) ? [monatsName(s.von).split(" ")[0] + " bis " + monatsName(s.monat)] : s.monat ? [monatsName(s.monat)] : []);
+    var meta = s.dauer ? [st.verantwortung, "Dauerthema", s.termin].filter(Boolean) : s.ohneName ? [st.verantwortung, s.termin].filter(Boolean) : [st.verantwortung + (s.wer ? " (" + s.wer + ")" : ""), ZTEXT[z]].concat(s.termin ? [s.termin] : zeitraum(s) ? [monatsName(s.von).split(" ")[0] + " bis " + monatsName(s.monat)] : s.monat ? [monatsName(s.monat)] : []);
     var h = '<p class="ub-pop-titel">' + esc(s.titel) + '</p><p class="ub-pop-meta">' + meta.map(esc).join(" &middot; ") + "</p>";
     if (s.beschreibung) h += s.dauer ? '<div class="ub-pop-text">' + textHtml(s.beschreibung) + "</div>" : textHtml(s.beschreibung);
     // Dauerthema: Beschreibung direkt im Fenster bearbeiten (Daniel, 29.10.2026) – die Seite speichert (Ereignis „ub-text“)
@@ -770,7 +771,7 @@ window.UBahnPlan = function (wurzel, D, OPT) {
     var ein = (s.einfluss || []).filter(function (b) { return S[b]; }).map(function (b) { return S[b].titel; });
     if (ein.length) h += '<p class="ub-pop-meta">Fließt ein: ' + ein.map(esc).join(", ") + "</p>";
     // Arbeitspaket: seine Aufgaben zum Abhaken
-    if (s.aufgaben) h += '<p class="ub-pop-meta ub-pop-auf-kopf">Aufgaben</p>' + (s.aufgaben.length ? '<ul class="ub-pop-auf">' + s.aufgaben.map(function (x) {
+    if (s.aufgaben && !(s.ohneName && !s.aufgaben.length)) h += '<p class="ub-pop-meta ub-pop-auf-kopf">Aufgaben</p>' + (s.aufgaben.length ? '<ul class="ub-pop-auf">' + s.aufgaben.map(function (x) {
       return '<li><label><input type="checkbox" data-ub-auf="' + x.id + '"' + (x.erledigt ? " checked" : "") + "><span" + (x.erledigt ? ' class="ub-pop-auf-fertig"' : "") + ">" + esc(x.titel) +
         (x.termin && !x.erledigt ? '<small> · fällig ' + esc(x.termin) + "</small>" : "") + "</span></label></li>"; }).join("") + "</ul>" : '<p class="ub-pop-meta">Noch keine Aufgaben.</p>');
     var pop = document.createElement("div");
