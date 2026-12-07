@@ -321,7 +321,8 @@
       }).concat(termHalte),
       dauer: dauerListe.map(function (a) {
         return { id: "a" + a.id, dauer: true, strang: "s" + a.strang_id, zeile: a.zeile || 0, sub: a._strang != null && a._strang !== a.strang_id ? "u" + a._strang : null,
-          titel: a.titel, beschreibung: a.beschreibung || "", status: "aktiv", braucht: [], termin: "seit " + datum(a.beginnt_am),
+          titel: a.titel, beschreibung: a.beschreibung || "", status: "aktiv", braucht: [], von: String(a.beginnt_am).slice(0, 7),
+          termin: (String(a.beginnt_am).slice(0, 10) > new Date().toISOString().slice(0, 10) ? "ab " : "seit ") + datum(a.beginnt_am),   // beginnt später: „ab 01.01.2027“
           aufgaben: a.aufgaben ? a.aufgaben.map(function (x) { return { id: x.id, titel: x.titel, erledigt: x.status === "erledigt", termin: x.faellig_am ? datum(x.faellig_am) : "" }; }) : null };
       })
     };

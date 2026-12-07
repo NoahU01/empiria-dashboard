@@ -27,6 +27,14 @@ window.UBahnPlan = function (wurzel, D, OPT) {
     if (!m.terminAb || t.monat < m.terminAb) m.terminAb = t.monat;
     if (!m.terminBis || t.monat > m.terminBis) m.terminBis = t.monat;
   });
+  // Ein Paket, das ganz vor dem Beginn seines Levels endet (SV-Pulskanal bis 31.01.2027, zugeordnet zu Level 2 ab Februar 2027),
+  // steht im Level seiner Monate – sonst begänne die Zeitachse des Levels wieder bei Oktober (Daniel, 07.12.2026)
+  D.schritte.forEach(function (s) {
+    var m = MS[s.meilenstein];
+    if (!m || !m.ab || !s.monat || s.monat >= m.ab) return;
+    var z = D.meilensteine.filter(function (x) { return x.bis && x.bis >= s.monat; })[0];
+    if (z && z.id !== m.id) { s.meilensteinZu = s.meilenstein; s.meilenstein = z.id; }
+  });
   D.schritte.forEach(function (s) {
     var m = MS[s.meilenstein];
     if (m && m.ab && s.von && s.von < m.ab && (!s.monat || s.monat >= m.ab)) { s.vonEcht = s.von; s.tagVonEcht = s.tagVon; s.von = m.ab; s.tagVon = 1; }
@@ -338,7 +346,7 @@ window.UBahnPlan = function (wurzel, D, OPT) {
     // Stoßrichtungen mit Strängen stehen immer im Plan, auch wenn noch nichts darin geplant ist (Daniel, 29.10.2026):
     // jeder Strang ist eine eigene, beschriftete Linie; leere Linien bleiben hellgrau
     // OPT.alleStraenge (projekte.projektseite.alle_straenge): auch Stoßrichtungen ohne Pakete stehen im Plan – das Gerüst ist sichtbar (Daniel, 02.11.2026)
-    var bahnen = D.straenge.filter(function (st) { return OPT.alleStraenge || (st.unter || []).length || liste.some(function (s) { return s.strang === st.id; }); });
+    var bahnen = D.straenge.filter(function (st) { return OPT.alleStraenge || (st.unter || []).length || liste.some(function (s) { return s.strang === st.id; }) || D.dauer.some(function (d) { return d.strang === st.id; }); });   // auch ein Strang nur mit Dauerthema (Statustermine, Daniel, 07.12.2026)
     // je Strang so viele Zeilen, wie er braucht (z. B. Abzweigung Kfz-Produkt neben Weiterentwicklung) – die nächsten Stränge rücken nach unten
     bahnen.forEach(function (st) {
       var b = bedarf[st.id] || {}, n = Math.max((st.unter || []).length, Object.keys(b).length ? 1 + Math.max.apply(null, Object.keys(b).map(Number)) : 1), off = 0;
@@ -520,9 +528,15 @@ window.UBahnPlan = function (wurzel, D, OPT) {
     D.dauer.forEach(function (d) {
       if (unter[d.id] == null) return;
       var y = linieY[d.strang] + unter[d.id] * zh(d.strang), xa = vorStufe ? 40 : START, xe = xHalt(letzte.id) + 13, f = STR[d.strang].farbe;
+      // Dauerthema mit späterem Beginn (Statustermine ab Januar 2027, Daniel, 07.12.2026): Linie beginnt in ihrem Monat
+      var bv = d.von && monatsBloecke.filter(function (b) { return b.monat >= d.von; })[0];
+      if (d.von && monatsBloecke.length && d.von > monatsBloecke[0].monat) { if (!bv) return; xa = START + (bandStart[bv.ms] + bv.ab) * ABST + bandNr[bv.ms] * HALT; }
+      // Name frei vom Meilenstein-Balken: ist bis zum nächsten Balken zu wenig Platz, steht er hinter dem Balken – im letzten Level davor
+      var lx = xa, gN = stufenImBlick.filter(function (x) { return xHalt(x.id) > xa; })[0];
+      if (gN && xHalt(gN.id) - xa < 200) lx = gN.id !== letzte.id ? xHalt(gN.id) + 34 : Math.max(START, xHalt(gN.id) - 206);
       var schwach = !!zustandUI.station && zustandUI.station !== d.id;
       dauerLinien += '<path d="M' + xa + " " + y + "H" + xe + '" stroke="' + hell(f, schwach ? 0.85 : 0.45) + '" stroke-width="4" stroke-linecap="round" fill="none"/>';
-      if (!KOMPAKT[d.strang]) namen += '<button type="button" class="ub-dauer' + (schwach ? " ub-name--blass" : "") + '" data-station="' + d.id + '" style="left:' + xa + "px;top:" + (y - 26) + 'px">' + esc(d.titel) + "<small>Dauerthema</small></button>";
+      if (!KOMPAKT[d.strang]) namen += '<button type="button" class="ub-dauer' + (schwach ? " ub-name--blass" : "") + '" data-station="' + d.id + '" style="left:' + lx + "px;top:" + (y - 26) + 'px">' + esc(d.titel) + "<small>Dauerthema</small></button>";
       namen += '<button type="button" class="ub-treffer ub-treffer--dauer" data-station="' + d.id + '" aria-label="' + esc(d.titel) + '" style="left:' + xa + "px;top:" + (y - 16) + 'px"></button>';
     });
     svg += dauerLinien + quer + duenn + dick;
