@@ -307,6 +307,15 @@
    "pos": 999
   },
   {
+   "datei": "heute-posten.html",
+   "titel": "Heute posten",
+   "gruppe": "ohne Menü",
+   "eltern": null,
+   "kurz": "",
+   "im_diagramm": false,
+   "pos": 999
+  },
+  {
    "datei": "leasing-anfrage.html",
    "titel": "Angefragtes Fahrzeug",
    "gruppe": "ohne Menü",
@@ -370,5 +379,5 @@
    "pos": 999
   }
  ],
- "stand": "06.12.2026, 18:08 Uhr"
+ "stand": "09.12.2026, 06:30 Uhr"
 }
