@@ -11,20 +11,23 @@
   function berlinDatum(d) { return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); }   // JJJJ-MM-TT
   var heute = berlinDatum(new Date()), P = [];
 
+  // Mehrere Bilder je Post möglich (Daniel, 09.12.2026): beitraege.bild = „rp72.jpg,rp78.jpg“
+  function bilderVon(p) { return (p.bild || "").split(",").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return BILD + b + "?v=" + p.id; }); }
+
   function karteHeute(p) {
-    var bild = p.bild ? BILD + p.bild + "?v=" + p.id : "";
+    var bilder = bilderVon(p);
     return '<article class="la-karte" data-id="' + p.id + '">' +
       '<p class="hp-tag">' + esc(tag(p.geplant_am)) + (p.status === "freigegeben" ? " · freigegeben" : " · noch nicht freigegeben") + "</p>" +
       (p.status !== "freigegeben" ? '<p class="la-warum" style="margin:0 0 14px">Gib den Post im Chat frei, dann erscheinen hier die Knöpfe zum Posten.</p>' :
       '<div class="la-knoepfe" style="margin:0 0 18px">' +
         '<button type="button" class="la-knopf la-knopf--senden" data-kopieren>Text kopieren</button>' +
-        '<button type="button" class="la-knopf la-knopf--senden" data-teilen>Bild teilen oder sichern</button>' +
+        '<button type="button" class="la-knopf la-knopf--senden" data-teilen>' + (bilderVon(p).length > 1 ? "Bilder teilen oder sichern" : "Bild teilen oder sichern") + '</button>' +
         '<a class="la-knopf la-knopf--weg la-knopf--link" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener">LinkedIn öffnen</a>' +
       "</div>") +
-      (bild ? '<img class="hp-bild" src="' + esc(bild) + '" alt="Bild zum Post">' : "") +
+      bilder.map(function (u, n) { return '<img class="hp-bild" src="' + esc(u) + '" alt="Bild ' + (n + 1) + ' zum Post">'; }).join("") +
       '<p class="hp-text">' + esc(p.text) + "</p>" +
       (p.status !== "freigegeben" ? "</article>" :
-      '<ol class="hp-schritte"><li>„Text kopieren“ tippen.</li><li>„Bild teilen oder sichern“ tippen und „Bild sichern“ wählen.</li><li>In LinkedIn „Beitrag erstellen“, Text einfügen, Bild aus den Fotos wählen, posten.</li><li>In der ersten Stunde auf Kommentare antworten.</li></ol>' +
+      '<ol class="hp-schritte"><li>„Text kopieren“ tippen.</li><li>„Teilen oder sichern“ tippen und „Bild sichern“ wählen.</li><li>In LinkedIn „Beitrag erstellen“, Text einfügen, Bild aus den Fotos wählen (bei zwei Bildern beide), posten.</li><li>In der ersten Stunde auf Kommentare antworten.</li></ol>' +
       '<label class="la-label" for="hp-link-' + p.id + '" style="margin-top:18px">Link zum Post (optional)</label>' +
       '<input class="hp-feld" id="hp-link-' + p.id + '" data-link type="url" inputmode="url" placeholder="In LinkedIn: ··· › Link zum Beitrag kopieren">' +
       '<div class="la-knoepfe"><button type="button" class="la-knopf la-knopf--weg" data-gepostet>Gepostet</button>' +
@@ -61,12 +64,12 @@
     if (b.hasAttribute("data-kopieren")) {
       navigator.clipboard.writeText(p.text).then(function () { merken(b, "✓ Text kopiert"); }, function () { merken(b, "Kopieren ging nicht – Text lange drücken"); });
     } else if (b.hasAttribute("data-teilen")) {
-      var url = BILD + p.bild + "?v=" + p.id;
-      fetch(url).then(function (r) { return r.blob(); }).then(function (blob) {
-        var f = new File([blob], "post-" + id + ".jpg", { type: "image/jpeg" });
-        if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f] });
-        window.open(url, "_blank");   // ohne Teilen-Funktion: Bild öffnen, lange drücken, sichern
-      }).catch(function () { window.open(url, "_blank"); });
+      var urls = bilderVon(p);
+      Promise.all(urls.map(function (u) { return fetch(u).then(function (r) { return r.blob(); }); })).then(function (blobs) {
+        var files = blobs.map(function (blob, n) { return new File([blob], "post-" + id + "-" + (n + 1) + ".jpg", { type: "image/jpeg" }); });
+        if (navigator.canShare && navigator.canShare({ files: files })) return navigator.share({ files: files });
+        window.open(urls[0], "_blank");   // ohne Teilen-Funktion: Bild öffnen, lange drücken, sichern
+      }).catch(function () { window.open(urls[0], "_blank"); });
     } else {
       var link = (c.querySelector("[data-link]").value || "").trim();
       b.disabled = true;
