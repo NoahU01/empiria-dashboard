@@ -2352,6 +2352,18 @@ html[data-farbe="dunkel"] .e-beleg-fakten .e-beleg-betrag { color: var(--tinte);
 html[data-farbe="dunkel"] .e-beleg-titel span { color: var(--text2); }
 html[data-farbe="dunkel"] .e-beleg-titel input { color: var(--tinte); border: 1px solid var(--linie); background: #1c1c1e; }
 html[data-farbe="dunkel"] .e-beleg-titel input:focus { outline: 2px solid #8613a1; border-color: transparent; }
+html[data-farbe="dunkel"] .lg-emp > p.lg-ausgang, html[data-farbe="dunkel"] .lage .lg-emp > p.lg-ausgang { background: none; box-shadow: none; color: var(--tinte); }
+html[data-farbe="dunkel"] .lg-emp > p.lg-vorschlag-marke, html[data-farbe="dunkel"] .lage .lg-emp > p.lg-vorschlag-marke { background: none; box-shadow: none; color: #a1a1a6; }
+
+/* ---- assets/heute-posten.css ---- */
+html[data-farbe="dunkel"] .hp-bild { background: #2c2c2e; }
+html[data-farbe="dunkel"] .hp-text { background: #2c2c2e; }
+html[data-farbe="dunkel"] .hp-tag { color: var(--grey-70); }
+html[data-farbe="dunkel"] .hp-feld { border: 1.5px solid #636366; }
+html[data-farbe="dunkel"] .hp-feld:focus { outline: none; border-color: var(--ink); }
+html[data-farbe="dunkel"] .hp-schritte { color: var(--grey-70); }
+html[data-farbe="dunkel"] .hp-naechste li { border-bottom: 1px solid #38383a; }
+html[data-farbe="dunkel"] .hp-naechste span { color: var(--grey-70); }
 
 /* ---- assets/leasing-anfragen.css ---- */
 html[data-farbe="dunkel"] .la-lage { background: var(--linie-leicht); }
@@ -2798,4 +2810,7 @@ html[data-farbe="dunkel"] .lf-vgl .la-leer, html[data-farbe="dunkel"] .vg-wert .
 /* Leasing › BYD, Leapmotor, Xpeng: feste Namensspalte am Telefon auf dem schwarzen Seitengrund */
 html[data-farbe="dunkel"] .lc-name { background: #000; }
 html[data-farbe="dunkel"] .lc-ref .lc-name { background: var(--linie-leicht); }
+
+/* Projektseite-Leiste (Daniel, 11.12.2026): im Dunkeln Etikett gelb mit schwarzer Schrift – schwarz auf hellem Grund mit gelber Schrift wirkte falsch */
+html[data-farbe="dunkel"] .pr-seite-marke { background: var(--hl-solid); color: #111; }
 

@@ -34,3 +34,6 @@ html[data-farbe="dunkel"] .lf-vgl .la-leer, html[data-farbe="dunkel"] .vg-wert .
 /* Leasing › BYD, Leapmotor, Xpeng: feste Namensspalte am Telefon auf dem schwarzen Seitengrund */
 html[data-farbe="dunkel"] .lc-name { background: #000; }
 html[data-farbe="dunkel"] .lc-ref .lc-name { background: var(--linie-leicht); }
+
+/* Projektseite-Leiste (Daniel, 11.12.2026): im Dunkeln Etikett gelb mit schwarzer Schrift – schwarz auf hellem Grund mit gelber Schrift wirkte falsch */
+html[data-farbe="dunkel"] .pr-seite-marke { background: var(--hl-solid); color: #111; }
