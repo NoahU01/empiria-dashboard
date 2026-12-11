@@ -1000,11 +1000,14 @@
       el.innerHTML = '<div class="k7 lage"><header class="k7-kopf"><div class="k7-titel"><h1>' + esc(p.name) + "</h1><span>" + esc(p.marke) + " · " + (p.typ === "Kunde" ? "Kundenprojekt" : "internes Projekt") + (p.phase ? " · " + esc(p.phase) : "") + "</span></div>" +
         // Absprung zur Kundenprojektseite und Methodenkoffer (Daniel, 20.11.2026)
         '<nav class="pj-wege"><a class="e-k" href="/strategie/methoden.html">Methodenkoffer</a></nav>' + waehler + "</header>" +
-        // Projektseite mit allen Verknüpfungen wie im alten Dashboard: Seite, Teile (z. B. „Live“), Repository (Daniel, 21.11.2026: „Die Links brauche ich unbedingt“)
+        // Projektseite mit allen Verknüpfungen wie im alten Dashboard: Seite, Teile (z. B. „Live“, Landingpage), Repository (Daniel, 21.11.2026: „Die Links brauche ich unbedingt“).
+        // Seit 11.12.2026 wieder als eigene Leiste wie früher (schwarzes Etikett, Titel, Teile als Knöpfe) und oben zwischen „Worum es geht“ und Fahrplan –
+        // nicht mehr unter den Unterlagen (Daniel: „hängen unkoordiniert unter den PDFs … ich finde es immer nicht“)
         (function (s) { if (!s || !s.url) return ""; var raus = function (u) { return u.charAt(0) === "/" ? "" : ' target="_blank" rel="noopener"'; };
-          return '<nav class="pj-seite" aria-label="Projektseite"><span>Projektseite</span><a href="' + esc(s.url) + '"' + raus(s.url) + "><b>" + esc(s.titel || "Website") + "</b> " + (s.url.charAt(0) === "/" ? "→" : "↗") + "</a>" +
-            (s.teile || []).map(function (x) { return '<a href="' + esc(x.url) + '"' + raus(x.url) + ">" + esc(x.titel) + " ↗</a>"; }).join("") +
-            (s.repo ? '<a href="https://github.com/' + esc(s.repo) + (s.zweig ? "/tree/" + esc(s.zweig) : "") + '" target="_blank" rel="noopener">Repository ' + esc(s.repo.split("/").pop()) + (s.zweig ? " · " + esc(s.zweig) : "") + " ↗</a>" : "") + "</nav>";
+          return '<nav class="pj-links pr-seite" aria-label="Projektseite"><span class="pr-seite-marke">Projektseite</span>' +
+            '<a class="pr-seite-titel" href="' + esc(s.url) + '"' + raus(s.url) + ">" + esc(s.titel || "Website") + ' <i aria-hidden="true">' + (s.url.charAt(0) === "/" ? "→" : "↗") + "</i></a>" +
+            ((s.teile || []).length ? '<span class="pr-seite-teile">' + s.teile.map(function (x) { return '<a href="' + esc(x.url) + '"' + raus(x.url) + ">" + esc(x.titel) + " ↗</a>"; }).join("") + "</span>" : "") +
+            (s.repo ? '<a class="pr-seite-repo" href="https://github.com/' + esc(s.repo) + (s.zweig ? "/tree/" + esc(s.zweig) : "") + '" target="_blank" rel="noopener" title="Repository auf GitHub">Repository ' + esc(s.repo.split("/").pop()) + (s.zweig ? " · " + esc(s.zweig) : "") + "</a>" : "") + "</nav>";
         })(p.projektseite) +
         '<section class="k7-band"><div class="lg-raster">' +
         '<div class="lg-kern pj-stand">' + (s ? '<p class="pj-ampel"><i class="lg-a-' + s.ampel + '"></i>' + AMPEL[s.ampel][0] + " · Stand " + datum(s.gilt_fuer) + "</p><p>" + esc(s.satz) + "</p>" +
@@ -1176,12 +1179,13 @@
     // darunter Aufgaben in drei Spalten, ganz unten Entscheidungen, Unterlagen, Überlegungen. „Als Nächstes“ entfällt (doppelt zu den Terminen).
     var fp = q(".pj-fp");   // zugeklappt, öffnet auf Klick (Daniel, 26.11.2026)
     var tp = q(".pj-tp"); if (tp) tp.open = true;
-    var unt = kasten("Arbeitsstände"); if (unt) { unt.querySelector("h2").textContent = "Unterlagen"; var ps = q(".pj-seite"); if (ps) unt.appendChild(ps); var alt = q(".lage-alt"); if (alt) unt.appendChild(alt); }
+    var unt = kasten("Arbeitsstände"); if (unt) { unt.querySelector("h2").textContent = "Unterlagen"; var alt = q(".lage-alt"); if (alt) unt.appendChild(alt); }
+    var ps = q(".pj-links");   // Projektseite, Homepage, Landingpage: oben zwischen „Worum es geht“ und Fahrplan (Daniel, 11.12.2026)
     var mehr = reihe("pb-mehr-spalte", [q("[data-pj-mehr]")]);
     // Ein gestalteter Raum je Thema statt einzelner Kästen (Daniel, 26.11.2026: „lauter einzelne Kästen … kein Gesamtraum gestaltet“)
     var raum = function (kl, titel, teile) { var d = reihe("lg-kasten pb-raum " + kl, teile); if (titel) d.insertAdjacentHTML("afterbegin", '<h2 class="pb-raum-titel">' + titel + "</h2>"); return d; };
     var ms = kasten("Meilensteine"); if (ms && ms.querySelector(".e-leer")) ms = null;   // leerer Kasten ohne Nutzen entfällt
-    var teile = [raum("pb-lage", "", [q(".pj-steckbrief"), q(".pj-stand")]), fp, ms, tp, raum("pb-aufgaben", "Aufgaben", [q(".pj-spalten")]),
+    var teile = [raum("pb-lage", "", [q(".pj-steckbrief"), q(".pj-stand")]), ps, fp, ms, tp, raum("pb-aufgaben", "Aufgaben", [q(".pj-spalten")]),
       raum("pb-unten", "", [kasten("Offene Entscheidungen"), unt, mehr])];
     raster.innerHTML = ""; raster.className = "pb pb2"; teile.forEach(function (x) { if (x) raster.appendChild(x); });
   }
