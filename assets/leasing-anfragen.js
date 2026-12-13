@@ -53,7 +53,7 @@
     (z.angebote || []).forEach(function (a) {
       var r = rechne(z, a); if (!r) return;
       var w = r.privat != null ? r.privat : r.firma;
-      if (!b || w < b.w || (b.a.quelle === "Inserat" && a.quelle !== "Inserat")) b = { a: a, r: r, w: w };
+      if (!b || w < b.w || (b.a.quelle === "Inserat" && a.quelle === "Händlerangebot")) b = { a: a, r: r, w: w };
     });
     return b;
   }
@@ -110,7 +110,10 @@
     var geprueft = liste.reduce(function (m, z) { return z.geprueft_am && (!m || z.geprueft_am > m) ? z.geprueft_am : m; }, null);
     var RANG = { weiter: 0, offen: 1, raus: 2 }, SR = { rueckfrage: 0, angebot: 1, antwort: 2, reserviert: 3, bestaetigt: 4, angefragt: 5, entwurf: 6, gefunden: 7 };
     // Reihenfolge: die günstigste Variante (privat) oben, „Raus“ ans Ende. Alle VW Golf sind seit 02.12.2026 aussortiert (Daniel: zu klein), die Golf-Gruppe und der Golf-Vergleich entfallen
-    var guenstig = function (z) { var b = bestes(z); return b ? (b.r.privat != null ? b.r.privat : b.r.firma) : Infinity; };
+    // Sortierung (Daniel, 13.12.2026): aufsteigend nach dem niedrigsten Wert „Privat im Monat“ je Fahrzeug, egal ob Leasing, 3-Wege oder Kauf geschätzt
+    var guenstig = function (z) {
+      return (z.angebote || []).reduce(function (m, a) { var r = rechne(z, a); if (!r) return m; var w = r.privat != null ? r.privat : r.firma; return w != null && w < m ? w : m; }, Infinity);
+    };
     liste.sort(function (a, b) { return ((a.auswahl === "raus") - (b.auswahl === "raus")) || (guenstig(a) - guenstig(b)) || (a.reihenfolge - b.reihenfolge); });
     var kopf = '<div class="la-lage">' +
       '<p><b>' + n(function (z) { return z.stand !== "entwurf" && z.stand !== "gefunden"; }) + "</b> angefragt</p>" +
