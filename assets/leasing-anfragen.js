@@ -22,7 +22,7 @@
   var KM = 7500, A = { strom_kwh: 0.3, e_aufschlag: 1.18, phev_kwh_100: 17, phev_anteil_elektrisch: 0.8, verbrenner_l_100: 7, benzin_brutto: 1.938, anteil_privat_firmenkosten: 0.5, steuersatz: 0.35 };
   var STAND = {
     angefragt: ["Angefragt", "offen"], bestaetigt: ["Eingang bestätigt", "offen"], antwort: ["Antwort da – wird ausgewertet", "neu"],
-    angebot: ["Angebot liegt vor", "gut"], rueckfrage: ["Rückfrage an dich", "neu"], reserviert: ["Anderweitig reserviert", "offen"], entwurf: ["Entwurf – bitte senden", "warn"]
+    angebot: ["Angebot liegt vor", "gut"], rueckfrage: ["Rückfrage an dich", "neu"], reserviert: ["Anderweitig reserviert", "offen"], entwurf: ["Entwurf – bitte senden", "warn"], gefunden: ["Gefunden – noch nicht angefragt", "offen"]
   };
   var AUSWAHL = { offen: "noch offen", weiter: "Weiter interessant", raus: "Raus" };
 
@@ -108,12 +108,13 @@
     if (!liste.length) { uebersicht.innerHTML = '<p class="lf-unter">Noch keine Anfragen.</p>'; return; }
     var n = function (f) { return liste.filter(f).length; };
     var geprueft = liste.reduce(function (m, z) { return z.geprueft_am && (!m || z.geprueft_am > m) ? z.geprueft_am : m; }, null);
-    var RANG = { weiter: 0, offen: 1, raus: 2 }, SR = { rueckfrage: 0, angebot: 1, antwort: 2, reserviert: 3, bestaetigt: 4, angefragt: 5, entwurf: 6 };
+    var RANG = { weiter: 0, offen: 1, raus: 2 }, SR = { rueckfrage: 0, angebot: 1, antwort: 2, reserviert: 3, bestaetigt: 4, angefragt: 5, entwurf: 6, gefunden: 7 };
     // Reihenfolge: die günstigste Variante (privat) oben, „Raus“ ans Ende. Alle VW Golf sind seit 02.12.2026 aussortiert (Daniel: zu klein), die Golf-Gruppe und der Golf-Vergleich entfallen
     var guenstig = function (z) { var b = bestes(z); return b ? (b.r.privat != null ? b.r.privat : b.r.firma) : Infinity; };
     liste.sort(function (a, b) { return ((a.auswahl === "raus") - (b.auswahl === "raus")) || (guenstig(a) - guenstig(b)) || (a.reihenfolge - b.reihenfolge); });
     var kopf = '<div class="la-lage">' +
-      '<p><b>' + n(function (z) { return z.stand !== "entwurf"; }) + "</b> angefragt</p>" +
+      '<p><b>' + n(function (z) { return z.stand !== "entwurf" && z.stand !== "gefunden"; }) + "</b> angefragt</p>" +
+      (n(function (z) { return z.stand === "gefunden"; }) ? "<p><b>" + n(function (z) { return z.stand === "gefunden"; }) + "</b> gefunden, noch nicht angefragt</p>" : "") +
       (n(function (z) { return z.stand === "entwurf"; }) ? "<p><b>" + n(function (z) { return z.stand === "entwurf"; }) + "</b> als Entwurf, noch senden</p>" : "") +
       "<p><b>" + n(function (z) { return z.stand === "angebot"; }) + "</b> mit Angebot</p>" +
       "<p><b>" + n(function (z) { return z.stand === "antwort" || z.stand === "rueckfrage"; }) + "</b> Antwort in Arbeit</p>" +
@@ -129,15 +130,15 @@
       // je Art (Leasing, 3-Wege) das günstigste Angebot: Kosten der GmbH je Monat (bei 3-Wege inkl. Anzahlung, Vorsteuer, Umsatzsteuer auf die Schlussrate)
       var jeArt = {};
       (z.angebote || []).forEach(function (a) {
-        var k = a.art === "Leasing" ? "Leasing" : "3-Wege", w = firmaMonat(a);
+        var k = a.art === "Leasing" ? "Leasing" : a.art === "Kauf" ? "Kauf geschätzt" : "3-Wege", w = firmaMonat(a);
         if (w == null) return;
         if (!jeArt[k] || w < jeArt[k].w || (jeArt[k].a.quelle === "Inserat" && a.quelle !== "Inserat")) jeArt[k] = { a: a, w: w };
       });
       var wert = function (k) { var r = rechne(z, jeArt[k].a); return r ? (r.privat != null ? r.privat : r.firma) : Infinity; };
-      var reihe = ["Leasing", "3-Wege"].filter(function (k) { return jeArt[k]; }).sort(function (p, q) { return wert(p) - wert(q); });
+      var reihe = ["Leasing", "3-Wege", "Kauf geschätzt"].filter(function (k) { return jeArt[k]; }).sort(function (p, q) { return wert(p) - wert(q); });
       var ang = reihe.map(function (k) {
         var x = jeArt[k];
-        return '<span class="la-angebot"><b>' + euro(x.w) + "</b> " + k + " · " + (x.a.laufzeit || "?") + "\u00a0Mon." + (x.a.quelle === "Händlerangebot" ? "" : " · laut Inserat") + "</span>";
+        return '<span class="la-angebot"><b>' + euro(x.w) + "</b> " + k + " · " + (x.a.laufzeit || "?") + "\u00a0Mon." + (x.a.quelle === "Händlerangebot" || x.a.art === "Kauf" ? "" : " · laut Inserat") + "</span>";
       }).join("") || '<span class="la-leer">offen</span>';
       if (z.privatleasing) ang = '<span class="la-leer">–</span><small class="la-unter">keine Kosten in der GmbH</small>';
       // je Variante die Kosten aus privater Sicht – auf gleicher Höhe wie „Monatlich netto“; die günstigere fett
@@ -148,7 +149,7 @@
         return '<span class="la-angebot la-pv' + (x.p != null && x.p === min ? " la-best" : "") + '">' + (x.p != null ? "<b>" + euro(x.p) + "</b> " : '<span class="la-leer">Liste fehlt</span> ') + x.k + "</span>";
       }).join("");
       return kopfzeile + '<tr class="la-z la-z--' + esc(z.auswahl) + '">' +
-        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a>' + (z.privatleasing ? '<small class="la-privatleasing">Privatleasing</small>' : "") + '<small class="la-unter">' + [ezText(z), z.km_stand != null ? fz(z.km_stand) + " km" : "", z.preis_inserat ? euro(z.preis_inserat) : ""].filter(Boolean).join(" · ") + '</small><small class="la-unter la-nur-mittel">' + [z.haendler, z.ort].filter(Boolean).map(esc).join(", ") + '</small><span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
+        '<td>' + (z.bild_url ? '<img class="la-nur-mobil la-daumen" src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy">' : "") + '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + '</a>' + (z.privatleasing ? '<small class="la-privatleasing">Privatleasing</small>' : "") + '<small class="la-unter">' + [ezText(z), z.km_stand != null ? fz(z.km_stand) + " km" : "", z.preis_inserat ? euro(z.preis_inserat) : ""].filter(Boolean).join(" · ") + '</small><small class="la-unter la-nur-mittel">' + [z.haendler, z.ort].filter(Boolean).map(esc).join(", ") + '</small>' + (z.inserat_url ? '<small class="la-unter"><a href="' + esc(z.inserat_url) + '" target="_blank" rel="noopener">Inserat\u00a0↗</a></small>' : "") + '<span class="la-nur-klein la-chips">' + standChip(z) + auswahlChip(z) + "</span></td>" +
         '<td class="la-bildzelle">' + (z.bild_url ? '<a href="/strategie/leasing-anfrage.html?id=' + z.id + '" tabindex="-1"><img src="' + esc(klein(z.bild_url)) + '" alt="" loading="lazy"></a>' : "") + "</td>" +
         '<td class="la-mehr la-breit">' + esc(z.haendler) + '<small class="la-unter">' + esc(z.ort) + (z.fahrzeit ? " · " + esc(z.fahrzeit) : "") + "</small></td>" +
         '<td class="la-stand">' + standChip(z) + '<span class="la-nur-mobil">' + auswahlChip(z) + "</span></td>" +
@@ -168,6 +169,7 @@
       "<li><b>Monatlich netto</b> = nur das Fahrzeug, ohne Energie: Leasing = Rate netto + Überführung und Sonderzahlung ÷ Laufzeit; 3-Wege-Finanzierung = (Anzahlung + alle Raten − Vorsteuer aus dem Kaufpreis + Umsatzsteuer auf die Schlussrate bei Rückgabe) ÷ Laufzeit. Beim ID.3 heute ist die Wartung enthalten.</li>" +
       "<li><b>Privat im Monat</b> = 50\u00a0% von (Monatlich netto + Energie) + Bruttolistenpreis × 0,25\u00a0% (Elektro) bzw. 0,5\u00a0% (Plug-in-Hybrid) × 35\u00a0% Einkommensteuer.</li>" +
       "<li><b>Energie</b> für alle gleich bei " + fz(KM) + "\u00a0km im Jahr: Elektro mit dem Verbrauch des Modells (ADAC bzw. WLTP) plus " + Math.round((A.e_aufschlag - 1) * 100) + "\u00a0% zu " + fz(A.strom_kwh * 100) + "\u00a0ct/kWh; Plug-in-Hybrid " + Math.round(A.phev_anteil_elektrisch * 100) + "\u00a0% der Strecke elektrisch mit " + fz(A.phev_kwh_100) + "\u00a0kWh/100\u00a0km und " + Math.round((1 - A.phev_anteil_elektrisch) * 100) + "\u00a0% mit " + fz(A.verbrenner_l_100) + "\u00a0l Benzin zu " + fz(A.benzin_brutto, 2) + "\u00a0€ brutto (in der Firma netto). Die Händlerangebote selbst gelten für 10.000\u00a0km, weniger bieten VW und Škoda nicht an; Raten laut Inserat sind vom Händler noch nicht bestätigt.</li>" +
+      "<li><b>Kauf geschätzt</b> (ID.3 vom 13.12.2026, nur Kaufpreis im Inserat): Die GmbH kauft zum Inseratspreis, nach 48 Monaten bleiben 40 % Restwert, dazu 5 % Zins auf das gebundene Geld; Monatlich netto = (Kaufpreis netto − Restwert) ÷ 48 + Zins. Das ist eine Annahme, kein Angebot.</li>" +
       "<li><b>Nicht enthalten:</b> Versicherung, Kfz-Steuer, Reparaturen, Wartung, Zulassungskosten, Sozialversicherung und Umsatzsteuer auf die Privatnutzung.</li></ul></details>";
   }
 
@@ -204,7 +206,7 @@
         var z = x.z, a = x.a;
         return "<tr" + (i === 0 ? ' class="lf-vgl-top"' : "") + '><td><a href="/strategie/leasing-anfrage.html?id=' + z.id + '">' + esc(z.titel) + "</a> <small>" + esc(ezText(z)) + "</small></td>" +
           "<td><b>" + euro(x.r.privat) + "</b></td><td>" + (x.r.privatleasing ? '<span class="la-leer">–</span>' : euro(x.r.monat)) + "</td>" +
-          '<td class="lf-vgl-mehr">' + esc(x.r.privatleasing ? "Privatleasing" : a.art === "Leasing" ? "Leasing" : "3-Wege") + " · " + a.laufzeit + "\u00a0Mon." + (a.zins ? " · " + fz(a.zins, 2) + "\u00a0%" : "") + "</td>" +
+          '<td class="lf-vgl-mehr">' + esc(x.r.privatleasing ? "Privatleasing" : a.art === "Leasing" ? "Leasing" : a.art === "Kauf" ? "Kauf geschätzt" : "3-Wege") + " · " + a.laufzeit + "\u00a0Mon." + (a.zins ? " · " + fz(a.zins, 2) + "\u00a0%" : "") + "</td>" +
           '<td class="lf-vgl-mehr">' + esc(z.haendler) + "<small> · " + esc(z.ort) + "</small></td></tr>";
       }).join("") + "</tbody></table>" +
       '<details class="lf-annahmen"><summary>So rechnen wir</summary><ul>' +
