@@ -6,6 +6,16 @@
   var db = window.empiriaDb, wurzel = document.querySelector("[data-hp]");
   if (!db || !wurzel) return;
   var BILD = "https://empiria-git-daniel-empiria-gmb-h.vercel.app/assets/projekte/medienkonzept/postings/";
+  // Kopieren mit Leerzeilen (Daniel 13.12.2026): LinkedIn am Mac verschluckt Leerzeilen aus reinem Text.
+  // Deshalb zusätzlich als HTML: jede Zeile ein <p>, jede Leerzeile ein leerer Absatz <p><br></p>.
+  function textKopieren(t) {
+    var html = t.split("\n").map(function (z) { return z.trim() ? "<p>" + z.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p>" : "<p><br></p>"; }).join("");
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      return navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([t], { type: "text/plain" }), "text/html": new Blob([html], { type: "text/html" }) })])
+        .catch(function () { return navigator.clipboard.writeText(t); });
+    }
+    return navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function tag(iso) { return new Date(iso).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit" }); }
   function berlinDatum(d) { return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); }   // JJJJ-MM-TT
@@ -62,7 +72,7 @@
     var b = e.target.closest("[data-kopieren],[data-teilen],[data-gepostet]"); if (!b) return;
     var c = b.closest("[data-id]"), id = +c.dataset.id, p = P.filter(function (x) { return x.id === id; })[0];
     if (b.hasAttribute("data-kopieren")) {
-      navigator.clipboard.writeText(p.text).then(function () { merken(b, "✓ Text kopiert"); }, function () { merken(b, "Kopieren ging nicht – Text lange drücken"); });
+      textKopieren(p.text).then(function () { merken(b, "✓ Text kopiert"); }, function () { merken(b, "Kopieren ging nicht – Text lange drücken"); });
     } else if (b.hasAttribute("data-teilen")) {
       var urls = bilderVon(p);
       Promise.all(urls.map(function (u) { return fetch(u).then(function (r) { return r.blob(); }); })).then(function (blobs) {
