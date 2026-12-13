@@ -45,7 +45,7 @@
   }
   function name(m) { return m.marke + " " + m.modell; }
 
-  fetch("/assets/leasing-china.json?v=202612132130").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("/assets/leasing-china.json?v=202612132200").then(function (r) { return r.json(); }).then(function (d) {
     Object.keys(d.annahmen || {}).forEach(function (k) { A[k] = d.annahmen[k]; });
     var stand = document.querySelector("[data-lc-stand]");
     if (stand) stand.textContent = "Alle in Deutschland bestellbaren Modelle der drei Marken, gemessen am ID.3. Stand " + d.stand + ". Jeder Wert mit Quelle; was nicht zu finden war, steht als „–“.";
@@ -181,13 +181,33 @@
     if (Object.keys(PF).some(function (k) { return /^nein/i.test(p[k] || ""); })) return [];
     return (m.sofort || []).filter(function (x) { return !x.farbe || FARBE[x.farbe]; });
   }
+  // Privat im Monat je verfügbarem Auto: mit Rate wie ein Leasingangebot gerechnet (rechne), sonst Schätzung bei Kauf über die GmbH
+  var KAUF = { laufzeit: 48, restwert_anteil: 0.4, zins: 0.05 };
+  function jetztKosten(m, a) {
+    if (a.rate_netto != null) {
+      var r = rechne(m, { art: "Leasing", laufzeit: a.laufzeit || 48, rate_netto: a.rate_netto, ueberfuehrung_netto: a.ueberfuehrung_netto || 0 });
+      return r && { r: r, text: "Leasing " + euro(a.rate_netto) + " netto, " + (a.laufzeit || 48) + " Monate" + (a.ueberfuehrung_netto ? ", Überführung " + euro(a.ueberfuehrung_netto) + " netto" : "") + (a.rate_hinweis ? " (" + a.rate_hinweis + ")" : "") };
+    }
+    if (!a.preis_brutto) return null;
+    var netto = a.preis_brutto / 1.19, rest = netto * KAUF.restwert_anteil, n = KAUF.laufzeit;
+    var monat = (netto - rest) / n + (netto + rest) / 2 * KAUF.zins / 12;
+    var en = energie(m), firma = monat + (en || 0), steuer = m.blp_brutto ? Math.floor(m.blp_brutto / 100) * 100 * satz(m) * A.steuersatz : null;
+    return { r: { firma: firma, privat: steuer != null ? firma * A.anteil_privat_firmenkosten + steuer : null }, schaetzung: true,
+      text: "Schätzung bei Kauf über die GmbH für " + euro(a.preis_brutto) + " brutto" };
+  }
   function zeichneJetzt(d) {
     var zJ = document.querySelector("[data-lc-jetzt]"), unter = document.querySelector("[data-lc-jetzt-unter]");
     if (!zJ) return;
-    if (unter) unter.textContent = "Nur Modelle, von denen am " + d.stand + " mindestens ein Auto sofort beim Händler stand: in Weiß, Schwarz oder Grau, Liste bis 50.000 €, mit CarPlay, Rückfahrkamera und Sitzheizung. Zuerst die mit Gewerbeleasing. Ob das Auto noch da ist, klärt ein Anruf beim Händler.";
+    Object.keys(d.kauf_annahmen || {}).forEach(function (k) { KAUF[k] = d.kauf_annahmen[k]; });
+    if (unter) unter.textContent = "Nur Modelle, von denen am " + d.stand + " mindestens ein Auto sofort beim Händler stand: in Weiß, Schwarz oder Grau, Liste bis 50.000 €, mit CarPlay, Rückfahrkamera und Sitzheizung. Groß steht, was das Auto euch privat im Monat kostet, gerechnet wie unten bei den Preisen. Bei reinen Kaufangeboten ist es eine Schätzung: Die GmbH kauft, nach " + KAUF.laufzeit + " Monaten bleiben " + fz(KAUF.restwert_anteil * 100) + " % Restwert, " + fz(KAUF.zins * 100) + " % Zins auf das gebundene Geld. Zuerst die Modelle mit Gewerbeleasing. Ob das Auto noch da ist, klärt ein Anruf beim Händler.";
     var liste = d.modelle.map(function (m) { return { m: m, s: inFrage(m) }; }).filter(function (x) { return x.s.length; });
-    liste.forEach(function (x) { x.s.sort(function (a, b) { return (b.gewerbeleasing - a.gewerbeleasing) || ((a.km_crailsheim || 999) - (b.km_crailsheim || 999)); }); x.gw = x.s.some(function (a) { return a.gewerbeleasing; }); });
-    liste.sort(function (a, b) { return (b.gw - a.gw) || (a.m.blp_brutto - b.m.blp_brutto); });
+    liste.forEach(function (x) {
+      x.s.forEach(function (a) { a.k = jetztKosten(x.m, a); });
+      x.s.sort(function (a, b) { return (b.gewerbeleasing - a.gewerbeleasing) || ((a.k ? a.k.r.privat : 1e9) - (b.k ? b.k.r.privat : 1e9)); });
+      x.gw = x.s.some(function (a) { return a.gewerbeleasing; });
+      x.min = Math.min.apply(null, x.s.map(function (a) { return a.k && a.k.r.privat != null ? a.k.r.privat : Infinity; }));
+    });
+    liste.sort(function (a, b) { return (b.gw - a.gw) || (a.min - b.min); });
     if (!liste.length) { zJ.innerHTML = '<p class="lf-unter">Zum Stand ' + esc(d.stand) + " ist keines der Modelle sofort zu haben.</p>"; return; }
     zJ.innerHTML = '<div class="lf-raster lc-jetzt">' + liste.map(function (x) {
       var m = x.m, b = (m.bilder || [])[0], au = m.aussen || {};
@@ -197,11 +217,12 @@
         '<span class="lf-antrieb' + (m.antrieb === "E" ? " lf-antrieb--e" : "") + '">' + esc(ANTRIEB[m.antrieb] || m.antrieb) + "</span></div>" +
         '<p class="lf-notiz">' + ["Liste " + euro(m.blp_brutto), au.laenge_mm ? fz(au.laenge_mm / 1000, 2) + " m lang" : "", m.antrieb === "E" ? (m.reichweite_km ? fz(m.reichweite_km) + " km WLTP" : "") : (m.el_reichweite_km ? fz(m.el_reichweite_km) + " km elektrisch" : "")].filter(Boolean).join(" · ") + "</p>" +
         '<ul class="lc-jetzt-liste">' + x.s.map(function (a) {
-          var art = a.gewerbeleasing ? "Gewerbeleasing" : "Kauf beim Händler";
-          var was = [a.leasing || "", a.preis_brutto ? euro(a.preis_brutto) + " brutto" : ""].filter(Boolean).join(" · ");
-          return "<li><b>" + art + "</b><span>" + esc(a.haendler) + ", " + esc(a.ort) + (a.km_crailsheim ? " (etwa " + fz(a.km_crailsheim) + " km)" : "") + "</span>" +
+          var k = a.k;
+          return "<li>" + (k && k.r.privat != null ? '<span class="lc-jetzt-preis"><b>' + euro(k.r.privat) + "</b> privat im Monat" + (k.schaetzung ? " (geschätzt)" : "") + "</span>" : "") +
+            "<b>" + (a.gewerbeleasing ? "Gewerbeleasing" : "Kauf beim Händler") + "</b><span>" + esc(a.haendler) + ", " + esc(a.ort) + (a.km_crailsheim ? " (etwa " + fz(a.km_crailsheim) + " km)" : "") + "</span>" +
             "<span>" + esc([a.zustand, a.farbe ? FARBE[a.farbe] : "Farbe erfragen"].filter(Boolean).join(" · ")) + "</span>" +
-            (was ? "<span>" + esc(was) + "</span>" : "") + (a.url ? "<span>" + LINK(a.url, "Inserat").replace(/^ /, "") + "</span>" : "") + "</li>";
+            (k ? "<span>GmbH " + euro(k.r.firma) + " im Monat · " + esc(k.text) + "</span>" : "") +
+            (a.url ? "<span>" + LINK(a.url, "Inserat").replace(/^ /, "") + "</span>" : "") + "</li>";
         }).join("") + "</ul>" +
         '<p class="lc-jetzt-mehr"><a href="#lc-' + esc(m.id) + '">Maße, Preise und Ausstattung</a></p></article>';
     }).join("") + "</div>";

@@ -44,6 +44,8 @@
 .lc-jetzt-liste { margin: var(--s3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s3); }
 .lc-jetzt-liste li { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-s); color: var(--grey-70); }
 .lc-jetzt-liste li b { color: var(--ink); font-weight: 600; }
+.lc-jetzt-liste li .lc-jetzt-preis { margin-bottom: 2px; font-size: var(--fs-m); color: var(--ink); }
+.lc-jetzt-liste li .lc-jetzt-preis b { font-size: var(--fs-l); }
 .lc-jetzt-mehr { margin: var(--s3) 0 0; font-size: var(--fs-s); }
 [data-lc-jetzt] + #groesse { margin-top: var(--s7); }
 @media (max-width: 760px) {

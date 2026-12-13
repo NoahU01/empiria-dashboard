@@ -352,7 +352,10 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13407640",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 298.34,
+     "ueberfuehrung_netto": 1084.03
     },
     {
      "haendler": "Auto Hemmerle",
@@ -364,7 +367,9 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/12548912",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 244.76
     }
    ]
   },
@@ -723,7 +728,10 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-dolphin/13026324",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 354.62,
+     "ueberfuehrung_netto": 1091.6
     }
    ]
   },
@@ -1138,7 +1146,9 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/12552494",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 275.17
     },
     {
      "haendler": "Autohaus Günther",
@@ -1820,7 +1830,10 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-t03/13341521",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 180.67,
+     "ueberfuehrung_netto": 1256.3
     },
     {
      "haendler": "Seiferlein",
@@ -2075,7 +2088,11 @@
      "gewerbeleasing": true,
      "farbe": "grau",
      "url": "https://www.autoscout24.de/angebote/leapmotor-b05-bev-design-pro-max-acc+led+navi+pano+sd-elektro-grau-cat_ma52000gr202860-f64ead41-9789-47dd-878e-7e0a5751b655",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 297,
+     "ueberfuehrung_netto": 1256.3,
+     "rate_hinweis": "Rate ohne Angabe netto oder brutto, als netto gerechnet; 5.000 km im Jahr"
     }
    ]
   },
@@ -2383,7 +2400,10 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12935872",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 278.15,
+     "ueberfuehrung_netto": 1100.84
     }
    ]
   },
@@ -2688,7 +2708,10 @@
      "gewerbeleasing": true,
      "farbe": null,
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 321.01,
+     "ueberfuehrung_netto": 1293.28
     },
     {
      "haendler": "Autohaus KROPF",
@@ -2700,7 +2723,10 @@
      "gewerbeleasing": true,
      "farbe": "grau",
      "url": "https://www.autoscout24.de/angebote/leapmotor-c10-reev-sofort-verfuegbar-acc+led+navi+pano+-elektro-benzin-grau-cat_ma52000gr202794ge11020va3853mt13508tr480417-95b285d2-36df-4d4d-b894-b2e7ade5b7be",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 48,
+     "rate_netto": 396,
+     "rate_hinweis": "Rate ohne Angabe netto oder brutto, als netto gerechnet; 5.000 km im Jahr"
     }
    ]
   },
@@ -2832,7 +2858,11 @@
      "gewerbeleasing": false,
      "farbe": "schwarz",
      "url": "https://www.autoscout24.de/angebote/xpeng-g6-awd-perf-neumod-ahk-blacked-pano-uvp-11-elektro-schwarz-cat_ma51940gr201595-a16507a4-093e-4e72-86b3-821e786e1bd2",
-     "datum": "13.12.2026"
+     "datum": "13.12.2026",
+     "laufzeit": 60,
+     "rate_netto": 501,
+     "ueberfuehrung_netto": 1084.03,
+     "rate_hinweis": "Musterrate für Privatkunden, 60 Monate"
     },
     {
      "haendler": "Tratega",
@@ -3464,5 +3494,10 @@
    "notiz": "Nur angekündigt: Xpeng-Teaserseite „Demnächst“; Marktstart Deutschland „Anfang 2027“, Europapremiere und deutsche Preise auf der Brussels Motor Show (8.–17.01.2027). Monat 01/2027 = Premiere, Auslieferung offen. Alle Maße und Kofferraum sind Werte der China-Version (Mona L05); electrive nennt Höhe 1,64 m. China: Akku 58,2 bzw. 71,1 kWh LFP, außerdem Range-Extender (EREV) mit 37,2 kWh; ob der REEV nach Europa kommt, ist offen. WLTP 439/521 km sind Schätzungen von CarNewsChina, nicht offiziell – daher null. Nur zwei Commons-Bilder vorhanden (China-Version).",
    "marke": "Xpeng"
   }
- ]
+ ],
+ "kauf_annahmen": {
+  "laufzeit": 48,
+  "restwert_anteil": 0.4,
+  "zins": 0.05
+ }
 }
