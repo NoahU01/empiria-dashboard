@@ -1,5 +1,5 @@
 {
- "stand": "02.12.2026",
+ "stand": "13.12.2026",
  "angebote_km": 10000,
  "annahmen": {
   "km_jahr": 7500,
@@ -150,7 +150,7 @@
      "km_jahr": 10000,
      "gewerbe": false,
      "rate_netto": null,
-     "rate_brutto": 247.0,
+     "rate_brutto": 246.32,
      "ueberfuehrung_netto": null,
      "anzahlung_brutto": 6000,
      "schlussrate_brutto": 21414.9,
@@ -158,7 +158,7 @@
      "zins_eff": 0.0,
      "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
      "url": "https://www.byd.com/de/angebot-2026/atto-2",
-     "datum": "02.12.2026",
+     "datum": "13.12.2026",
      "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 2 Comfort. Kaufpreis 41990 € zzgl. Überführung, Nachlass 3.000,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 215,01 €, 46 Folgeraten à 247.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
      "variante": "ATTO 2 Comfort",
      "raten_summe": 11577.01,
@@ -168,7 +168,21 @@
     }
    ],
    "notiz": "Im Konfigurator (Stand 02.12.2026) nur noch Comfort gelistet; die Broschüre nennt zusätzlich Active und Boost (45,1 kWh, 312 km, Boost mit Sitzheizung und 360°-Kamera, Active ohne Sitzheizung). Konfigurator-Aktionspreis 25.990 € enthält BYD E-Bonus und mögliche staatliche Förderung (nur Privat). Akkuangabe laut BYD 'Batteriekapazität', netto/brutto nicht ausgewiesen. Mit 4.310 mm nur knapp länger als ein VW Golf (4.282 mm). Auf leasingmarkt.de am 02.12.2026 kein Gewerbeangebot für den ATTO 2 Elektro; 36 Monate daher offen.",
-   "marke": "BYD"
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Auto Bierschneider",
+     "ort": "Schwäbisch Gmünd",
+     "km_crailsheim": 60,
+     "zustand": "Neuwagen, 99 km",
+     "preis_brutto": 32490,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "grau",
+     "url": "https://www.autoscout24.de/angebote/byd-atto-2-atto-2-comfort-pano-led-leder-cam-elektro-grau-cat_ma16379gr77130ge11021tr479123-1811bd39-0c91-49d9-b59d-e06acbb62445",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-atto-2-dm-i",
@@ -268,27 +282,6 @@
      "laufzeit": 48,
      "km_jahr": 10000,
      "gewerbe": true,
-     "rate_netto": 268.07,
-     "rate_brutto": 319.0,
-     "ueberfuehrung_netto": null,
-     "anzahlung_brutto": 0,
-     "schlussrate_brutto": null,
-     "kaufpreis_brutto": null,
-     "zins_eff": null,
-     "anbieter": "Fischer Automobile GmbH & Co. KG (Leasing: Arval Deutschland GmbH)",
-     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13180483",
-     "datum": "02.12.2026",
-     "hinweis": "leasingmarkt.de-Inserat, Variante: ATTO 2 DM-i Boost, 0 € Anzahlung. Inserat für Privat- und Gewerbekunden; Überführungskosten 1.299,00 € laut Inserat, ohne Angabe netto/brutto, daher nicht als netto eingetragen.",
-     "variante": "ATTO 2 DM-i Boost",
-     "lieferung": "sofort",
-     "lieferung_modell": false,
-     "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13180483"
-    },
-    {
-     "art": "Leasing",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": true,
      "rate_netto": 182.18,
      "rate_brutto": null,
      "ueberfuehrung_netto": null,
@@ -298,12 +291,12 @@
      "zins_eff": null,
      "anbieter": "Arval Deutschland GmbH über teilnehmende BYD-Händler (BYD Gewerbeangebot)",
      "url": "https://www.byd.com/de/angebot-2026/atto-2-dm-i",
-     "datum": "02.12.2026",
+     "datum": "13.12.2026",
      "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: ATTO 2 DM-i Active (nicht Referenz: ohne Sitzheizung, 7,8 kWh, 40 km elektrisch). Fahrzeugpreis 19.610 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
      "variante": "ATTO 2 DM-i Active",
      "abweichend": true,
      "abweichung": "ohne Sitzheizung, 7,8 kWh, 40 km elektrisch",
-     "lieferung": "ca. 4 Monate",
+     "lieferung": "ca. 8 Wochen",
      "lieferung_modell": true,
      "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
     },
@@ -321,17 +314,59 @@
      "zins_eff": 0.0,
      "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
      "url": "https://www.byd.com/de/angebot-2026/atto-2-dm-i",
-     "datum": "02.12.2026",
+     "datum": "13.12.2026",
      "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 2 DM-i Boost. Kaufpreis 38990 € zzgl. Überführung, Nachlass 6.273,49 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 169,09 €, 46 Folgeraten à 169.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
      "variante": "ATTO 2 DM-i Boost",
      "raten_summe": 7943.09,
-     "lieferung": "ca. 4 Monate",
+     "lieferung": "ca. 8 Wochen",
      "lieferung_modell": true,
      "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 244.76,
+     "rate_brutto": 291.26,
+     "ueberfuehrung_netto": null,
+     "anzahlung_brutto": 0,
+     "anbieter": "Auto Hemmerle, Raubling (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/12548912",
+     "datum": "13.12.2026",
+     "hinweis": "Privat- und Gewerbekunden, Rate brutto angegeben, netto = brutto ÷ 1,19.",
+     "variante": "ATTO 2 DM-i Boost",
+     "lieferung": "sofort"
     }
    ],
-   "notiz": "Active (35.990 €): 7,8 kWh, 40 km elektrisch, ohne Sitzheizung, mit Rückfahrkamera. Verbrauch = elektrischer Verbrauch kombiniert; Gesamtreichweite 1.000 km. Broschüre nennt 4.330 mm Länge (Elektro-ATTO 2: 4.310 mm). Bei Riess Electric Mobility (Deutsche Leasing) gibt es den Active für Gewerbe: 36 Monate 264,46 €, 48 Monate 243,66 € netto bei 10.000 km (https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13374781).",
-   "marke": "BYD"
+   "notiz": "Active (35.990 €): 7,8 kWh, 40 km elektrisch, ohne Sitzheizung, mit Rückfahrkamera. Verbrauch = elektrischer Verbrauch kombiniert; Gesamtreichweite 1.000 km. Broschüre nennt 4.330 mm Länge (Elektro-ATTO 2: 4.310 mm). Bei Riess Electric Mobility (Deutsche Leasing) gibt es den Active für Gewerbe: 36 Monate 264,46 €, 48 Monate 243,66 € netto bei 10.000 km (https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13374781). Das Leasingangebot von Fischer Automobile (leasingmarkt 13180483) ist seit dem 13.12.2026 nicht mehr verfügbar.",
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Autohaus Tabor",
+     "ort": "Kehl",
+     "km_crailsheim": 190,
+     "zustand": "Neuwagen",
+     "preis_brutto": null,
+     "leasing": "Gewerbeleasing 298 € netto, 48 Monate",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/13407640",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Auto Hemmerle",
+     "ort": "Raubling",
+     "km_crailsheim": 260,
+     "zustand": "Neuwagen",
+     "preis_brutto": null,
+     "leasing": "Leasing 291 € brutto, 48 Monate, auch Gewerbe",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-atto_2/12548912",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-atto-3-evo",
@@ -425,32 +460,24 @@
      "lieferung": "ca. 6 Monate",
      "lieferung_modell": true,
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/atto-3-evo/"
-    },
-    {
-     "art": "3-Wege-Finanzierung",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": false,
-     "rate_netto": null,
-     "rate_brutto": 370.0,
-     "ueberfuehrung_netto": null,
-     "anzahlung_brutto": 6000,
-     "schlussrate_brutto": 20245.5,
-     "kaufpreis_brutto": 42490.0,
-     "zins_eff": 0.99,
-     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
-     "url": "https://www.byd.com/de/angebot-2026/atto-3-evo",
-     "datum": "02.12.2026",
-     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: ATTO 3 EVO Design. Kaufpreis 44990 € zzgl. Überführung, Nachlass 2.500,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 343,02 €, 46 Folgeraten à 370.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
-     "variante": "ATTO 3 EVO Design",
-     "raten_summe": 17363.02,
-     "lieferung": "ca. 6 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/atto-3-evo/"
     }
    ],
-   "notiz": "Excellence (50.990 €): Allrad, 470 km, 17,8 kWh/100 km, zusätzlich Sitzheizung hinten. Kein Gewerbeangebot auf leasingmarkt.de am 02.12.2026; 36 Monate offen.",
-   "marke": "BYD"
+   "notiz": "Excellence (50.990 €): Allrad, 470 km, 17,8 kWh/100 km, zusätzlich Sitzheizung hinten. Kein Gewerbeangebot auf leasingmarkt.de am 02.12.2026; 36 Monate offen. Die BYD-Finanzierung läuft seit Dezember 2026 über 60 Monate zu 1,99 % statt 48 Monate zu 0,99 %; ein 48-Monats-Beispiel gibt es nicht mehr (Stand 13.12.2026).",
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Auto Niedermayer",
+     "ort": "Neukirchen",
+     "km_crailsheim": 260,
+     "zustand": "Neuwagen",
+     "preis_brutto": 36995,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "grau",
+     "url": "https://www.autoscout24.de/angebote/byd-atto-3-evo-design-navi-areaview-side-el-klappe-18-z-elektro-grau-cat_ma16379gr200192-aa63d22f-c781-49bd-ab0b-add972faa73f",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-dolphin",
@@ -544,31 +571,9 @@
      "lieferung": "ca. 6 Monate",
      "lieferung_modell": true,
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/dolphin/"
-    },
-    {
-     "art": "3-Wege-Finanzierung",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": false,
-     "rate_netto": null,
-     "rate_brutto": 230.0,
-     "ueberfuehrung_netto": null,
-     "anzahlung_brutto": 6000,
-     "schlussrate_brutto": 15975.3,
-     "kaufpreis_brutto": 31530.0,
-     "zins_eff": 1.49,
-     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
-     "url": "https://www.byd.com/de/angebot-2026/dolphin",
-     "datum": "02.12.2026",
-     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: DOLPHIN Comfort. Kaufpreis 33990 € zzgl. Überführung, Nachlass 2.460,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 204,38 €, 46 Folgeraten à 230.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
-     "variante": "DOLPHIN Comfort",
-     "raten_summe": 10784.38,
-     "lieferung": "ca. 6 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/dolphin/"
     }
    ],
-   "notiz": "Mit 4.290 mm so lang wie ein VW Golf (4.282 mm), also nicht größer. Design (35.990 €) mit Panoramadach; Active/Boost 44,9 kWh ohne Sitzheizung (Broschüre). Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
+   "notiz": "Mit 4.290 mm so lang wie ein VW Golf (4.282 mm), also nicht größer. Design (35.990 €) mit Panoramadach; Active/Boost 44,9 kWh ohne Sitzheizung (Broschüre). Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt). Die BYD-Finanzierung läuft seit Dezember 2026 über 60 Monate zu 2,29 % statt 48 Monate zu 1,49 %; ein 48-Monats-Beispiel gibt es nicht mehr (Stand 13.12.2026).",
    "marke": "BYD"
   },
   {
@@ -677,8 +682,8 @@
      "zins_eff": null,
      "anbieter": "Fischer Automobile GmbH & Co. KG (Leasing: Arval Deutschland GmbH)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-dolphin/13026324",
-     "datum": "02.12.2026",
-     "hinweis": "leasingmarkt.de-Inserat, Variante: DOLPHIN G DM-i Comfort, 0 € Anzahlung. Inserat für Privat- und Gewerbekunden; Überführung 'keine Angabe'. Nächstgelegene Variante zur Referenz Boost.",
+     "datum": "13.12.2026",
+     "hinweis": "leasingmarkt.de-Inserat, Variante: DOLPHIN G DM-i Comfort, 0 € Anzahlung. Inserat für Privat- und Gewerbekunden; Überführung 'keine Angabe'. Nächstgelegene Variante zur Referenz Boost. Vorführwagen, EZ 11/2026, 6.000 km; Zulassungskosten 1.299 € laut Inserat.",
      "variante": "DOLPHIN G DM-i Comfort",
      "lieferung": "sofort",
      "lieferung_modell": false,
@@ -706,7 +711,21 @@
     }
    ],
    "notiz": "Mit 4.160 mm kürzer als ein VW Golf. Active 28.990 € (7,4 kWh, 40 km, ohne Sitzheizung), Comfort 33.490 € (360°-Kamera), Sport 34.490 €. Radstand laut Broschüre 2.610 mm (cars-data.com: 2.620 mm). Für die Referenz Boost kein Gewerbeangebot gefunden.",
-   "marke": "BYD"
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Fischer Automobile",
+     "ort": "Ursensollen",
+     "km_crailsheim": 190,
+     "zustand": "Vorführwagen, EZ 11/2026, 6.000 km",
+     "preis_brutto": null,
+     "leasing": "Gewerbeleasing 355 € netto, 48 Monate (Comfort)",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-dolphin/13026324",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-dolphin-surf",
@@ -802,32 +821,9 @@
      "lieferung": "ca. 6 Monate",
      "lieferung_modell": true,
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/dolphin-surf/"
-    },
-    {
-     "art": "3-Wege-Finanzierung",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": false,
-     "rate_netto": null,
-     "rate_brutto": 149.0,
-     "ueberfuehrung_netto": null,
-     "anzahlung_brutto": 6000,
-     "schlussrate_brutto": 10570.5,
-     "kaufpreis_brutto": 21067.0,
-     "zins_eff": 4.89,
-     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
-     "url": "https://www.byd.com/de/angebot-2026/dolphin-surf",
-     "datum": "02.12.2026",
-     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: DOLPHIN SURF Active (nicht Referenz). Kaufpreis 23490 € zzgl. Überführung, Nachlass 2.423,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 103,28 €, 46 Folgeraten à 149.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
-     "variante": "DOLPHIN SURF Active",
-     "abweichend": true,
-     "raten_summe": 6957.28,
-     "lieferung": "ca. 6 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/dolphin-surf/"
     }
    ],
-   "notiz": "Kleinwagen (3.990 mm), deutlich kleiner als ein VW Golf – erfüllt die Vorgabe nicht. Konfigurator nennt Boost/Comfort als 4-Sitzer; ein Fünfsitzer wurde im Oktober 2026 vorgestellt.",
+   "notiz": "Kleinwagen (3.990 mm), deutlich kleiner als ein VW Golf – erfüllt die Vorgabe nicht. Konfigurator nennt Boost/Comfort als 4-Sitzer; ein Fünfsitzer wurde im Oktober 2026 vorgestellt. Die BYD-Finanzierung läuft seit Dezember 2026 über 60 Monate zu 4,89 % statt 48 Monate; ein 48-Monats-Beispiel gibt es nicht mehr (Stand 13.12.2026).",
    "marke": "BYD"
   },
   {
@@ -929,7 +925,7 @@
      "km_jahr": 10000,
      "gewerbe": false,
      "rate_netto": null,
-     "rate_brutto": 299.0,
+     "rate_brutto": 298.63,
      "ueberfuehrung_netto": null,
      "anzahlung_brutto": 6000,
      "schlussrate_brutto": 25434.7,
@@ -1062,9 +1058,7 @@
      "variante": "SEAL 6 DM-i Touring Boost",
      "abweichend": true,
      "abweichung": "ohne Sitzheizung, 10,08 kWh, 54 km elektrisch",
-     "lieferung": "ca. 4 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
+     "lieferung": null
     },
     {
      "art": "3-Wege-Finanzierung",
@@ -1072,7 +1066,7 @@
      "km_jahr": 10000,
      "gewerbe": false,
      "rate_netto": null,
-     "rate_brutto": 178.0,
+     "rate_brutto": 177.27,
      "ueberfuehrung_netto": null,
      "anzahlung_brutto": 4500,
      "schlussrate_brutto": 21065.1,
@@ -1085,13 +1079,80 @@
      "variante": "SEAL 6 DM-i Touring Boost",
      "abweichend": true,
      "raten_summe": 8331.7,
-     "lieferung": "ca. 4 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
+     "lieferung": null
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 275.17,
+     "rate_brutto": 327.45,
+     "anzahlung_brutto": 0,
+     "anbieter": "Auto Hemmerle, Raubling (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/12552494",
+     "datum": "13.12.2026",
+     "hinweis": "Comfort, Privat- und Gewerbekunden, Rate brutto angegeben, netto = brutto ÷ 1,19.",
+     "variante": "Seal 6 DM-i Touring Comfort",
+     "lieferung": "sofort"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 243,
+     "anzahlung_brutto": 0,
+     "anbieter": "Allane SE (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/13445026",
+     "datum": "13.12.2026",
+     "hinweis": "Comfort, nur Gewerbekunden.",
+     "variante": "Seal 6 DM-i Touring Comfort",
+     "lieferung": "08/2027"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": true,
+     "rate_netto": 233,
+     "anzahlung_brutto": 0,
+     "anbieter": "Allane SE (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/13445026",
+     "datum": "13.12.2026",
+     "hinweis": "Comfort, nur Gewerbekunden.",
+     "variante": "Seal 6 DM-i Touring Comfort",
+     "lieferung": "08/2027"
     }
    ],
    "notiz": "Boost (42.990 €) ohne Sitzheizung und ohne Lenkradheizung, nur Rückfahrkamera, 10,08 kWh, 54 km elektrisch. Kofferraum 500 l bis Kopfstützen, 675 l bis Dach. Broschüre nennt zusätzlich Comfort Lite (nicht im Konfigurator). Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
-   "marke": "BYD"
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Auto Hemmerle",
+     "ort": "Raubling",
+     "km_crailsheim": 260,
+     "zustand": "Neuwagen",
+     "preis_brutto": null,
+     "leasing": "Leasing 327 € brutto, 48 Monate, auch Gewerbe",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_6/12552494",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Autohaus Günther",
+     "ort": "Hardheim",
+     "km_crailsheim": 90,
+     "zustand": "Neuwagen, 0 km",
+     "preis_brutto": 32750,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/byd-seal-6-seal-6-touring-dm-i-comfort-156-kw-inkl-wkr-elektro-benzin-schwarz-cat_ma16379gr202835ge11001va4145mt15926tr479066-c65fcfc5-8a7b-44ce-acdf-572f1d1bec2f",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-seal-u-dm-i",
@@ -1179,10 +1240,10 @@
      "zins_eff": null,
      "anbieter": "Allane SE, Garching (Leasinggeber)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471",
-     "datum": "02.12.2026",
+     "datum": "13.12.2026",
      "hinweis": "leasingmarkt.de-Inserat, Variante: SEAL U DM-i Comfort, 0 € Anzahlung. Nur Gewerbekunden. Verfügbar erst 07/2027. Überführung 'keine Angabe'.",
      "variante": "SEAL U DM-i Comfort",
-     "lieferung": "07/2027",
+     "lieferung": "08/2027",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471"
     },
@@ -1200,10 +1261,10 @@
      "zins_eff": null,
      "anbieter": "Allane SE, Garching (Leasinggeber)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471",
-     "datum": "02.12.2026",
+     "datum": "13.12.2026",
      "hinweis": "leasingmarkt.de-Inserat, Variante: SEAL U DM-i Comfort, 0 € Anzahlung. Nur Gewerbekunden. Verfügbar erst 07/2027. Überführung 'keine Angabe'.",
      "variante": "SEAL U DM-i Comfort",
-     "lieferung": "07/2027",
+     "lieferung": "08/2027",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/byd-seal_u/13361471"
     },
@@ -1224,9 +1285,7 @@
      "datum": "02.12.2026",
      "hinweis": "Gewerbe, netto, 0 € Sonderzahlung, gültig bis 31.12.2026. Variante: SEAL U DM-i Boost (18,3 kWh, 80 km elektrisch). Fahrzeugpreis 24.870 € netto inkl. BYD Bonus, zzgl. Auslieferungskosten (Höhe nicht genannt). Nur 48 Monate angegeben.",
      "variante": "SEAL U DM-i Boost (18",
-     "lieferung": "ca. 4 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
+     "lieferung": null
     },
     {
      "art": "3-Wege-Finanzierung",
@@ -1248,13 +1307,25 @@
      "abweichend": true,
      "abweichung": "Allrad, 51.990 €",
      "raten_summe": 10621.82,
-     "lieferung": "ca. 4 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://minrath.de/fahrzeug-angebote/byd-atto-2-dm-i-boost-privatleasing/"
+     "lieferung": null
     }
    ],
-   "notiz": "Boost 44.990 € (18,3 kWh, 80 km, ebenfalls Sitzheizung und 360°-Kamera), Design 51.990 € (Allrad, 114 km). Preise und Daten gelten für das Facelift (Broschüre 'Facelift 2027'). Zwei der drei Bilder zeigen die Version vor dem Facelift (2025), das erste das Facelift. Das günstige Allane-Angebot ist erst ab 07/2027 lieferbar.",
-   "marke": "BYD"
+   "notiz": "Boost 44.990 € (18,3 kWh, 80 km, ebenfalls Sitzheizung und 360°-Kamera), Design 51.990 € (Allrad, 114 km). Preise und Daten gelten für das Facelift (Broschüre 'Facelift 2027'). Zwei der drei Bilder zeigen die Version vor dem Facelift (2025), das erste das Facelift. Das günstige Allane-Angebot ist erst ab 08/2027 lieferbar.",
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Autohaus Lingg",
+     "ort": "Lindenberg",
+     "km_crailsheim": 200,
+     "zustand": "Neuwagen",
+     "preis_brutto": 36380,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/byd-seal-u-dm-i-comfort-facelift-360-hud-shz-pan-da-elektro-benzin-schwarz-cat_ma16379gr203316ge11345va4759mt15929tr486007-da73ba4b-3bc8-4615-8182-2b1965dd30e9",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-sealion-7",
@@ -1348,32 +1419,24 @@
      "lieferung": "ca. 6 Monate",
      "lieferung_modell": true,
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/sealion-7/"
-    },
-    {
-     "art": "3-Wege-Finanzierung",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": false,
-     "rate_netto": null,
-     "rate_brutto": 359.0,
-     "ueberfuehrung_netto": null,
-     "anzahlung_brutto": 6000,
-     "schlussrate_brutto": 26994.6,
-     "kaufpreis_brutto": 46527.0,
-     "zins_eff": 2.49,
-     "anbieter": "CA Auto Bank S.p.A. Niederlassung Deutschland (BYD Finanzierung)",
-     "url": "https://www.byd.com/de/angebot-2026/sealion-7",
-     "datum": "02.12.2026",
-     "hinweis": "Privatkunden, brutto, repräsentatives Beispiel nach § 17 PAngV. Variante: SEALION 7 Comfort. Kaufpreis 49990 € zzgl. Überführung, Nachlass 3.463,00 €, Gesamtfahrleistung 40.000 km (= 10.000 km/Jahr), 1. Rate 349,61 €, 46 Folgeraten à 359.0 €. Gültig bis 31.12.2026. Für 36 Monate kein Beispiel veröffentlicht.",
-     "variante": "SEALION 7 Comfort",
-     "raten_summe": 16863.61,
-     "lieferung": "ca. 6 Monate",
-     "lieferung_modell": true,
-     "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/byd/sealion-7/"
     }
    ],
-   "notiz": "Design AWD 55.990 €, Excellence AWD 60.990 € (91,3 kWh, 502 km). Verbrauch im Datenblatt als 199,0 Wh/km angegeben. Werte aus dem Datenblatt per Bild abgelesen (Textebene der PDF defekt). leasingmarkt.de listet am 02.12.2026 kein aktives Sealion-7-Angebot; 36 Monate offen.",
-   "marke": "BYD"
+   "notiz": "Design AWD 55.990 €, Excellence AWD 60.990 € (91,3 kWh, 502 km). Verbrauch im Datenblatt als 199,0 Wh/km angegeben. Werte aus dem Datenblatt per Bild abgelesen (Textebene der PDF defekt). leasingmarkt.de listet am 02.12.2026 kein aktives Sealion-7-Angebot; 36 Monate offen. Die BYD-Finanzierung läuft seit Dezember 2026 über 60 Monate zu 2,99 % statt 48 Monate zu 2,49 %; ein 48-Monats-Beispiel gibt es nicht mehr (Stand 13.12.2026). leasingmarkt.de listet seit Dezember 2026 vier Angebote (Excellence AWD, nur Privatkunden, ab 602,85 € brutto), kein Gewerbeangebot (Stand 13.12.2026).",
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Autozentrum Beilstein",
+     "ort": "Beilstein",
+     "km_crailsheim": 70,
+     "zustand": "Neuwagen",
+     "preis_brutto": 44290,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "weiss",
+     "url": "https://www.autoscout24.de/angebote/byd-sealion-7-sealion-7-rwd-comfort-led-navi-panodach-elektro-weiss-cat_ma16379gr201581-325d95df-805f-4ae8-b32e-9c75586410de",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-tang",
@@ -1448,7 +1511,21 @@
    ],
    "angebote": [],
    "notiz": "Nur eine Variante, Listenpreis 75.000 € – weit über 50.000 €. Kofferraum 235 l mit dritter Reihe, 940 l mit umgeklappter dritter Reihe, 1.655 l maximal. Kein BYD-Angebot und kein Gewerbeleasing auf leasingmarkt.de gefunden. Werte aus der Broschüre per Bild abgelesen (Textebene der PDF defekt).",
-   "marke": "BYD"
+   "marke": "BYD",
+   "sofort": [
+    {
+     "haendler": "Autohaus Lingg",
+     "ort": "Lindenberg",
+     "km_crailsheim": 200,
+     "zustand": "Neuwagen",
+     "preis_brutto": 56490,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/byd-tang-new-tang-ev-nl-4wd-pano-hud-21z-360-elektro-schwarz-cat_ma16379gr200196ge2231tr480023-ebe5b3bc-9280-4518-92ad-8948fac90a83",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "byd-atto-8",
@@ -1456,7 +1533,7 @@
    "variante": "Design RWD (115 kWh)",
    "antrieb": "E",
    "karosserie": "großes SUV (7-Sitzer)",
-   "verfuegbar": "angekündigt 03/2027",
+   "verfuegbar": "angekündigt 1. Quartal 2027",
    "blp_brutto": null,
    "blp_quelle": "https://www.byd.com/de/presse/byd-atto-8-paris-motor-show-2026",
    "reichweite_km": 653,
@@ -1522,7 +1599,7 @@
    "variante": "Design",
    "antrieb": "PHEV",
    "karosserie": "Pick-up (Doppelkabine)",
-   "verfuegbar": "angekündigt 02/2027",
+   "verfuegbar": "angekündigt 1. Quartal 2027",
    "blp_brutto": null,
    "blp_quelle": "https://www.byd.com/material/__EU/byd-site/de/news-de/press/2026/10.26/PR-261022_BYD-SHARK-Launch.pdf",
    "reichweite_km": 675,
@@ -1689,8 +1766,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/t03",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 18900 € (T03 – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 18900 € (T03 – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "T03",
      "abweichend": true,
      "lieferung": "ca. 5 Monate",
@@ -1731,7 +1808,33 @@
     }
    ],
    "notiz": "Kleiner als ein VW Golf (3,62 m) – erfüllt das Kriterium „größer als Golf“ nicht. CarPlay widersprüchlich: ADAC-Autotest sagt „Apple CarPlay und Android Auto sind für den T03 nicht erhältlich“, ADAC-Autokatalog (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/t03/1generation/337001/) führt Smartphone-Integration als Serie, die Leapmotor-Ausstattungsliste 12/2026 nennt kein CarPlay. Sitzheizung laut ADAC-Autotest nicht erhältlich, in der Ausstattungsliste nicht enthalten. Nur Viersitzer. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
-   "marke": "Leapmotor"
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "AMZ",
+     "ort": "Ludwigshafen",
+     "km_crailsheim": 160,
+     "zustand": "Neuwagen",
+     "preis_brutto": null,
+     "leasing": "Leasing 215 € brutto, 48 Monate, auch Gewerbe",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-t03/13341521",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Seiferlein",
+     "ort": "Dinkelsbühl",
+     "km_crailsheim": 21,
+     "zustand": "Vorführwagen, EZ 10/2026, 121 km",
+     "preis_brutto": 17990,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-t03-t03-37-3kwh-elektro-schwarz-cat_ma52000gr202793ge11019mt17250-587006cf-e477-469f-b247-f8945778afdc",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "leapmotor-b03x",
@@ -1820,8 +1923,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/b03x",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 25900 € (Look Pro – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 25900 € (Look Pro – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "Look Pro",
      "abweichend": true,
      "lieferung": "ca. 5 Monate",
@@ -1838,8 +1941,8 @@
      "anbieter": "AMZ Ludwigshafen über leasingmarkt.de (Leasinggeber Stellantis Bank SA Niederlassung Deutschland)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b03x/13368814",
      "variante": "B03X BEV 53 kWh Design Pro Max",
-     "lieferung": "03/2027",
-     "datum": "02.12.2026",
+     "lieferung": "04/2027",
+     "datum": "13.12.2026",
      "ueberfuehrung_netto": 1256.3,
      "schlusszahlung_netto": null,
      "hinweis": "leasingmarkt.de-Inserat „Leapmotor B03X BEV 53kWh Design Pro Max / NEU in Ludwigshafen“, Privat- & Gewerbekunden, 0 € Anzahlung, Leasinggeber Stellantis Bank SA Niederlassung Deutschland. Netto-Rate laut Ratentabelle des Inserats (brutto/1,19). Überführung laut Inserat 1.495,00 € inkl. MwSt. (netto durch 1,19 geteilt), Zulassung „keine Angabe“. Bruttolistenpreis laut Inserat 29.900 € (Referenz 30.400 €). Lieferung „vsl. März 2027“ – nicht bis 20.12.2026."
@@ -1854,14 +1957,14 @@
      "anbieter": "AMZ Ludwigshafen über leasingmarkt.de (Leasinggeber Stellantis Bank SA Niederlassung Deutschland)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b03x/13368814",
      "variante": "B03X BEV 53 kWh Design Pro Max",
-     "lieferung": "03/2027",
-     "datum": "02.12.2026",
+     "lieferung": "04/2027",
+     "datum": "13.12.2026",
      "ueberfuehrung_netto": 1256.3,
      "schlusszahlung_netto": null,
      "hinweis": "leasingmarkt.de-Inserat „Leapmotor B03X BEV 53kWh Design Pro Max / NEU in Ludwigshafen“, Privat- & Gewerbekunden, 0 € Anzahlung, Leasinggeber Stellantis Bank SA Niederlassung Deutschland. Netto-Rate laut Ratentabelle des Inserats (brutto/1,19). Überführung laut Inserat 1.495,00 € inkl. MwSt. (netto durch 1,19 geteilt), Zulassung „keine Angabe“. Bruttolistenpreis laut Inserat 29.900 € (Referenz 30.400 €). Lieferung „vsl. März 2027“ – nicht bis 20.12.2026."
     }
    ],
-   "notiz": "Länge 4,27 m – etwa Golf-Länge, nicht größer. Andere Variante: Look Pro 39,8 kWh, 130 kW, 25.900 €, 292 km, ohne Sitzheizung. Kofferraumwerte laut Leapmotor inkl. „Giga Box“ (Unterflurfach): 407 l bis Laderaumabdeckung, 475 l bis Dach, 1.358 l umgeklappt bis Dach. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen.",
+   "notiz": "Länge 4,27 m – etwa Golf-Länge, nicht größer. Andere Variante: Look Pro 39,8 kWh, 130 kW, 25.900 €, 292 km, ohne Sitzheizung. Kofferraumwerte laut Leapmotor inkl. „Giga Box“ (Unterflurfach): 407 l bis Laderaumabdeckung, 475 l bis Dach, 1.358 l umgeklappt bis Dach. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen. Seit Dezember 2026 gibt es wieder Gewerbe-Inserate, sofort verfügbar aber nur als Kauf oder Händlerfinanzierung bzw. bei KROPF Nürnberg (Stand 13.12.2026).",
    "marke": "Leapmotor"
   },
   {
@@ -1950,8 +2053,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/b05",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 31400 € (Look ProMax – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 31400 € (Look ProMax – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "Look ProMax",
      "abweichend": true,
      "lieferung": "ca. 5 Monate",
@@ -1959,8 +2062,22 @@
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/leapmotor/b05/"
     }
    ],
-   "notiz": "Andere Variante: Look ProMax 67,1 kWh, 31.400 €, ohne Sitzheizung. Kofferraum: 295 l bis Laderaumabdeckung, 357 l bis Dach, 803 l umgeklappt bis Abdeckung, 1.205 l bis Dach. Kofferraum kleiner als beim ID.3 (385 l). In der Broschüre steht in der Tabelle „Elektrische Reichweite 638 km“ – das ist laut ADAC der Innerorts-Wert (WLTP City 638 km); kombiniert 482 km. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen.",
-   "marke": "Leapmotor"
+   "notiz": "Andere Variante: Look ProMax 67,1 kWh, 31.400 €, ohne Sitzheizung. Kofferraum: 295 l bis Laderaumabdeckung, 357 l bis Dach, 803 l umgeklappt bis Abdeckung, 1.205 l bis Dach. Kofferraum kleiner als beim ID.3 (385 l). In der Broschüre steht in der Tabelle „Elektrische Reichweite 638 km“ – das ist laut ADAC der Innerorts-Wert (WLTP City 638 km); kombiniert 482 km. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Gewerbe-Leasing: Auf leasingmarkt.de gibt es Gewerbe-Inserate zur Referenzvariante, sie waren am 02.12.2026 aber alle als „derzeit nicht verfügbar“ markiert und sind deshalb nicht übernommen. Seit Dezember 2026 gibt es wieder Gewerbe-Inserate, sofort verfügbar aber nur als Kauf oder Händlerfinanzierung bzw. bei KROPF Nürnberg (Stand 13.12.2026).",
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "Autohaus KROPF",
+     "ort": "Nürnberg",
+     "km_crailsheim": 84,
+     "zustand": "Neuwagen, 10 km",
+     "preis_brutto": 32490,
+     "leasing": "Leasing 297 € im Monat, 48 Monate, 5.000 km, privat und gewerblich",
+     "gewerbeleasing": true,
+     "farbe": "grau",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-b05-bev-design-pro-max-acc+led+navi+pano+sd-elektro-grau-cat_ma52000gr202860-f64ead41-9789-47dd-878e-7e0a5751b655",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "leapmotor-b10",
@@ -2037,48 +2154,6 @@
    "angebote": [
     {
      "art": "Leasing",
-     "laufzeit": 36,
-     "km_jahr": 10000,
-     "gewerbe": true,
-     "rate_netto": 326.89,
-     "rate_brutto": 389,
-     "ueberfuehrung_netto": 1172.27,
-     "anzahlung_brutto": 0,
-     "schlussrate_brutto": null,
-     "kaufpreis_brutto": null,
-     "zins_eff": null,
-     "anbieter": "Autohaus Schwarzkopf GmbH via leasingmarkt.de",
-     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973",
-     "datum": "02.12.2026",
-     "hinweis": "Inserat „Leapmotor B10 BEV 67.1kWh Design Pro Max“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 35.050,00 €. Überführung laut Inserat 1395.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Nächstgelegene Variante: Design ProMax 67,1 kWh (älterer China-Bau, 434 km WLTP) statt EU-Design 68,7 kWh. Günstiger, aber ohne Sitzheizung: Allane EU-Life ProMax 68,7 kWh 281,51/252,10 € netto (36/48 Mon.), https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12777287",
-     "variante": "Design ProMax 67",
-     "lieferung": "sofort",
-     "lieferung_modell": false,
-     "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973"
-    },
-    {
-     "art": "Leasing",
-     "laufzeit": 48,
-     "km_jahr": 10000,
-     "gewerbe": true,
-     "rate_netto": 300.84,
-     "rate_brutto": 358,
-     "ueberfuehrung_netto": 1172.27,
-     "anzahlung_brutto": 0,
-     "schlussrate_brutto": null,
-     "kaufpreis_brutto": null,
-     "zins_eff": null,
-     "anbieter": "Autohaus Schwarzkopf GmbH via leasingmarkt.de",
-     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973",
-     "datum": "02.12.2026",
-     "hinweis": "Inserat „Leapmotor B10 BEV 67.1kWh Design Pro Max“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 35.050,00 €. Überführung laut Inserat 1395.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung nicht angegeben. Ohne Anzahlung. Nächstgelegene Variante: Design ProMax 67,1 kWh statt EU-Design 68,7 kWh.",
-     "variante": "Design ProMax 67",
-     "lieferung": "sofort",
-     "lieferung_modell": false,
-     "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13345973"
-    },
-    {
-     "art": "Leasing",
      "laufzeit": 48,
      "km_jahr": 10000,
      "gewerbe": false,
@@ -2091,17 +2166,73 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/b10",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (EU-Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (EU-Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "EU-Look",
      "abweichend": true,
      "lieferung": "ca. 5 Monate",
      "lieferung_modell": true,
      "lieferung_quelle": "https://e-auto-lieferzeit.de/lieferzeit/leapmotor/b10/"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 36,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 392.69,
+     "anzahlung_brutto": 0,
+     "anbieter": "AMZ Ludwigshafen (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13341624",
+     "datum": "13.12.2026",
+     "hinweis": "B10 BEV 67,1 kWh Design ProMax, nur Privatkunden, Liste 34.400 €.",
+     "variante": "B10 67,1 kWh Design ProMax",
+     "lieferung": "sofort"
+    },
+    {
+     "art": "Leasing",
+     "laufzeit": 48,
+     "km_jahr": 10000,
+     "gewerbe": false,
+     "rate_netto": null,
+     "rate_brutto": 362.0,
+     "anzahlung_brutto": 0,
+     "anbieter": "AMZ Ludwigshafen (über leasingmarkt.de)",
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/13341624",
+     "datum": "13.12.2026",
+     "hinweis": "B10 BEV 67,1 kWh Design ProMax, nur Privatkunden, Liste 34.400 €.",
+     "variante": "B10 67,1 kWh Design ProMax",
+     "lieferung": "sofort"
     }
    ],
-   "notiz": "Andere Varianten: EU-Look 33.400 € (ohne Sitzheizung), ProMax DYNAMIC designed by Irmscher 40.000 €. Leapmotor gibt den Kofferraum als Spanne an (390–490 l, umgeklappt 960–1.475 l); ADAC-Katalog nennt 490/1.475 l. Hier der untere Wert als „l“. Ältere Varianten mit 56,2/67,1 kWh (China-Bau) laufen aus; Händler bieten sie teils noch als Lagerwagen an. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
-   "marke": "Leapmotor"
+   "notiz": "Andere Varianten: EU-Look 33.400 € (ohne Sitzheizung), ProMax DYNAMIC designed by Irmscher 40.000 €. Leapmotor gibt den Kofferraum als Spanne an (390–490 l, umgeklappt 960–1.475 l); ADAC-Katalog nennt 490/1.475 l. Hier der untere Wert als „l“. Ältere Varianten mit 56,2/67,1 kWh (China-Bau) laufen aus; Händler bieten sie teils noch als Lagerwagen an. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen. Das Gewerbeleasing von Autohaus Schwarzkopf (leasingmarkt 13345973) ist seit dem 13.12.2026 nicht mehr verfügbar; Allane (12777287) liefert erst 06/2027.",
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "Staiger",
+     "ort": "Stuttgart",
+     "km_crailsheim": 100,
+     "zustand": "Neuwagen, 67,1 kWh, 100 km",
+     "preis_brutto": 34990,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-b10-67-kw-bev-design-pro-max-neu-pano+360-kamera-elektro-schwarz-cat_ma52000gr202783ge11018mt17249tr479116-8a6150a1-5055-470e-971b-a8407664de14",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Seiferlein",
+     "ort": "Dinkelsbühl",
+     "km_crailsheim": 21,
+     "zustand": "EZ 02/2026, 5.828 km, 67,1 kWh",
+     "preis_brutto": 28990,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "weiss",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-b10-design-pro-max-b10-67-1-kwh-elektro-weiss-cat_ma52000gr202783ge11018mt17249tr479116-494b1767-11dd-413c-a4cb-e2ebca10767b",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "leapmotor-b10-hybrid-ev",
@@ -2230,8 +2361,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/b10",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 33400 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "Hybrid EV Look",
      "abweichend": true,
      "lieferung": "ca. 5 Monate",
@@ -2240,7 +2371,21 @@
     }
    ],
    "notiz": "Verbrauch WLTP gewichtet 12,0 kWh + 2,4 l/100 km; bei leerer Batterie 6,1 l/100 km; Tank 50 l; DC-Laden nur 46 kW. Andere Variante: Look 33.400 € (ohne Sitzheizung). Kofferraum laut Leapmotor 305–420 l, umgeklappt 875–1.415 l; kein Frunk ausgewiesen. Bilder zeigen den B10 BEV – Karosserie gleich, Antrieb auf Fotos nicht unterscheidbar. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
-   "marke": "Leapmotor"
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "Hanser + Leiber",
+     "ort": "Ulm",
+     "km_crailsheim": 82,
+     "zustand": "Lagerwagen",
+     "preis_brutto": null,
+     "leasing": "Gewerbeleasing 278 € netto, 48 Monate",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-b10/12935872",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "leapmotor-c10",
@@ -2368,8 +2513,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/c10",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Pro Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Pro Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "Pro Look",
      "abweichend": true,
      "lieferung": "ca. 6 Monate",
@@ -2378,7 +2523,21 @@
     }
    ],
    "notiz": "Andere Varianten: Pro Look 39.100 € (ohne Sitzheizung); ProMax Design 81,9 kWh, 220 kW, 510 km, 43.400 €; ProMax AWD Design 46.400 €; DYNAMIC 50.000/53.000 €. Kofferraum: 435 l bis Abdeckung, 580 l bis Dach, 1.090 l umgeklappt bis Abdeckung, 1.600 l bis Dach. Seit 10/2026 aktualisierter C10 (ADAC-Katalog „ab 10/26“, 165 kW statt 160 kW); CarPlay laut Ausstattungsliste 12/2026 Serie – frühere C10 hatten kein natives CarPlay (CarExpert-Bericht zu Hardware-Update). Anhängelast 1.500 kg. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
-   "marke": "Leapmotor"
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "Autohaus Kurz",
+     "ort": "Rosenberg",
+     "km_crailsheim": 14,
+     "zustand": "Tageszulassung 10/2026, ProMax 220 kW, 25 km",
+     "preis_brutto": 38140,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "weiss",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-c10-design-promax-bev-81-9-kwh-navi-shz-pano-leder-elektro-weiss-cat_ma52000gr202794ge11020va2981mt13506tr479122-e2dac83e-6dc7-4767-9e85-0e0c6593f6ed",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "leapmotor-c10-hybrid-ev",
@@ -2468,7 +2627,7 @@
      "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264",
      "datum": "02.12.2026",
      "hinweis": "Inserat „Leapmotor C10 REEV Design⚡️950KM REICHWEITE *SOFORT-VERFÜGBAR*360°KAMERA+20\\\\\"ALUFELGEN*“, Privat- & Gewerbekunden, Verfügbar: Sofort, Bruttolistenpreis laut Inserat 39.900,00 €. Überführung laut Inserat 1290.00 € inkl. MwSt. (netto hier durch 1,19 geteilt), Zulassung 249 € brutto. Ohne Anzahlung. REEV Design, sofort verfügbar. Ein Gromes-Inserat ist günstiger (322,59/304,99 € netto), nennt aber keine Variante: https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/13414356",
-     "variante": "https://www",
+     "variante": "REEV Design",
      "lieferung": "sofort",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264"
@@ -2507,8 +2666,8 @@
      "zins_eff": null,
      "anbieter": "Leapmotor / Stellantis Bank (Privatleasing, Hersteller-Aktion)",
      "url": "https://www.leapmotor.net/de-de/modelle/c10",
-     "datum": "02.12.2026",
-     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt.",
+     "datum": "13.12.2026",
+     "hinweis": "Nur Privatkunden, Preise inkl. MwSt. Fahrzeugpreis 39100 € (Hybrid EV Look – nicht die Referenzvariante). Überführung und Zulassung nicht enthalten, Betrag nicht genannt. Gültig bis 31.12.2026, nur Privatkunden.",
      "variante": "Hybrid EV Look",
      "abweichend": true,
      "lieferung": "ca. 6 Monate",
@@ -2517,7 +2676,33 @@
     }
    ],
    "notiz": "Verbrauch WLTP gewichtet 16,1 kWh + 1,7 l/100 km; bei leerer Batterie 6,3 l/100 km; DC-Laden 65 kW; kein Frunk; Tank 50 l. Andere Variante: Look 39.100 € (ohne Sitzheizung). Kofferraum 390 l bis Abdeckung, 535 l bis Dach, 1.040/1.555 l umgeklappt. Bilder zeigen den C10 EREV vor der Modellpflege 10/2026. 3-Wege-Finanzierung: kein aktuelles Rechenbeispiel (Herstellerbank oder Händler) mit Schlussrate und effektivem Jahreszins gefunden; das letzte gefundene (0-%-Aktion, mydealz) lief am 30.09.2026 aus – beim Händler anfragen.",
-   "marke": "Leapmotor"
+   "marke": "Leapmotor",
+   "sofort": [
+    {
+     "haendler": "Autohaus Tönnemann",
+     "ort": "Coesfeld",
+     "km_crailsheim": 430,
+     "zustand": "Neuwagen",
+     "preis_brutto": null,
+     "leasing": "Gewerbeleasing 321 € netto, 48 Monate",
+     "gewerbeleasing": true,
+     "farbe": null,
+     "url": "https://www.leasingmarkt.de/leasing/pkw/leapmotor-c10/12357264",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Autohaus KROPF",
+     "ort": "Nürnberg",
+     "km_crailsheim": 84,
+     "zustand": "Neuwagen, 0 km",
+     "preis_brutto": 36900,
+     "leasing": "Leasing 396 € im Monat, 48 Monate, 5.000 km, privat und gewerblich",
+     "gewerbeleasing": true,
+     "farbe": "grau",
+     "url": "https://www.autoscout24.de/angebote/leapmotor-c10-reev-sofort-verfuegbar-acc+led+navi+pano+-elektro-benzin-grau-cat_ma52000gr202794ge11020va3853mt13508tr480417-95b285d2-36df-4d4d-b894-b2e7ade5b7be",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "xpeng-g6",
@@ -2635,7 +2820,33 @@
     }
    ],
    "notiz": "Weitere Varianten (Xpeng-Preisliste Stand 10/2026): RWD Long Range 47.600 € (80,8 kWh brutto, 525 km, 17,5 kWh/100 km), AWD Performance 51.600 € (510 km). Reichweite Standard Range widersprüchlich: Preisliste 10/2026 480 km (18 Zoll) bzw. 470 km (20 Zoll); Modellseite xpeng.com/de/model/g6 und ADAC-Autokatalog 455 km (ADAC: 17,3 kWh/100 km). Frunk nicht angegeben. Tech-Prämie 2.500 € brutto bei Barkauf bis 31.12.2026; 0,99-%-Finanzierung (12–48 Monate) bis 31.12.2026 bei teilnehmenden Händlern, ohne veröffentlichtes Rechenbeispiel. Keine 3-Wege-Rechnung gefunden.",
-   "marke": "Xpeng"
+   "marke": "Xpeng",
+   "sofort": [
+    {
+     "haendler": "Autohaus Tabor",
+     "ort": "Achern",
+     "km_crailsheim": 180,
+     "zustand": "Tageszulassung, AWD Performance Black Edition, 10 km",
+     "preis_brutto": 49688,
+     "leasing": "Leasing 501 € netto, 60 Monate, 10.000 km (Musterrate privat, laut Text auch Gewerbe)",
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/xpeng-g6-awd-perf-neumod-ahk-blacked-pano-uvp-11-elektro-schwarz-cat_ma51940gr201595-a16507a4-093e-4e72-86b3-821e786e1bd2",
+     "datum": "13.12.2026"
+    },
+    {
+     "haendler": "Tratega",
+     "ort": "Bruchsal",
+     "km_crailsheim": 110,
+     "zustand": "EZ 09/2026, AWD Performance, 1.610 km",
+     "preis_brutto": 45990,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/xpeng-g6-awd-performance-premiumsitze-dunkelgrau-ahk-elektro-schwarz-cat_ma51940gr201595-00e2d87f-7212-4b9a-b524-ca2420ece845",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "xpeng-l03",
@@ -2724,14 +2935,14 @@
      "anbieter": "Autohaus Moll (Deal auf sparneuwagen.de)",
      "url": "https://www.sparneuwagen.de/xpeng-l03-leasing-178204/",
      "datum": "12.10.2026",
-     "hinweis": "Privatkunden, brutto. RWD Standard Range, 48 Monate, Gesamtlaufleistung 40.000 km, effektiver Jahreszins 0,99 %, Nettodarlehensbetrag 32.035 €, Gesamtbetrag 33.042 € (37.542 € inkl. Anzahlung). Kaufpreis nicht genannt (Nettodarlehen + Anzahlung = 36.535 €, gerechnet). Lieferzeit laut Deal ca. 240 Tage. Datum = Veröffentlichung des Deals; Stand heute nicht geprüft. Keine 36-Monats-Rechnung gefunden.",
+     "hinweis": "Privatkunden, brutto. RWD Standard Range, 48 Monate, Gesamtlaufleistung 40.000 km, effektiver Jahreszins 0,99 %, Nettodarlehensbetrag 32.035 €, Gesamtbetrag 33.042 € (37.542 € inkl. Anzahlung). Kaufpreis nicht genannt (Nettodarlehen + Anzahlung = 36.535 €, gerechnet). Lieferzeit laut Deal ca. 240 Tage. Datum = Veröffentlichung des Deals; Stand heute nicht geprüft. Keine 36-Monats-Rechnung gefunden. Laut Portal ist das Angebot über 30 Tage alt, Gültigkeit beim Händler erfragen (Stand 13.12.2026).",
      "raten_summe": 14352.0,
      "lieferung": "ca. 8 Monate",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.sparneuwagen.de/xpeng-l03-leasing-178204/"
     }
    ],
-   "notiz": "Modellstart Deutschland laut ADAC 11/2026. Weitere Varianten (Preisliste Stand 10/2026): Long Range 38.600 € (71,1 kWh, 520 km), Performance AWD 41.600 €, Performance Ultra 46.600 €, PowerX Long Range (Range-Extender) 38.600 € (37,2 kWh, 215 km elektrisch, 1.017 km gesamt). Frunk 89 l nur RWD-Varianten (AWD 44 l, PowerX ohne). Kein aktuelles Gewerbe-Leasing gefunden: LeasingMarkt-Inserat 13271145 (Performance Ultra, 499 € brutto, 36 Mon., 5.000 km, Privat & Gewerbe) „derzeit nicht verfügbar“; GoLeasy am 02.12.2026: 0 Angebote. Auf Commons heißt das Modell teils „Mona L03“.",
+   "notiz": "Modellstart Deutschland laut ADAC 11/2026. Weitere Varianten (Preisliste Stand 10/2026): Long Range 38.600 € (71,1 kWh, 520 km), Performance AWD 41.600 €, Performance Ultra 46.600 €, PowerX Long Range (Range-Extender) 38.600 € (37,2 kWh, 215 km elektrisch, 1.017 km gesamt). Frunk 89 l nur RWD-Varianten (AWD 44 l, PowerX ohne). Kein aktuelles Gewerbe-Leasing gefunden: LeasingMarkt-Inserat 13271145 (Performance Ultra, 499 € brutto, 36 Mon., 5.000 km, Privat & Gewerbe) „derzeit nicht verfügbar“; GoLeasy am 02.12.2026: 0 Angebote. Auf Commons heißt das Modell teils „Mona L03“. Neubestellung laut e-auto-lieferzeit.de ca. 5 Monate (Stand 02.12.2026); sofort verfügbar war am 13.12.2026 nur ein blauer AWD Performance Ultra für 48.790 €.",
    "marke": "Xpeng"
   },
   {
@@ -2850,7 +3061,21 @@
     }
    ],
    "notiz": "Preisliste 10/2026 nennt „voraussichtliche technische Daten, vorbehaltlich Homologation“. Weitere Varianten: RWD Long Range 49.600 € (74,9 kWh, 530 km, 16,4 kWh/100 km) – passt ebenfalls unter 50.000 €; AWD Performance 53.600 €. Reichweite Standard Range mit 19-Zoll-Rädern. ADAC misst 415 l Kofferraum (bis 1.990 l, ADAC-Methode) statt 573 l VDA. Kein Frunk-Wert angegeben. Ab Long Range Sitzheizung auch hinten. Tech-Prämie 2.500 € bei Barkauf bis 31.12.2026; 0,99-%-Finanzierung ohne Rechenbeispiel.",
-   "marke": "Xpeng"
+   "marke": "Xpeng",
+   "sofort": [
+    {
+     "haendler": "Autohaus Moll",
+     "ort": "Köln",
+     "km_crailsheim": 330,
+     "zustand": "Neuwagen, RWD Long Range, 0 km",
+     "preis_brutto": 47450,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "schwarz",
+     "url": "https://www.autoscout24.de/angebote/xpeng-p7-+-rwd-long-range-hud-luftfederung-ad-niveau-panora-elektro-schwarz-cat_ma51940gr201554ge1413-7ce39eb7-ac5a-4847-82bc-c9552c437576",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "xpeng-g9",
@@ -2966,7 +3191,21 @@
     }
    ],
    "notiz": "Listenpreis über 50.000 €. Weitere Varianten: RWD Long Range 63.600 € (93,1 kWh, 585 km), AWD Performance 72.600 € (Luftfederung, Höhe 1.670 mm). ADAC misst 445 l Kofferraum (+45 l Unterboden, bis 1.605 l). Tech-Prämie 5.000 € bei Barkauf bis 31.12.2026; Premium-Paket gratis nur ab Long Range.",
-   "marke": "Xpeng"
+   "marke": "Xpeng",
+   "sofort": [
+    {
+     "haendler": "Autohaus Starke",
+     "ort": "Georgsmarienhütte",
+     "km_crailsheim": 450,
+     "zustand": "Neuwagen, RWD Standard Range mit Premiumpaket",
+     "preis_brutto": 62110,
+     "leasing": null,
+     "gewerbeleasing": false,
+     "farbe": "grau",
+     "url": "https://www.autoscout24.de/angebote/xpeng-g9-rwd-standard-range-premiumpaket-elektro-grau-cat_ma51940gr201553ge1412-90931326-398f-41f0-9bf2-59f4143ca08e",
+     "datum": "13.12.2026"
+    }
+   ]
   },
   {
    "id": "xpeng-g9l",
@@ -3130,7 +3369,7 @@
      "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267",
      "datum": "02.12.2026",
-     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto laut Beispielrechnung (exkl. MwSt.). Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen.",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto laut Beispielrechnung (exkl. MwSt.). Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen. Das Inserat nennt in den Preisdetails 1.024,71 € Überführung, in der Beispielrechnung 1.219,41 €.",
      "lieferung": "06/2027",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267"
@@ -3150,7 +3389,7 @@
      "anbieter": "Allane (Inserat auf LeasingMarkt.de)",
      "url": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267",
      "datum": "02.12.2026",
-     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto; Schlusszahlung 1.956,30 € netto, Kaufoptionspreis 29.670,59 € netto laut Beispielrechnung. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen.",
+     "hinweis": "Gewerbe, netto, 0 € Anzahlung, Variante FWD Standard Range (94,8 kWh). Rate laut Ratentabelle des Inserats („Alle Preise zzgl. MwSt.“); rate_brutto = netto × 1,19 gerechnet. Inserat: „Leasing mit Kaufoption“, Lieferung laut Inserat „Verfügbar: 06/2027“ (nicht bis 20.12.2026). 7.500 km nur „Auf Anfrage“. Überführung 1.219,41 € netto; Schlusszahlung 1.956,30 € netto, Kaufoptionspreis 29.670,59 € netto laut Beispielrechnung. Nach Rückgabe kann man wählen: Fahrzeug zurückgeben oder kaufen. Das Inserat nennt in den Preisdetails 1.024,71 € Überführung, in der Beispielrechnung 1.219,41 €.",
      "lieferung": "06/2027",
      "lieferung_modell": false,
      "lieferung_quelle": "https://www.leasingmarkt.de/leasing/pkw/xpeng-x9/13361267"

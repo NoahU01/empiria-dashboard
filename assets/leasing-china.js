@@ -45,12 +45,13 @@
   }
   function name(m) { return m.marke + " " + m.modell; }
 
-  fetch("/assets/leasing-china.json?v=202612021600").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("/assets/leasing-china.json?v=202612132130").then(function (r) { return r.json(); }).then(function (d) {
     Object.keys(d.annahmen || {}).forEach(function (k) { A[k] = d.annahmen[k]; });
     var stand = document.querySelector("[data-lc-stand]");
     if (stand) stand.textContent = "Alle in Deutschland bestellbaren Modelle der drei Marken, gemessen am ID.3. Stand " + d.stand + ". Jeder Wert mit Quelle; was nicht zu finden war, steht als „–“.";
     var unter = document.querySelector("[data-lc-preis-unter]");
     if (unter) unter.innerHTML = "Für die GmbH, ohne Sonderzahlung, " + fz(d.angebote_km || 10000) + " km im Jahr. Je Modell die gefundene Variante; groß steht, was es euch privat im Monat kostet, darunter die Kosten der GmbH und die Lieferung – fett, wenn das Auto bis zur Rückgabe des ID.3 da sein kann. Sortiert nach dem günstigsten Wert.";
+    zeichneJetzt(d);
     zeichneGroesse(d);
     zeichnePreise(d);
     zeichneModelle(d);
@@ -167,6 +168,43 @@
       "<li><b>Privatangebote</b>: Wo nur ein Leasing für Privatkunden zu finden war, ist die Rate durch 1,19 geteilt. Die 3-Wege-Finanzierungen sind die Rechenbeispiele der Herstellerbanken für Privatkunden; gerechnet ist mit dem Preis nach Nachlass. Händler geben Gewerbekunden oft andere Konditionen.</li>" +
       "<li><b>Andere Variante</b>: Gibt es zur Ausstattung mit Pflichtpunkten kein Angebot, steht das der nächsten Variante da, mit Hinweis. Die Versteuerung rechnet weiter mit dem Listenpreis der Referenzvariante.</li>" +
       "<li><b>Nicht enthalten</b>: Versicherung, Kfz-Steuer, Reparaturen, Sozialversicherung auf den geldwerten Vorteil.</li></ul></details>";
+  }
+
+
+  /* ---------- Jetzt zu haben (Daniel, 13.12.2026) ----------
+     Oben nur Modelle, die wirklich in Frage kommen: mindestens ein Auto steht sofort beim Händler (Feld „sofort“, geprüft am Stand-Datum),
+     Farbe Weiß, Schwarz oder Grau (bei Leasinginseraten ohne Farbangabe: beim Händler erfragen), Liste bis 50.000 €, keine fehlende Pflichtausstattung. */
+  var FARBE = { weiss: "weiß", schwarz: "schwarz", grau: "grau" };
+  function inFrage(m) {
+    if (!m.blp_brutto || m.blp_brutto > 50000) return [];
+    var p = m.pflicht || {};
+    if (Object.keys(PF).some(function (k) { return /^nein/i.test(p[k] || ""); })) return [];
+    return (m.sofort || []).filter(function (x) { return !x.farbe || FARBE[x.farbe]; });
+  }
+  function zeichneJetzt(d) {
+    var zJ = document.querySelector("[data-lc-jetzt]"), unter = document.querySelector("[data-lc-jetzt-unter]");
+    if (!zJ) return;
+    if (unter) unter.textContent = "Nur Modelle, von denen am " + d.stand + " mindestens ein Auto sofort beim Händler stand: in Weiß, Schwarz oder Grau, Liste bis 50.000 €, mit CarPlay, Rückfahrkamera und Sitzheizung. Zuerst die mit Gewerbeleasing. Ob das Auto noch da ist, klärt ein Anruf beim Händler.";
+    var liste = d.modelle.map(function (m) { return { m: m, s: inFrage(m) }; }).filter(function (x) { return x.s.length; });
+    liste.forEach(function (x) { x.s.sort(function (a, b) { return (b.gewerbeleasing - a.gewerbeleasing) || ((a.km_crailsheim || 999) - (b.km_crailsheim || 999)); }); x.gw = x.s.some(function (a) { return a.gewerbeleasing; }); });
+    liste.sort(function (a, b) { return (b.gw - a.gw) || (a.m.blp_brutto - b.m.blp_brutto); });
+    if (!liste.length) { zJ.innerHTML = '<p class="lf-unter">Zum Stand ' + esc(d.stand) + " ist keines der Modelle sofort zu haben.</p>"; return; }
+    zJ.innerHTML = '<div class="lf-raster lc-jetzt">' + liste.map(function (x) {
+      var m = x.m, b = (m.bilder || [])[0], au = m.aussen || {};
+      return '<article class="lf-karte">' +
+        (b ? '<a class="lf-bild lc-jetzt-bild" href="#lc-' + esc(m.id) + '" style="--lf-hg: url(&quot;' + esc(b.klein) + '&quot;)"><img src="' + esc(b.gross) + '" alt="' + esc(name(m)) + '"></a>' : '<div class="lf-leer">Keine freien Fotos gefunden</div>') +
+        '<div class="lf-text"><h3><small>' + esc(m.marke) + "</small>" + esc(m.modell) + "</h3>" +
+        '<span class="lf-antrieb' + (m.antrieb === "E" ? " lf-antrieb--e" : "") + '">' + esc(ANTRIEB[m.antrieb] || m.antrieb) + "</span></div>" +
+        '<p class="lf-notiz">' + ["Liste " + euro(m.blp_brutto), au.laenge_mm ? fz(au.laenge_mm / 1000, 2) + " m lang" : "", m.antrieb === "E" ? (m.reichweite_km ? fz(m.reichweite_km) + " km WLTP" : "") : (m.el_reichweite_km ? fz(m.el_reichweite_km) + " km elektrisch" : "")].filter(Boolean).join(" · ") + "</p>" +
+        '<ul class="lc-jetzt-liste">' + x.s.map(function (a) {
+          var art = a.gewerbeleasing ? "Gewerbeleasing" : "Kauf beim Händler";
+          var was = [a.leasing || "", a.preis_brutto ? euro(a.preis_brutto) + " brutto" : ""].filter(Boolean).join(" · ");
+          return "<li><b>" + art + "</b><span>" + esc(a.haendler) + ", " + esc(a.ort) + (a.km_crailsheim ? " (etwa " + fz(a.km_crailsheim) + " km)" : "") + "</span>" +
+            "<span>" + esc([a.zustand, a.farbe ? FARBE[a.farbe] : "Farbe erfragen"].filter(Boolean).join(" · ")) + "</span>" +
+            (was ? "<span>" + esc(was) + "</span>" : "") + (a.url ? "<span>" + LINK(a.url, "Inserat").replace(/^ /, "") + "</span>" : "") + "</li>";
+        }).join("") + "</ul>" +
+        '<p class="lc-jetzt-mehr"><a href="#lc-' + esc(m.id) + '">Maße, Preise und Ausstattung</a></p></article>';
+    }).join("") + "</div>";
   }
 
   /* ---------- Modelle ---------- */

@@ -38,6 +38,14 @@
 .lc-pf { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--linie); font-size: var(--fs-xs); font-weight: 500; color: var(--grey-70); }
 .lc-pf--ja { border-color: var(--ink); color: var(--ink); }
 .lc-pf--nein { text-decoration: line-through; color: var(--grey-50); }
+/* Jetzt zu haben */
+.lc-jetzt { margin: var(--s4) 0 var(--s3); }
+.lc-jetzt-bild { cursor: pointer; }
+.lc-jetzt-liste { margin: var(--s3) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s3); }
+.lc-jetzt-liste li { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-s); color: var(--grey-70); }
+.lc-jetzt-liste li b { color: var(--ink); font-weight: 600; }
+.lc-jetzt-mehr { margin: var(--s3) 0 0; font-size: var(--fs-s); }
+[data-lc-jetzt] + #groesse { margin-top: var(--s7); }
 @media (max-width: 760px) {
   .lc-name { position: sticky; left: 0; z-index: 1; min-width: 8rem; background: #fff; }
   .lc-ref .lc-name { background: var(--linie-leicht); }
