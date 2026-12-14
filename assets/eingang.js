@@ -1047,6 +1047,8 @@
     }
     var w = el.querySelector(".pj-waehler"); if (w) w.onchange = function () { location.hash = w.value ? "p=" + w.value : ""; };
     if (p) { tpLaden(pid, ter); steckbriefLaden(p); }
+    if (p && PJ.gezeigt !== pid) window.scrollTo(0, 0);   // Einzelprojekt beginnt immer oben (Daniel, 14.12.2026)
+    PJ.gezeigt = pid;
     el.querySelectorAll("[data-pj-alle]").forEach(function (b) { b.onclick = function () { var s = b.closest(".pj-spalte"), zu = !!s.querySelector(".pj-mehr[hidden]");
       s.querySelectorAll(".pj-mehr").forEach(function (x) { x.hidden = !zu; }); b.textContent = zu ? "Weniger zeigen" : "Alle " + s.querySelectorAll(".pj-a").length + " zeigen"; }; });
     PJ.planBereit = false; PJ.planWarte = null; PJ.zuNachWeit = false;
