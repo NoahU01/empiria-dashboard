@@ -38,7 +38,7 @@ ul.u3-methoden{grid-template-columns:repeat(3,minmax(0,1fr))}
 .zg-rechts{right:0;top:50%;transform:translateY(-50%)}
 .zg-achsname{position:absolute;z-index:1;font:600 .72rem/1.2 Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b665f}
 .zg-achsname--y{top:10px;left:calc(50% + 46px)}
-.zg-achsname--x{right:0;bottom:10px}
+.zg-achsname--x{right:10px;top:calc(50% + 24px);writing-mode:vertical-rl}
 .zg-feld{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:12px;background:#f3f1ed;text-align:center}
 .zg-feld b{font-family:var(--font-serif,Lora,serif);font-weight:700;font-size:1.08rem;line-height:1.25;color:#1a1817}
 .zg-feld span{font-size:.86rem;line-height:1.55;color:#555;text-wrap:balance}
