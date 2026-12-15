@@ -1,0 +1,58 @@
+/* Leasing Fahrzeug › ID.3 im Vergleich (15.12.2026) – ergänzt leasing-fahrzeug.css und leasing-anfragen.css */
+[data-i3-unter] { margin-top: var(--s3); }
+[data-i3-karten] { margin-top: var(--s6); }
+
+/* Karten je Wagen */
+.i3-karte .lf-text h3 { font-weight: 600; }
+.i3-chips { margin: var(--s2) 0 0; }
+.i3-leer { aspect-ratio: 16 / 10; }
+.i3-kern { margin: var(--s4) 0 0; }
+.i3-kern div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s3); padding: 6px 0; border-top: 1px solid var(--linie); }
+.i3-kern div:first-child { border-top: 0; }
+.i3-kern dt { font-size: var(--fs-s); color: var(--grey-50); }
+.i3-kern dd { margin: 0; font-size: var(--fs-s); color: var(--ink); }
+.i3-preis { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--linie); }
+.i3-rate { margin: 0; font-size: var(--fs-m); color: var(--ink); }
+.i3-rate b { font-size: var(--fs-xxl); font-weight: 700; letter-spacing: -.01em; }
+.i3-rate--offen { font-size: var(--fs-m); color: var(--grey-50); }
+.i3-rate-unter { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--grey-50); }
+.i3-besonders { margin-top: var(--s3) !important; }
+.i3-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; font-size: var(--fs-s); }
+.i3-links a { color: var(--ink); text-underline-offset: 3px; }
+
+/* Panorama-Glasdach */
+.i3-glas { max-width: 72ch; padding: var(--s5); border-radius: 14px; background: var(--linie-leicht); }
+.i3-glas p { margin: var(--s3) 0 0; font-size: var(--fs-s); color: var(--grey-70); }
+.i3-glas p.i3-glas-kern { margin: 0; font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 600; color: var(--ink); }
+
+/* Vergleichstabelle: eine Spalte je Wagen, erste Spalte bleibt beim Wischen stehen */
+.i3-scroll { margin: 0 0 var(--s3); }
+.i3-tab { min-width: 100%; }
+.i3-tab th, .i3-tab td { vertical-align: top; white-space: normal; }
+.i3-tab td { min-width: 8.5rem; padding-right: var(--s3); font-size: var(--fs-s); color: var(--grey-70); }
+.i3-tab td small { display: block; margin: 2px 0 0 !important; font-size: var(--fs-xs); font-weight: 400; color: var(--grey-50); }
+.i3-merk { position: sticky; left: 0; z-index: 1; min-width: 10rem; padding-right: var(--s4); background: var(--white); font-size: var(--fs-s); font-weight: 500; text-align: left; color: var(--ink); }
+.i3-kopf { min-width: 8.5rem; padding-bottom: var(--s3); text-align: left; font-weight: 400; }
+.i3-kopf img, .i3-kopf-leer { display: block; width: 8.5rem; height: 6.375rem; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: var(--s2); background: var(--linie-leicht); }
+.i3-kopf b { display: block; font-size: var(--fs-s); font-weight: 600; color: var(--ink); }
+.i3-kopf small { display: block; font-size: var(--fs-xs); color: var(--grey-50); }
+.i3-gruppe th { padding: var(--s5) 0 var(--s2); border-bottom: 1px solid var(--ink); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--grey-50); }
+.i3-gruppe th { position: sticky; left: 0; }
+.i3-tab tbody tr:not(.i3-gruppe) > * { padding-top: 7px; padding-bottom: 7px; border-top: 1px solid var(--linie); }
+.i3-tab tbody tr.i3-gruppe + tr > * { border-top: 0; }
+.i3-tab td.i3-best { font-weight: 700; color: var(--ink); }
+.i3-tab td.i3-ja { font-weight: 600; color: var(--ink); }
+.i3-tab td.i3-nein { color: var(--ink); }
+.i3-tab td.i3-anders { color: var(--ink); font-weight: 600; }
+.i3-tab td.i3-offen { color: var(--grey-50); }
+
+/* Bei allen gleich */
+.i3-gleich { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.i3-gleich li { padding: 4px 12px; border: 1px solid var(--linie); border-radius: 999px; font-size: var(--fs-s); color: var(--ink); }
+
+@media (max-width: 760px) {
+  .i3-merk { min-width: 7.5rem; max-width: 8.5rem; }
+  .i3-tab td, .i3-kopf { min-width: 7.5rem; }
+  .i3-kopf img, .i3-kopf-leer { width: 7rem; height: 5.25rem; }
+  .i3-kern div { grid-template-columns: 7rem minmax(0, 1fr); }
+}
