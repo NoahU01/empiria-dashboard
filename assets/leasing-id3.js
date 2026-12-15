@@ -3,7 +3,10 @@
    Daten: Tabelle leasing_anfragen (nur mit Anmeldung). Je Fahrzeug steht der Vergleich in der Spalte „vergleich“
    (Farbe, Akku, Felgen, Merkmale mit ja / nein / offen, Bilder, Quellen); Konditionen aus „angebote“.
    Kosten wie in den Angeboten: Kosten der GmbH im Monat netto (monatskosten_netto, bei 3-Wege mit Anzahlung,
-   Vorsteuer und Umsatzsteuer auf die Schlussrate bei Rückgabe). */
+   Vorsteuer und Umsatzsteuer auf die Schlussrate bei Rückgabe).
+   Daniel, 15.12.2026: Der wichtigste Betrag ist, was das Auto privat kostet. Er steht vorn, die Kosten der GmbH darunter.
+   Rechnung wie auf „Leasing Fahrzeug“ (assets/leasing-anfragen.js): privat = 50 % der Firmenkosten (Rate + Strom bei
+   7.500 km im Jahr) + Versteuerung der Privatnutzung (0,25 % vom Bruttolistenpreis, auf 100 € abgerundet, × 35 %). */
 (function () {
   "use strict";
   var db = window.empiriaDb;
@@ -16,6 +19,13 @@
   var euro = function (n) { return n == null ? null : fz(Math.round(n)) + " €"; };
   var STAND = { angebot: ["Angebot liegt vor", "gut"], rueckfrage: ["Rückfrage an dich", "neu"], antwort: ["Antwort da", "neu"],
     bestaetigt: ["Angebot angekündigt", "offen"], angefragt: ["Angefragt", "offen"], gefunden: ["Noch nicht angefragt", "offen"] };
+  var KM = 7500, A = { strom_kwh: 0.3, e_aufschlag: 1.18, anteil_privat_firmenkosten: 0.5, steuersatz: 0.35 };
+  function privatMonat(z, firma) {
+    if (firma == null || !z.blp_brutto) return null;
+    var strom = z.antrieb === "E" && z.verbrauch_kwh ? KM / 12 / 100 * z.verbrauch_kwh * A.e_aufschlag * A.strom_kwh : 0;
+    var satz = z.antrieb === "E" ? 0.0025 : z.antrieb === "PHEV" ? 0.005 : 0.01;
+    return (firma + strom) * A.anteil_privat_firmenkosten + Math.floor(z.blp_brutto / 100) * 100 * satz * A.steuersatz;
+  }
   var MERKMALE = ["Rückfahrkamera", "Totwinkel-Assistent", "Wärmepumpe", "Ganzjahresreifen", "Travel Assist", "Parklenkassistent (Park Assist)",
     "Elektrische Sitze mit Memory und Massage", "Keyless Access", "Abgedunkelte Scheiben hinten", "Ambientebeleuchtung mehrfarbig"];
 
@@ -24,7 +34,7 @@
       zK.innerHTML = '<div class="kb-hinweis"><p>Bitte einmal auf der <a href="/strategie/kontakte.html?zurueck=' + encodeURIComponent(location.pathname) + '">Kontaktseite</a> anmelden, dann erscheint hier der Vergleich.</p></div>';
       return;
     }
-    db.from("leasing_anfragen").select("id, titel, haendler, ort, stand, ez, km_stand, preis_inserat, inserat_url, bild_url, angebote, vergleich, aktualisiert_am")
+    db.from("leasing_anfragen").select("id, titel, haendler, ort, stand, ez, km_stand, preis_inserat, inserat_url, bild_url, angebote, vergleich, aktualisiert_am, antrieb, verbrauch_kwh, blp_brutto")
       .order("reihenfolge").then(function (r) {
         if (r.error) { zK.innerHTML = '<p class="la-fehler">Der Vergleich konnte nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
         var liste = (r.data || []).filter(function (z) { return z.vergleich && z.vergleich.merkmale; });
@@ -43,6 +53,7 @@
       var w = a.monatskosten_netto != null ? a.monatskosten_netto : a.rate_netto, h = a.quelle === "Händlerangebot";
       if (!b || (h && !b.h) || (h === b.h && w < b.w)) b = { w: w, h: h, a: a };
     });
+    if (b) b.p = privatMonat(z, b.w);
     return b;
   }
   function kurzname(z) { return z.ort + (z.vergleich.fahrzeug.indexOf("18737") > -1 ? " (2)" : z.vergleich.fahrzeug.indexOf("18744") > -1 ? " (1)" : ""); }
@@ -50,8 +61,8 @@
   function preis(z) { return z.vergleich.kaufpreis || z.preis_inserat; }
 
   function zeichne(liste) {
-    // Reihenfolge: mit Händlerangebot zuerst, darin nach den Kosten Leasing 48 Monate
-    var sortwert = function (z) { var a = angebot(z, "Leasing", 48); return (a && a.h ? 0 : 1e6) + (a ? a.w : 5e5); };
+    // Reihenfolge: mit Händlerangebot zuerst, darin nach den Kosten privat beim Leasing 48 Monate
+    var sortwert = function (z) { var a = angebot(z, "Leasing", 48); return (a && a.h ? 0 : 1e6) + (a ? (a.p != null ? a.p : a.w) : 5e5); };
     liste.sort(function (a, b) { return sortwert(a) - sortwert(b); });
     var mitAngebot = liste.filter(function (z) { var a = angebot(z, "Leasing", 48); return a && a.h; }).length;
     if (zU) zU.textContent = liste.length + " angefragte ID.3, davon " + mitAngebot + " mit Angebot des Händlers. Erst die Wagen, dann was sie unterscheidet, zum Schluss was bei allen gleich ist.";
@@ -75,7 +86,9 @@
         (b.length > 1 ? '<div class="lf-ansichten">' + b.map(function (u, i) { return '<button type="button" data-i3-ansicht="' + esc(u) + '" aria-pressed="' + (i === 0) + '" aria-label="Ansicht ' + (i + 1) + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" : "")
       : '<div class="lf-leer i3-leer">Kein Foto vom Ersatzwagen. Der Händler hat nur das Angebot geschickt.</div>';
     var rate = l48
-      ? '<p class="i3-rate"><b>' + euro(l48.w) + "</b> netto im Monat</p><p class=\"i3-rate-unter\">Leasing 48 Monate, " + fz(l48.a.km_jahr || 10000) + " km im Jahr" + (l48.h ? "" : ", laut Inserat") + "</p>"
+      ? (l48.p != null ? '<p class="i3-rate"><b>' + euro(l48.p) + "</b> im Monat privat</p>" : "") +
+        '<p class="i3-rate-unter">Leasing 48 Monate, ' + fz(l48.a.km_jahr || 10000) + " km im Jahr" + (l48.h ? "" : ", laut Inserat") +
+        "<br>Kosten der GmbH " + euro(l48.w) + " netto im Monat</p>"
       : '<p class="i3-rate i3-rate--offen">Noch kein Preis</p>';
     return '<article class="lf-karte i3-karte">' + bild +
       '<div class="lf-text"><h3><small>' + esc(z.haendler.replace(/ \(.*\)$/, "")) + " · " + esc(z.ort) + "</small>" + esc(v.fahrzeug) + "</h3></div>" +
@@ -132,15 +145,23 @@
     var kosten = function (art, lz) {
       return function (z) { var a = angebot(z, art, lz); if (!a) return null; return { n: a.w, t: euro(a.w), u: a.h ? "" : "laut Inserat", k: a.h ? "" : "offen" }; };
     };
+    var privat = function (art, lz) {
+      return function (z) { var a = angebot(z, art, lz); if (!a || a.p == null) return null; return { n: a.p, t: euro(a.p), u: a.h ? "" : "laut Inserat", k: a.h ? "" : "offen" }; };
+    };
     var unterschiedlich = MERKMALE.filter(function (m) {
       var w = liste.map(function (z) { return (z.vergleich.merkmale[m] || ["offen"])[0]; });
       return w.some(function (x) { return x !== w[0]; }) || w[0] !== "ja";
     });
     var gruppe = function (t) { return '<tr class="i3-gruppe"><th colspan="' + (liste.length + 1) + '">' + esc(t) + "</th></tr>"; };
-    var rumpf = gruppe("Preis") +
+    var rumpf = gruppe("Kostet euch privat im Monat") +
+      zeile("Leasing 48 Monate", liste, privat("Leasing", 48), { min: true }) +
+      zeile("Leasing 36 Monate", liste, privat("Leasing", 36), { min: true }) +
+      zeile("3-Wege 48 Monate", liste, privat("3-Wege", 48), { min: true }) +
+      gruppe("Kosten der GmbH im Monat netto") +
       zeile("Leasing 48 Monate", liste, kosten("Leasing", 48), { min: true }) +
       zeile("Leasing 36 Monate", liste, kosten("Leasing", 36), { min: true }) +
       zeile("3-Wege 48 Monate", liste, kosten("3-Wege", 48), { min: true }) +
+      gruppe("Preis") +
       zeile("Kaufpreis brutto", liste, function (z) { var p = preis(z); return p ? { n: p, t: euro(p) } : { t: "nicht genannt", k: "offen" }; }, { min: true }) +
       zeile("Neupreis (Liste)", liste, function (z) { var v = z.vergleich; return v.listenpreis ? { t: euro(v.listenpreis), u: esc(v.listenpreis_quelle) } : { t: "nicht genannt", k: "offen", u: esc(v.listenpreis_quelle || "") }; }) +
       gruppe("Fahrzeug") +
