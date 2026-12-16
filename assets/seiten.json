@@ -343,6 +343,15 @@
    "pos": 999
   },
   {
+   "datei": "leasing-id3.html",
+   "titel": "ID.3 im Vergleich – Leasing Fahrzeug",
+   "gruppe": "ohne Menü",
+   "eltern": null,
+   "kurz": "",
+   "im_diagramm": true,
+   "pos": 999
+  },
+  {
    "datei": "linkedin-antworten.html",
    "titel": "LinkedIn-Antworten",
    "gruppe": "ohne Menü",
@@ -379,5 +388,5 @@
    "pos": 999
   }
  ],
- "stand": "11.12.2026, 09:10 Uhr"
+ "stand": "16.12.2026, 06:30 Uhr"
 }
