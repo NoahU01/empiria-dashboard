@@ -1,0 +1,47 @@
+/* Leasing Fahrzeug › VW Linke (16.12.2026) – ergänzt leasing-fahrzeug.css und leasing-anfragen.css */
+[data-lk-unter] { margin-top: var(--s3); max-width: 72ch; }
+.lk-bezug { margin: var(--s4) 0 0; font-size: var(--fs-s); color: var(--grey-70); }
+.lk-bezug b { color: var(--ink); }
+[data-lk-liste] { margin-top: var(--s6); }
+
+/* Liste: ein Fahrzeug je Zeile, Rang · Fahrzeug · Privatkosten · Antrieb und Steuer */
+.lk-liste { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.lk-z { display: grid; grid-template-columns: 2.5rem minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s2) var(--s5); align-items: start; padding: var(--s4) 0; border-bottom: 1px solid var(--linie); }
+.lk-nr { font-family: var(--font-serif); font-size: var(--fs-l); font-weight: 600; color: var(--grey-50); line-height: 1.2; }
+.lk-fz h3 { margin: 0; font-size: var(--fs-m); font-weight: 600; color: var(--ink); }
+.lk-fz p { margin: 2px 0 0; font-size: var(--fs-s); color: var(--grey-70); }
+.lk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2) !important; }
+.lk-chips .la-chip { white-space: normal; }
+.lk-chip--offen { border-color: var(--ink); color: var(--ink); }
+.lk-chip--aus { color: var(--grey-50); }
+p.lk-gueltig { margin-top: 4px; font-size: var(--fs-xs); color: var(--grey-50); }
+.lk-privat { margin: 0; font-size: var(--fs-s); color: var(--ink); }
+.lk-privat b { font-size: var(--fs-xxl); font-weight: 700; letter-spacing: -.01em; }
+.lk-art { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--grey-50); }
+.lk-steuer p { margin: 0 0 2px; font-size: var(--fs-s); color: var(--grey-70); }
+.lk-steuer p:first-child { color: var(--ink); }
+.lk-steuer p.lk-angebot { font-size: var(--fs-xs); color: var(--grey-50); }
+.lk-z--abgelaufen .lk-privat b, .lk-z--abgelehnt .lk-privat b { color: var(--grey-70); }
+
+/* Alle Varianten je Fahrzeug */
+.lk-mehr { grid-column: 2 / -1; margin-top: 4px; font-size: var(--fs-s); }
+.lk-mehr summary { cursor: pointer; color: var(--grey-70); }
+.lk-mehr table { width: 100%; margin-top: var(--s2); border-collapse: collapse; }
+.lk-mehr td { padding: 5px var(--s3) 5px 0; border-top: 1px solid var(--linie); vertical-align: top; font-size: var(--fs-xs); color: var(--grey-70); }
+.lk-mehr td small { display: block; color: var(--grey-50); }
+.lk-mehr .lk-mehr-best td { font-weight: 600; color: var(--ink); }
+
+/* So ist gerechnet */
+.lk-rechnung { max-width: 80ch; margin: 0; padding-left: 1.1rem; }
+.lk-rechnung li { margin: 0 0 var(--s2); font-size: var(--fs-s); color: var(--grey-70); }
+.lk-rechnung b { color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .lk-z { grid-template-columns: 2rem minmax(0, 1.5fr) minmax(0, 1fr); }
+  .lk-steuer { grid-column: 2 / -1; }
+}
+@media (max-width: 640px) {
+  .lk-z { grid-template-columns: 1.75rem minmax(0, 1fr); gap: var(--s2) var(--s3); }
+  .lk-preis, .lk-steuer, .lk-mehr { grid-column: 2 / -1; }
+  .lk-mehr td:nth-child(3) { display: none; }
+}

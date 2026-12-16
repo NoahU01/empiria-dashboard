@@ -1,0 +1,97 @@
+/* Leasing Fahrzeug › VW Linke (Daniel, 16.12.2026): alle Angebote vom Autohaus Linke in Crailsheim als eine Liste,
+   aufsteigend sortiert nach den Kosten aus privater Sicht, je Fahrzeug die günstigste Variante.
+   Daten: Tabelle leasing_anfragen (nur mit Anmeldung), Zeilen mit art = 'linke'; „Unser ID.3 heute“ (art = 'bestand') als Bezug.
+   Rechnung wie auf „Leasing Fahrzeug“ (assets/leasing-anfragen.js):
+   - Gewerbeleasing: Firmenkosten = Rate netto + Auslieferung und Zulassung netto auf die Laufzeit verteilt + Energie (7.500 km im Jahr);
+     privat = 50 % der Firmenkosten + Versteuerung der Privatnutzung (0,25 / 0,5 / 1 % vom Bruttolistenpreis, auf 100 € abgerundet, × 35 %).
+   - Privatleasing: Rate brutto + Auslieferung und Zulassung brutto auf die Laufzeit verteilt + Energie brutto; in der GmbH bleibt nichts. */
+(function () {
+  "use strict";
+  var db = window.empiriaDb;
+  var zL = document.querySelector("[data-lk-liste]");
+  if (!db || !zL) return;
+  var zU = document.querySelector("[data-lk-unter]"), zB = document.querySelector("[data-lk-bestand]"),
+    zR = document.querySelector("[data-lk-rechnung]"), zN = document.querySelector("[data-lk-nachweis]");
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var fz = function (n) { return Number(n).toLocaleString("de-DE", { maximumFractionDigits: 0 }); };
+  var euro = function (n) { return n == null ? "–" : fz(Math.round(n)) + "\u00a0€"; };
+  var datum = function (d) { return d ? d.split("-").reverse().join(".") : ""; };
+  var KM = 7500, A = { strom_kwh: 0.3, e_aufschlag: 1.18, phev_kwh_100: 17, phev_anteil_elektrisch: 0.8, verbrenner_l_100: 7, benzin_brutto: 1.938, anteil_privat_firmenkosten: 0.5, steuersatz: 0.35 };
+  var ANTRIEB = { E: "Elektro", PHEV: "Plug-in-Hybrid", Hybrid: "Hybrid ohne Stecker", Benzin: "Benziner" };
+  var GUELTIG = { abgelaufen: ["abgelaufen", "aus"], offen: ["Gültigkeit offen", "offen"], abgelehnt: ["abgelehnt", "aus"] };
+
+  function satz(z) { return z.antrieb === "E" ? 0.0025 : z.antrieb === "PHEV" ? 0.005 : 0.01; }
+  function energie(z) {
+    var km = KM / 12 / 100;
+    if (z.antrieb === "E") return z.verbrauch_kwh ? km * z.verbrauch_kwh * A.e_aufschlag * A.strom_kwh : 0;
+    var sprit = A.benzin_brutto / 1.19;
+    if (z.antrieb === "PHEV") return km * (A.phev_anteil_elektrisch * A.phev_kwh_100 * A.strom_kwh + (1 - A.phev_anteil_elektrisch) * A.verbrenner_l_100 * sprit);
+    return km * A.verbrenner_l_100 * sprit;
+  }
+  function rechne(z, a) {
+    var lz = a.laufzeit || 36, en = energie(z);
+    if (a.privatleasing) return { privat: a.rate_brutto + (a.ueberfuehrung_brutto || 0) / lz + en * 1.19, firma: null, monat: a.rate_brutto };
+    var monat = a.monatskosten_netto != null ? a.monatskosten_netto : a.rate_netto + (a.ueberfuehrung_netto || 0) / lz;
+    var firma = monat + en, steuer = Math.floor(Number(z.blp_brutto) / 100) * 100 * satz(z) * A.steuersatz;
+    return { privat: firma * A.anteil_privat_firmenkosten + steuer, firma: firma, monat: monat, steuer: steuer };
+  }
+  function varianten(z) {
+    return (z.angebote || []).map(function (a) { return { a: a, r: rechne(z, a) }; }).sort(function (p, q) { return p.r.privat - q.r.privat; });
+  }
+  function art(a) { return (a.privatleasing ? "Privatleasing" : "Gewerbeleasing") + " · " + a.laufzeit + " Mon. · " + fz(a.km_jahr) + " km/Jahr"; }
+
+  db.auth.getSession().then(function (s) {
+    if (!s.data.session) {
+      zL.innerHTML = '<div class="kb-hinweis"><p>Bitte einmal auf der <a href="/strategie/kontakte.html?zurueck=' + encodeURIComponent(location.pathname) + '">Kontaktseite</a> anmelden, dann erscheint hier die Liste.</p></div>';
+      return;
+    }
+    db.from("leasing_anfragen").select("id, titel, modell, art, antrieb, fahrzeug_nr, blp_brutto, blp_quelle, angebote, versteuerung, verbrauch_kwh, el_reichweite_km, notiz, vergleich")
+      .in("art", ["linke", "bestand"]).order("reihenfolge").then(function (r) {
+        if (r.error) { zL.innerHTML = '<p class="la-fehler">Die Liste konnte nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
+        zeichne(r.data || []);
+      });
+  });
+
+  function zeichne(daten) {
+    var heute = daten.filter(function (z) { return z.art === "bestand"; })[0];
+    var liste = daten.filter(function (z) { return z.art === "linke"; }).map(function (z) { var v = varianten(z); return { z: z, v: v, best: v[0] }; })
+      .filter(function (x) { return x.best; }).sort(function (p, q) { return p.best.r.privat - q.best.r.privat; });
+    var aktuell = liste.filter(function (x) { return (x.z.vergleich || {}).gueltig === "offen"; }).length;
+    if (zU) zU.textContent = liste.length + " Angebote vom Autohaus Linke in Crailsheim, sortiert nach dem, was euch das Auto privat im Monat kostet. Je Fahrzeug steht die günstigste Variante. Nur " + aktuell + " davon sind nicht ausdrücklich abgelaufen: Die Lagerwagen mussten bis 15.12.2026 zugelassen sein, die Aktion lief bis Ende September.";
+    if (heute && zB) {
+      var h = rechne(heute, heute.angebote[0]);
+      zB.innerHTML = '<p class="lk-bezug">Zum Vergleich: Euer ID.3 heute kostet euch privat <b>' + euro(h.privat) + "</b> im Monat (Leasing " + euro(heute.angebote[0].rate_netto) + " netto, läuft bis 18.12.2026).</p>";
+    }
+    zL.innerHTML = '<ol class="lk-liste">' + liste.map(zeile).join("") + "</ol>";
+    zR.innerHTML = [
+      "<b>Privat im Monat beim Gewerbeleasing</b> ist die Hälfte der Firmenkosten plus die Versteuerung der Privatnutzung. Die Hälfte steht für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme. Versteuert wird mit 35 % auf 0,25 % (Elektro), 0,5 % (Plug-in-Hybrid) oder 1 % (Hybrid ohne Stecker und Benziner) vom Bruttolistenpreis.",
+      "<b>Privatleasing</b> zahlt ihr privat und brutto: Rate, Auslieferung und Zulassung verteilt auf die Laufzeit und Sprit. In der GmbH bleibt nichts, versteuert wird nichts.",
+      "<b>Firmenkosten</b> sind Rate netto plus Auslieferung (1.168,07 €) und Zulassung (100,84 €) netto, verteilt auf die Laufzeit, plus Energie bei 7.500 km im Jahr. Wo das Angebot die Auslieferung nicht beziffert, ist derselbe Betrag angenommen.",
+      "<b>Energie</b> wie auf der Seite Leasing Fahrzeug: Strom 30 Ct je kWh mit 18 % Ladeverlust, Benzin 1,94 € brutto bei 7 Litern, Plug-in-Hybride zu 80 % elektrisch.",
+      "<b>Bruttolistenpreis</b> ist der Gesamtpreis aus dem Angebot (netto) mal 1,19. Die Privatleasing-Angebote nennen denselben Betrag brutto.",
+      "<b>Nicht enthalten</b> sind Versicherung, Kfz-Steuer, Wartung und Dienstleistungspakete der VW Leasing."
+    ].map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    zN.innerHTML = "<details><summary>Quellen und Ablage</summary><ul>" + liste.map(function (x) {
+      return "<li><b>" + esc(x.z.titel) + ":</b> " + esc(x.z.notiz || "") + " Bruttolistenpreis: " + esc(x.z.blp_quelle || "") + ".</li>";
+    }).join("") + "</ul><p>" + esc(((liste[0] || {}).z || {}).vergleich ? liste[0].z.vergleich.ablage : "") + "</p></details>";
+  }
+
+  function zeile(x, i) {
+    var z = x.z, v = z.vergleich || {}, b = x.best, g = GUELTIG[v.gueltig] || [v.gueltig, "offen"];
+    var unter = [z.fahrzeug_nr && /^[A-Z]{2}\d{4}/.test(z.fahrzeug_nr) ? "Kommission " + z.fahrzeug_nr : "", v.farbe, v.ausstattung_kurz].filter(Boolean).map(esc).join(" · ");
+    var gmbh = b.a.privatleasing ? "keine Kosten in der GmbH" : "Kosten der GmbH " + euro(b.r.firma) + " netto";
+    var weitere = x.v.length > 1 ? '<details class="lk-mehr"><summary>Alle ' + x.v.length + " Varianten</summary><table><tbody>" + x.v.map(function (y, k) {
+      return "<tr" + (k === 0 ? ' class="lk-mehr-best"' : "") + "><td>" + esc(art(y.a)) + (y.a.hinweis ? "<small>" + esc(y.a.hinweis) + "</small>" : "") + "</td><td>" + euro(y.r.privat) + " privat</td><td>" +
+        (y.a.privatleasing ? euro(y.a.rate_brutto) + " brutto" : euro(y.a.rate_netto) + " netto") + "</td></tr>";
+    }).join("") + "</tbody></table></details>" : "";
+    return '<li class="lk-z lk-z--' + esc(v.gueltig) + '">' +
+      '<span class="lk-nr">' + (i + 1) + "</span>" +
+      '<div class="lk-fz"><h3>' + esc(z.titel) + "</h3><p>" + unter + "</p>" +
+        '<p class="lk-chips"><span class="la-chip lk-chip--' + esc(g[1]) + '">' + esc(g[0]) + "</span>" + (v.farbe_passt === false ? '<span class="la-chip">Farbe nicht Weiß, Schwarz oder Grau</span>' : "") + "</p>" +
+        '<p class="lk-gueltig">' + esc(v.gueltig_text || "") + "</p></div>" +
+      '<div class="lk-preis"><p class="lk-privat"><b>' + euro(b.r.privat) + '</b> im Monat privat</p><p class="lk-art">' + esc(art(b.a)) + "<br>" + gmbh + "</p></div>" +
+      '<div class="lk-steuer"><p>' + esc(ANTRIEB[z.antrieb] || z.antrieb) + (z.el_reichweite_km ? ", " + fz(z.el_reichweite_km) + " km elektrisch" : "") + "</p><p>" + esc(z.versteuerung) + " Versteuerung · Listenpreis " + euro(z.blp_brutto) + "</p>" +
+        '<p class="lk-angebot">Angebot ' + esc(b.a.angebot_nr || "") + " vom " + esc(datum(b.a.datum)) + "</p></div>" +
+      weitere + "</li>";
+  }
+})();
