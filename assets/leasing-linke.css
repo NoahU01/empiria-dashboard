@@ -54,3 +54,5 @@ p.lk-gueltig { margin-top: 4px; font-size: var(--fs-xs); color: var(--grey-50); 
 .lk-docs a:hover { border-color: var(--ink); }
 .lk-kontakt a { color: var(--ink); text-underline-offset: 2px; }
 @media (max-width: 640px) { .lk-links { grid-column: 2 / -1; } }
+.lk-recherche { margin-top: 32px; }
+.lk-recherche a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }

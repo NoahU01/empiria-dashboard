@@ -61,7 +61,9 @@
     var liste = daten.filter(function (z) { return z.art === "lager"; }).map(function (z) { var v = varianten(z); return { z: z, v: v, best: v[0] }; })
       .filter(function (x) { return x.best; }).sort(function (p, q) { return p.best.r.privat - q.best.r.privat; });
     var aktuell = liste.filter(function (x) { return (x.z.vergleich || {}).gueltig === "offen"; }).length;
-    if (zU) zU.textContent = liste.length + " Angebote für neue ID.3 Neo vom Lager, sortiert nach dem, was euch das Auto privat im Monat kostet. Alle mit 58 kWh, Sitzheizung laut Angebot, Volldach ohne Panoramadach, Rückfahrkamera und Apple CarPlay, Gewerbeleasing über 48 Monate mit 10.000 km im Jahr und ohne Anzahlung. Armlehnen an den Vordersitzen hat keiner der Neo, nur die Mittelkonsole mit Armauflage; die gebrauchten Pro Move haben sie. Aus der Liste genommen sind die Neo von Linke und Käsmann, weil ihre Angebote keine Sitzheizung ausweisen. Aufgeklappt steht je Wagen auch die Variante mit Winterrädern.";
+    if (zU) zU.textContent = (liste.length + gebraucht.length) + " Fahrzeuge, die eure Anforderungen erfüllen: Sitzheizung vorn, kein Panoramadach, 58\u00a0kWh, Rückfahrkamera, Apple CarPlay, Farbe Weiß, Schwarz oder Grau. Alle als Gewerbeleasing über 48 Monate mit 10.000 km im Jahr und ohne Anzahlung, je Block sortiert nach dem, was euch das Auto privat im Monat kostet.";
+    var zNU = document.querySelector("[data-lk-neu-unter]");
+    if (zNU) zNU.textContent = "Neuwagen mit Volldach und Sitzheizung laut Angebot. Armlehnen an den Vordersitzen hat keiner, nur die Mittelkonsole mit Armauflage. Aufgeklappt steht je Wagen auch die Variante mit Winterrädern. Nicht in der Liste sind die Neo von Linke und Käsmann, deren Angebote keine Sitzheizung ausweisen; beide haben am 22.12.2026 eine Absage bekommen.";
     if (zV) zV.innerHTML = '<ol class="lk-liste">' + gebraucht.map(zeile).join("") + "</ol>";
     if (heute && zB) {
       var h = rechne(heute, heute.angebote[0]);
@@ -70,8 +72,8 @@
     zL.innerHTML = '<ol class="lk-liste">' + liste.map(zeile).join("") + "</ol>";
     zR.innerHTML = [
       "<b>Privat im Monat beim Gewerbeleasing</b> ist die Hälfte der Firmenkosten plus die Versteuerung der Privatnutzung. Die Hälfte steht für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme. Versteuert wird mit 35 % auf 0,25 % (Elektro), 0,5 % (Plug-in-Hybrid) oder 1 % (Hybrid ohne Stecker und Benziner) vom Bruttolistenpreis.",
-      "<b>Winterräder</b> sind bei Linke, Rappold (Life) und Bierschneider im Fahrzeugpreis enthalten. Bei Käsmann und Hahn stecken sie als ReifenClever-Paket in einer eigenen Variante mit höherer Rate. Bei Rappold (Style) folgt ein Angebot vom Teiledienst.",
-      "<b>Firmenkosten</b> sind Rate netto plus Auslieferung (1.168,07 €) und Zulassung (100,84 €) netto, verteilt auf die Laufzeit, plus Energie bei 7.500 km im Jahr. Wo ein Händler eigene Beträge nennt, sind diese eingerechnet; bei Linke sind sie nicht beziffert und mit demselben Betrag angenommen.",
+      "<b>Winterräder</b> sind bei Rappold (Life) und Bierschneider Aalen im Fahrzeugpreis enthalten. Bei Hahn stecken sie als ReifenClever-Paket in einer eigenen Variante mit höherer Rate. Bei Rappold (Style) folgt ein Angebot vom Teiledienst.",
+      "<b>Firmenkosten</b> sind Rate netto plus Auslieferung (1.168,07 €) und Zulassung (100,84 €) netto, verteilt auf die Laufzeit, plus Energie bei 7.500 km im Jahr. Wo ein Händler eigene Beträge nennt, sind diese eingerechnet.",
       "<b>Energie</b> wie auf der Seite Leasing Fahrzeug: Strom 30 Ct je kWh mit 18 % Ladeverlust, Benzin 1,94 € brutto bei 7 Litern, Plug-in-Hybride zu 80 % elektrisch.",
       "<b>Bruttolistenpreis</b> wie vom Händler genannt, sonst der Gesamtpreis aus dem Angebot (netto) mal 1,19.",
       "<b>Nicht enthalten</b> sind Versicherung, Wartung (Aktion W1 für 31 € netto im Monat) und bei den Gebrauchten die Garantieverlängerung (Kempten 25 € brutto im Monat)."
