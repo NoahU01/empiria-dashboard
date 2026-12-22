@@ -46,7 +46,7 @@
       zL.innerHTML = '<div class="kb-hinweis"><p>Bitte einmal auf der <a href="/strategie/kontakte.html?zurueck=' + encodeURIComponent(location.pathname) + '">Kontaktseite</a> anmelden, dann erscheint hier die Liste.</p></div>';
       return;
     }
-    db.from("leasing_anfragen").select("id, titel, modell, art, antrieb, fahrzeug_nr, blp_brutto, blp_quelle, angebote, versteuerung, verbrauch_kwh, el_reichweite_km, notiz, vergleich, haendler, ort, fahrzeit, ez, km_stand")
+    db.from("leasing_anfragen").select("id, titel, modell, art, antrieb, fahrzeug_nr, blp_brutto, blp_quelle, angebote, versteuerung, verbrauch_kwh, el_reichweite_km, notiz, vergleich, haendler, ort, fahrzeit, ez, km_stand, bild_url")
       .in("art", ["lager", "bestand", "anfrage"]).order("reihenfolge").then(function (r) {
         if (r.error) { zL.innerHTML = '<p class="la-fehler">Die Liste konnte nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
         zeichne(r.data || []);
@@ -63,13 +63,13 @@
     var aktuell = liste.filter(function (x) { return (x.z.vergleich || {}).gueltig === "offen"; }).length;
     if (zU) zU.textContent = (liste.length + gebraucht.length) + " Fahrzeuge, die eure Anforderungen erfüllen: Sitzheizung vorn, kein Panoramadach, 58\u00a0kWh, Rückfahrkamera, Apple CarPlay, Farbe Weiß, Schwarz oder Grau. Alle als Gewerbeleasing über 48 Monate mit 10.000 km im Jahr und ohne Anzahlung, je Block sortiert nach dem, was euch das Auto privat im Monat kostet.";
     var zNU = document.querySelector("[data-lk-neu-unter]");
-    if (zNU) zNU.textContent = "Neuwagen mit Volldach und Sitzheizung laut Angebot. Armlehnen an den Vordersitzen hat keiner, nur die Mittelkonsole mit Armauflage. Aufgeklappt steht je Wagen auch die Variante mit Winterrädern. Nicht in der Liste sind die Neo von Linke und Käsmann, deren Angebote keine Sitzheizung ausweisen; beide haben am 22.12.2026 eine Absage bekommen.";
-    if (zV) zV.innerHTML = '<ol class="lk-liste">' + gebraucht.map(zeile).join("") + "</ol>";
+    if (zNU) zNU.textContent = "Neuwagen mit Volldach und Sitzheizung. Armlehnen an den Vordersitzen hat keiner, nur die Mittelkonsole mit Armauflage. Bei Käsmann steht die Sitzheizung nicht im Angebot, Herr Hoffmann hat sie am 22.12.2026 per Mail bestätigt.";
+    if (zV) zV.innerHTML = tabelle(gebraucht);
     if (heute && zB) {
       var h = rechne(heute, heute.angebote[0]);
       zB.innerHTML = '<p class="lk-bezug">Zum Vergleich: Euer ID.3 heute kostet euch privat <b>' + euro(h.privat) + "</b> im Monat (Leasing " + euro(heute.angebote[0].rate_netto) + " netto, läuft bis 18.12.2026).</p>";
     }
-    zL.innerHTML = '<ol class="lk-liste">' + liste.map(zeile).join("") + "</ol>";
+    zL.innerHTML = tabelle(liste);
     zR.innerHTML = [
       "<b>Privat im Monat beim Gewerbeleasing</b> ist die Hälfte der Firmenkosten plus die Versteuerung der Privatnutzung. Die Hälfte steht für das, was von jedem Firmen-Euro nach Körperschaft- und Kapitalertragsteuer privat ankäme. Versteuert wird mit 35 % auf 0,25 % (Elektro), 0,5 % (Plug-in-Hybrid) oder 1 % (Hybrid ohne Stecker und Benziner) vom Bruttolistenpreis.",
       "<b>Winterräder</b> sind bei Rappold (Life) und Bierschneider Aalen im Fahrzeugpreis enthalten. Bei Hahn stecken sie als ReifenClever-Paket in einer eigenen Variante mit höherer Rate. Bei Rappold (Style) folgt ein Angebot vom Teiledienst.",
@@ -83,23 +83,39 @@
     }).join("") + "</ul><p>" + esc(((liste[0] || {}).z || {}).vergleich ? liste[0].z.vergleich.ablage : "") + "</p></details>";
   }
 
-  function zeile(x, i) {
-    var z = x.z, v = z.vergleich || {}, b = x.best, g = GUELTIG[v.gueltig] || [v.gueltig, "offen"];
-    var unter = [z.haendler ? z.haendler.replace(/ \(.*\)$/, "") + ", " + z.ort + (z.fahrzeit ? " (" + z.fahrzeit + ")" : "") : "", z.art === "anfrage" ? [z.ez ? "EZ " + z.ez : "", z.km_stand ? fz(z.km_stand) + " km" : ""].filter(Boolean).join(", ") : "", v.ausstattung_kurz || v.besonders].filter(Boolean).map(esc).join(" · ");
-    var gmbh = b.a.privatleasing ? "keine Kosten in der GmbH" : "Kosten der GmbH " + euro(b.r.firma) + " netto";
-    var weitere = x.v.length > 1 ? '<details class="lk-mehr"><summary>Alle ' + x.v.length + " Varianten</summary><table><tbody>" + x.v.map(function (y, k) {
-      return "<tr" + (k === 0 ? ' class="lk-mehr-best"' : "") + "><td>" + esc(art(y.a)) + (y.a.hinweis ? "<small>" + esc(y.a.hinweis) + "</small>" : "") + "</td><td>" + euro(y.r.privat) + " privat</td><td>" +
-        (y.a.privatleasing ? euro(y.a.rate_brutto) + " brutto" : euro(y.a.rate_netto) + " netto") + "</td></tr>";
-    }).join("") + "</tbody></table></details>" : "";
-    return '<li class="lk-z lk-z--' + esc(v.gueltig) + '">' +
-      '<span class="lk-nr">' + (i + 1) + "</span>" +
-      '<div class="lk-fz"><h3>' + esc(z.titel) + "</h3><p>" + unter + "</p>" +
-        '<p class="lk-chips">' + (v.gueltig ? '<span class="la-chip lk-chip--' + esc(g[1]) + '">' + esc(g[0]) + "</span>" : '<span class="la-chip">Gebraucht</span>') + (v.farbe_passt === false ? '<span class="la-chip">Farbe nicht Weiß, Schwarz oder Grau</span>' : "") + "</p>" +
-        '<p class="lk-gueltig">' + esc(v.gueltig_text || "") + "</p></div>" +
-      '<div class="lk-preis"><p class="lk-privat"><b>' + euro(b.r.privat) + '</b> im Monat privat</p><p class="lk-art">' + esc(art(b.a)) + "<br>" + gmbh + "</p></div>" +
-      '<div class="lk-steuer"><p>' + esc(ANTRIEB[z.antrieb] || z.antrieb) + (z.el_reichweite_km ? ", " + fz(z.el_reichweite_km) + " km elektrisch" : "") + "</p><p>" + esc(z.versteuerung) + " Versteuerung · Listenpreis " + euro(z.blp_brutto) + "</p>" +
-        '<p class="lk-angebot">Angebot ' + esc(b.a.angebot_nr || "") + " vom " + esc(datum(b.a.datum)) + "</p></div>" +
-      links(z) + weitere + "</li>";
+  /* Kompakte Tabelle wie auf „Leasing Fahrzeug“ (Daniel, 22.12.2026: mehr auf einen Blick, mit Foto) */
+  function tabelle(liste) {
+    return '<div class="la-tabelle"><table class="lf-vgl la-vgl lk-tab"><thead><tr><th>Fahrzeug</th><th class="la-bildzelle"><span class="la-sr">Bild</span></th><th class="la-mehr">Händler</th><th>Privat im Monat</th><th class="la-mehr">GmbH netto</th><th class="la-mehr">Unterlagen</th></tr></thead><tbody>' +
+      liste.map(zeile).join("") + "</tbody></table></div>";
+  }
+  function reifen(x) {
+    var z = x.z, v = z.vergleich || {}, w = x.v.filter(function (y) { return /Winterr/.test(y.a.hinweis || ""); })[0];
+    if (w) return "mit Winterrädern " + euro(w.r.privat);
+    if (z.art === "anfrage") return v.reifen ? String(v.reifen).replace(/\s*\(.*\)/g, "").replace(/\s*laut Händler/g, "").replace(/, Profiltiefe offen/, "").replace(/,\s+/g, " ").trim() : "";
+    var t = v.ausstattung_kurz || "";
+    return /nicht dabei/.test(t) ? "ohne Winterräder" : /Winterräder[^;.]*dabei/.test(t) ? "Winterräder inklusive" : "";
+  }
+  function zeile(x) {
+    var z = x.z, v = z.vergleich || {}, b = x.best, k = v.kontakt || {};
+    var neu = z.art !== "anfrage";
+    var titel = z.titel.replace(/^VW /, "");
+    var info = neu ? (v.gueltig_text || "") : [z.ez ? "EZ " + z.ez : "", z.km_stand ? fz(z.km_stand) + " km" : "", v.batterie ? "Batterie " + String(v.batterie).replace(/\s*\(.*\)$/, "") : ""].filter(Boolean).join(" · ");
+    var hinweis = /Sitz- und Lenkradheizung laut Mail/.test(v.ausstattung_kurz || "") ? "Sitzheizung laut Mail vom 22.12.2026" : "";
+    var bild = z.bild_url || (v.bilder || [])[0];
+    var docs = (v.unterlagen || []).map(function (u) { return '<a href="#" class="lk-unterlage" data-datei="' + esc(u.datei) + '">' + esc(u.titel.replace(/ \d{2}\.\d{2}\.\d{4}$/, "").replace(/^Leasingangebot.*/, "Angebot").replace(/^Exposé mit Leasingangebot$/, "Angebot").replace(/^Fahrzeugdaten mit Listenpreis$/, "Fahrzeugdaten").replace(/^Winterräder Alu \(Teiledienst\)$/, "Winterräder")) + "</a>"; });
+    if (k.mail_link) docs.push('<a href="' + esc(k.mail_link) + '" target="_blank" rel="noopener">Mail ' + esc(datum(k.mail_datum).slice(0, 6)) + "\u00a0↗</a>");
+    var tel = k.telefon ? '<a href="tel:' + esc(k.telefon.replace(/[^0-9+]/g, "")) + '">' + esc(k.telefon) + "</a>" : "";
+    var name = k.name ? String(k.name).replace(/\s*\(.*\)$/, "") : "";
+    return '<tr class="lk-zeile">' +
+      "<td><b>" + esc(titel) + "</b>" + (bild ? '<img class="la-nur-mobil la-daumen" src="' + esc(bild) + '" alt="" loading="lazy">' : "") +
+        (info ? "<small>" + esc(info) + "</small>" : "") + (hinweis ? '<small class="lk-hinweis">' + esc(hinweis) + "</small>" : "") +
+        '<small class="la-nur-mobil">' + esc((z.haendler || "").replace(/ \(.*\)$/, "")) + (tel ? " · " + tel : "") + "</small>" +
+        (docs.length ? '<small class="la-nur-mobil lk-docs-klein">' + docs.join(" ") + "</small>" : "") + "</td>" +
+      '<td class="la-bildzelle">' + (bild ? '<img src="' + esc(bild) + '" alt="" loading="lazy">' : "") + "</td>" +
+      '<td class="la-mehr">' + esc((z.haendler || "").replace(/ \(.*\)$/, "")) + "<small>" + esc([z.ort, z.fahrzeit].filter(Boolean).join(" · ")) + "</small>" + (name ? "<small>" + esc(name) + (tel ? " · " + tel : "") + "</small>" : "") + "</td>" +
+      '<td><b class="lk-betrag">' + euro(b.r.privat) + "</b>" + (reifen(x) ? "<small>" + esc(reifen(x)) + "</small>" : "") + "</td>" +
+      '<td class="la-mehr">' + euro(b.r.firma) + "<small>Rate " + euro(b.a.rate_netto) + "</small><small>Liste " + euro(z.blp_brutto) + "</small></td>" +
+      '<td class="la-mehr lk-docs-spalte">' + docs.join("") + "</td></tr>";
   }
 
   /* Unterlagen (privater Speicher „unterlagen“, öffnet nur angemeldet per signiertem Link), Mail in Outlook, Ansprechpartner */

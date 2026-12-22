@@ -56,3 +56,19 @@ p.lk-gueltig { margin-top: 4px; font-size: var(--fs-xs); color: var(--grey-50); 
 @media (max-width: 640px) { .lk-links { grid-column: 2 / -1; } }
 .lk-recherche { margin-top: 32px; }
 .lk-recherche a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Kompakte Tabelle auf „ID.3 neu oder gebraucht“ (22.12.2026) */
+.lk-tab td { padding-top: 12px; padding-bottom: 12px; }
+.lk-tab td b { font-weight: 600; color: var(--ink); }
+.lk-tab .lk-betrag { font-size: var(--fs-l); font-weight: 700; }
+.lk-tab .lk-hinweis { color: var(--ink) !important; }
+.lk-docs-spalte a { display: block; font-size: var(--fs-xs); color: var(--ink); text-underline-offset: 2px; white-space: nowrap; }
+.lk-docs-spalte a + a { margin-top: 3px; }
+.lk-tab small a { color: inherit; text-underline-offset: 2px; }
+.lk-docs-klein a { margin-right: 8px; color: var(--ink) !important; }
+.lk-tab { table-layout: fixed; width: 100%; }
+.lk-tab th:nth-child(1) { width: 32%; } .lk-tab th:nth-child(2) { width: 112px; } .lk-tab th:nth-child(3) { width: 21%; }
+.lk-tab th:nth-child(4) { width: 15%; } .lk-tab th:nth-child(5) { width: 10%; } .lk-tab th:nth-child(6) { width: 11%; }
+.lk-tab td { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .lk-tab { table-layout: auto; } .lk-tab th { width: auto !important; } }
+@media (max-width: 760px) { .lk-tab .la-bildzelle { display: none; } .lk-tab td:first-child { width: 68%; } }
