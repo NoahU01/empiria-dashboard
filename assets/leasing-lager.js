@@ -61,7 +61,7 @@
     var liste = daten.filter(function (z) { return z.art === "lager"; }).map(function (z) { var v = varianten(z); return { z: z, v: v, best: v[0] }; })
       .filter(function (x) { return x.best; }).sort(function (p, q) { return p.best.r.privat - q.best.r.privat; });
     var aktuell = liste.filter(function (x) { return (x.z.vergleich || {}).gueltig === "offen"; }).length;
-    if (zU) zU.textContent = liste.length + " Angebote für neue ID.3 Neo vom Lager, sortiert nach dem, was euch das Auto privat im Monat kostet. Alle mit 58 kWh, Sitzheizung, Rückfahrkamera und Apple CarPlay, Gewerbeleasing über 48 Monate mit 10.000 km im Jahr und ohne Anzahlung. Aufgeklappt steht je Wagen auch die Variante mit Winterrädern.";
+    if (zU) zU.textContent = liste.length + " Angebote für neue ID.3 Neo vom Lager, sortiert nach dem, was euch das Auto privat im Monat kostet. Alle mit 58 kWh, Sitzheizung laut Angebot, Volldach ohne Panoramadach, Rückfahrkamera und Apple CarPlay, Gewerbeleasing über 48 Monate mit 10.000 km im Jahr und ohne Anzahlung. Armlehnen an den Vordersitzen hat keiner der Neo, nur die Mittelkonsole mit Armauflage; die gebrauchten Pro Move haben sie. Aus der Liste genommen sind die Neo von Linke und Käsmann, weil ihre Angebote keine Sitzheizung ausweisen. Aufgeklappt steht je Wagen auch die Variante mit Winterrädern.";
     if (zV) zV.innerHTML = '<ol class="lk-liste">' + gebraucht.map(zeile).join("") + "</ol>";
     if (heute && zB) {
       var h = rechne(heute, heute.angebote[0]);
