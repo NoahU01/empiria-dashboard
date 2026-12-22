@@ -46,7 +46,7 @@
       zL.innerHTML = '<div class="kb-hinweis"><p>Bitte einmal auf der <a href="/strategie/kontakte.html?zurueck=' + encodeURIComponent(location.pathname) + '">Kontaktseite</a> anmelden, dann erscheint hier die Liste.</p></div>';
       return;
     }
-    db.from("leasing_anfragen").select("id, titel, modell, art, antrieb, fahrzeug_nr, blp_brutto, blp_quelle, angebote, versteuerung, verbrauch_kwh, el_reichweite_km, notiz, vergleich, haendler, ort, fahrzeit, ez, km_stand, bild_url")
+    db.from("leasing_anfragen").select("id, titel, modell, art, antrieb, fahrzeug_nr, blp_brutto, blp_quelle, angebote, versteuerung, verbrauch_kwh, el_reichweite_km, notiz, vergleich, haendler, ort, fahrzeit, ez, km_stand, bild_url, inserat_url")
       .in("art", ["lager", "bestand", "anfrage"]).order("reihenfolge").then(function (r) {
         if (r.error) { zL.innerHTML = '<p class="la-fehler">Die Liste konnte nicht geladen werden: ' + esc(r.error.message) + "</p>"; return; }
         zeichne(r.data || []);
@@ -103,11 +103,13 @@
     var hinweis = /Sitz- und Lenkradheizung laut Mail/.test(v.ausstattung_kurz || "") ? "Sitzheizung laut Mail vom 22.12.2026" : "";
     var bild = z.bild_url || (v.bilder || [])[0];
     var docs = (v.unterlagen || []).map(function (u) { return '<a href="#" class="lk-unterlage" data-datei="' + esc(u.datei) + '">' + esc(u.titel.replace(/ \d{2}\.\d{2}\.\d{4}$/, "").replace(/^Leasingangebot.*/, "Angebot").replace(/^Exposé mit Leasingangebot$/, "Angebot").replace(/^Fahrzeugdaten mit Listenpreis$/, "Fahrzeugdaten").replace(/^Winterräder Alu \(Teiledienst\)$/, "Winterräder")) + "</a>"; });
-    if (k.mail_link) docs.push('<a href="' + esc(k.mail_link) + '" target="_blank" rel="noopener">Mail ' + esc(datum(k.mail_datum).slice(0, 6)) + "\u00a0↗</a>");
+    if (k.mail_text) docs.push('<a href="#" class="lk-mail" data-id="' + z.id + '">Mail ' + esc(datum(k.mail_datum).slice(0, 6)) + "</a>");
+    if (z.inserat_url) docs.push('<a href="' + esc(z.inserat_url) + '" target="_blank" rel="noopener">Inserat\u00a0↗</a>');
+    MAILS[z.id] = { k: k, u: v.unterlagen || [], titel: z.titel };
     var tel = k.telefon ? '<a href="tel:' + esc(k.telefon.replace(/[^0-9+]/g, "")) + '">' + esc(k.telefon) + "</a>" : "";
     var name = k.name ? String(k.name).replace(/\s*\(.*\)$/, "") : "";
     return '<tr class="lk-zeile">' +
-      "<td><b>" + esc(titel) + "</b>" + (bild ? '<img class="la-nur-mobil la-daumen" src="' + esc(bild) + '" alt="" loading="lazy">' : "") +
+      "<td><a class=\"lk-titel\" href=\"/strategie/leasing-anfrage.html?id=" + z.id + "\">" + esc(titel) + "</a>" + (bild ? '<img class="la-nur-mobil la-daumen" src="' + esc(bild) + '" alt="" loading="lazy">' : "") +
         (info ? "<small>" + esc(info) + "</small>" : "") + (hinweis ? '<small class="lk-hinweis">' + esc(hinweis) + "</small>" : "") +
         '<small class="la-nur-mobil">' + esc((z.haendler || "").replace(/ \(.*\)$/, "")) + (tel ? " · " + tel : "") + "</small>" +
         (docs.length ? '<small class="la-nur-mobil lk-docs-klein">' + docs.join(" ") + "</small>" : "") + "</td>" +
@@ -127,6 +129,24 @@
     if (!teile.length && !kontakt) return "";
     return '<div class="lk-links">' + (teile.length ? '<p class="lk-docs">' + teile.join("") + "</p>" : "") + (kontakt ? "<p>" + kontakt + "</p>" : "") + "</div>";
   }
+  /* Mail im Dashboard lesen (Text liegt in vergleich.kontakt.mail_text), ohne Anmeldung in Outlook */
+  var MAILS = {};
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".lk-mail");
+    if (!a) return;
+    ev.preventDefault();
+    var m = MAILS[a.getAttribute("data-id")]; if (!m) return;
+    var d = document.querySelector("dialog.lk-dialog");
+    if (!d) { d = document.createElement("dialog"); d.className = "lk-dialog"; document.body.appendChild(d);
+      d.addEventListener("click", function (e) { if (e.target === d || (e.target.closest && e.target.closest(".lk-zu"))) d.close(); }); }
+    var zeit = m.k.mail_zeit ? new Date(m.k.mail_zeit).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr" : datum(m.k.mail_datum);
+    d.innerHTML = '<div class="lk-dialog-in"><button type="button" class="lk-zu" aria-label="Schließen">×</button>' +
+      '<p class="lk-dialog-kopf">' + esc(m.k.mail_von || m.k.name || "") + " · " + esc(zeit) + "</p><h3>" + esc(m.k.mail_betreff || "") + "</h3>" +
+      '<div class="lk-dialog-text">' + esc(m.k.mail_text).split("\n").map(function (l) { return "<p>" + l + "</p>"; }).join("") + "</div>" +
+      (m.u.length ? '<p class="lk-docs">' + m.u.map(function (x) { return '<a href="#" class="lk-unterlage" data-datei="' + esc(x.datei) + '">' + esc(x.titel) + " (PDF)</a>"; }).join("") + "</p>" : "") +
+      "</div>";
+    d.showModal();
+  });
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest(".lk-unterlage");
     if (!a) return;

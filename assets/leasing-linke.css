@@ -72,3 +72,17 @@ p.lk-gueltig { margin-top: 4px; font-size: var(--fs-xs); color: var(--grey-50); 
 .lk-tab td { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .lk-tab { table-layout: auto; } .lk-tab th { width: auto !important; } }
 @media (max-width: 760px) { .lk-tab .la-bildzelle { display: none; } .lk-tab td:first-child { width: 68%; } }
+
+.lk-tab a.lk-titel { font-weight: 600; color: var(--ink); text-decoration: none; }
+.lk-tab a.lk-titel:hover { text-decoration: underline; text-underline-offset: 2px; }
+.lk-dialog { width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 0; border-radius: 14px; background: var(--white, #fff); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.lk-dialog::backdrop { background: rgba(26,24,23,.45); }
+.lk-dialog-in { position: relative; padding: 28px 28px 24px; }
+.lk-dialog h3 { margin: 4px 40px 16px 0; font-size: var(--fs-m, 1rem); font-weight: 600; }
+.lk-dialog-kopf { margin: 0; font-size: var(--fs-xs); color: var(--grey-50); }
+.lk-dialog-text { font-size: var(--fs-s); line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.lk-dialog .lk-docs { margin-top: 20px; }
+.lk-zu { position: absolute; top: 14px; right: 16px; width: 32px; height: 32px; border: 1px solid var(--linie); border-radius: 999px; background: transparent; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.lk-dialog-text { white-space: normal; }
+.lk-dialog-text br + br { display: none; }
+.lk-dialog-text p { margin: 0 0 8px; }
