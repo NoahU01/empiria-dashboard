@@ -19,7 +19,7 @@
   var KM = 7500, A = { strom_kwh: 0.3, e_aufschlag: 1.18, phev_kwh_100: 17, phev_anteil_elektrisch: 0.8, verbrenner_l_100: 7, benzin_brutto: 1.938, anteil_privat_firmenkosten: 0.5, steuersatz: 0.35 };
   var ANTRIEB = { E: "Elektro", PHEV: "Plug-in-Hybrid", Hybrid: "Hybrid ohne Stecker", Benzin: "Benziner" };
   var GUELTIG = { abgelaufen: ["abgelaufen", "aus"], offen: ["Angebot liegt vor", "offen"], abgelehnt: ["abgelehnt", "aus"] };
-  var GEBRAUCHT = [38, 40];
+  var GEBRAUCHT = [38, 40, 45, 44];
 
   function satz(z) { return z.antrieb === "E" ? 0.0025 : z.antrieb === "PHEV" ? 0.005 : 0.01; }
   function energie(z) {
