@@ -97,6 +97,26 @@
       '<div class="lk-preis"><p class="lk-privat"><b>' + euro(b.r.privat) + '</b> im Monat privat</p><p class="lk-art">' + esc(art(b.a)) + "<br>" + gmbh + "</p></div>" +
       '<div class="lk-steuer"><p>' + esc(ANTRIEB[z.antrieb] || z.antrieb) + (z.el_reichweite_km ? ", " + fz(z.el_reichweite_km) + " km elektrisch" : "") + "</p><p>" + esc(z.versteuerung) + " Versteuerung · Listenpreis " + euro(z.blp_brutto) + "</p>" +
         '<p class="lk-angebot">Angebot ' + esc(b.a.angebot_nr || "") + " vom " + esc(datum(b.a.datum)) + "</p></div>" +
-      weitere + "</li>";
+      links(z) + weitere + "</li>";
   }
+
+  /* Unterlagen (privater Speicher „unterlagen“, öffnet nur angemeldet per signiertem Link), Mail in Outlook, Ansprechpartner */
+  function links(z) {
+    var v = z.vergleich || {}, k = v.kontakt || {}, u = v.unterlagen || [];
+    var teile = u.map(function (x) { return '<a href="#" class="lk-unterlage" data-datei="' + esc(x.datei) + '">' + esc(x.titel) + " (PDF)</a>"; });
+    if (k.mail_link) teile.push('<a href="' + esc(k.mail_link) + '" target="_blank" rel="noopener">Mail vom ' + esc(datum(k.mail_datum)) + " in Outlook</a>");
+    var kontakt = k.name ? '<span class="lk-kontakt">' + esc(k.name) + (k.telefon ? ' · <a href="tel:' + esc(k.telefon.replace(/[^0-9+]/g, "")) + '">' + esc(k.telefon) + "</a>" : "") + (k.mail ? ' · <a href="mailto:' + esc(k.mail) + '">' + esc(k.mail) + "</a>" : "") + "</span>" : "";
+    if (!teile.length && !kontakt) return "";
+    return '<div class="lk-links">' + (teile.length ? '<p class="lk-docs">' + teile.join("") + "</p>" : "") + (kontakt ? "<p>" + kontakt + "</p>" : "") + "</div>";
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".lk-unterlage");
+    if (!a) return;
+    ev.preventDefault();
+    var fenster = window.open("", "_blank");
+    db.storage.from("unterlagen").createSignedUrl(a.getAttribute("data-datei"), 600).then(function (r) {
+      if (r.error || !r.data) { if (fenster) fenster.close(); alert("Die Unterlage ließ sich nicht öffnen."); return; }
+      if (fenster) fenster.location = r.data.signedUrl; else location.href = r.data.signedUrl;
+    });
+  });
 })();

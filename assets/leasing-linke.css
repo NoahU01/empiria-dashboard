@@ -45,3 +45,12 @@ p.lk-gueltig { margin-top: 4px; font-size: var(--fs-xs); color: var(--grey-50); 
   .lk-preis, .lk-steuer, .lk-mehr { grid-column: 2 / -1; }
   .lk-mehr td:nth-child(3) { display: none; }
 }
+
+/* Unterlagen und Kontakt je Fahrzeug (Seite ID.3 Neo vom Lager) */
+.lk-links { grid-column: 2 / -1; margin-top: 8px; }
+.lk-links p { margin: 0 0 4px; font-size: var(--fs-xs); color: var(--grey-70); }
+.lk-docs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lk-docs a { display: inline-block; padding: 3px 10px; border: 1px solid var(--linie); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.lk-docs a:hover { border-color: var(--ink); }
+.lk-kontakt a { color: var(--ink); text-underline-offset: 2px; }
+@media (max-width: 640px) { .lk-links { grid-column: 2 / -1; } }
