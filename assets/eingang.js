@@ -1448,12 +1448,15 @@
     Promise.all([
       db.from("vertriebschancen").select("*, organisationen(name), vertriebschance_personen(kontakt_id, rolle, kontakte(id, vorname, nachname, position))").in("status", ["offen", "vorschlag"]),
       db.from("eingang").select("typ, frist, quelle, qid"),
-      db.from("projekte").select("id, name, marke").eq("status", "läuft")
+      db.from("projekte").select("id, name, marke").eq("status", "läuft"),
+      db.from("vertriebschancen").select("id, titel, marke, status, ergebnis_grund, geaendert_am, organisationen(name), vertriebschance_personen(kontakt_id, kontakte(id, vorname, nachname))").in("status", ["gewonnen", "verloren", "ruht"]).order("geaendert_am", { ascending: false })
     ]).then(function (r) {
       var f = r.filter(function (x) { return x.error; })[0];
       if (f) { el.innerHTML = '<p class="e-hinweis">Vertrieb konnte nicht geladen werden: ' + esc(f.error.message) + "</p>"; return; }
       VT.l = (r[0].data || []).filter(function (c) { return c.status === "offen" || c.status === "vorschlag"; });
       E = r[1].data || []; (r[2].data || []).forEach(function (p) { P[p.id] = p; });
+      // verworfene Vorschläge des Strategen waren nie echte Chancen und gehören nicht ins Ergebnis
+      VT.zu = (r[3].data || []).filter(function (c) { return c.ergebnis_grund !== "Vorschlag von Daniel verworfen"; });
       vertriebSeite();
     });
   }
@@ -1465,6 +1468,26 @@
         '<span class="vt-schritt' + (a === "spaet" ? " vt-rot" : "") + '">' + esc(c.naechster_schritt) + (c.faellig_am ? " · " + (a === "spaet" ? "seit " : "bis ") + datum(c.faellig_am) : "") + "</span>") +
       '<span class="vt-fuss">' + (VT.marke === "alle" ? esc(c.marke) + " · " : "") + "seit " + (vtTage(c.seit) === 0 ? "heute" : vtTage(c.seit) + (vtTage(c.seit) === 1 ? " Tag" : " Tagen")) + " in dieser Stufe" +
       (c.stufe_vorschlag && c.stufe_vorschlag !== c.stufe ? '</span><span class="vt-vorschlag">Claude sieht: ' + esc(vtStufeName(c.stufe_vorschlag)) : "") + "</span></button></li>";
+  }
+  /* Ergebnis (Daniel, 23.12.2026): „tracken, aus welchen Vertriebsansätzen ein Projekt geworden ist, was wir gewonnen haben,
+     welches wir verloren haben, was nichts wurde.“ Abgeschlossene Chancen verlassen das Board und stehen hier. */
+  var VT_ENDE = [["gewonnen", "Gewonnen", "Auftrag erteilt, daraus ist ein Projekt geworden"],
+    ["verloren", "Verloren", "Abgesagt oder an einen Mitbewerber gegangen"],
+    ["ruht", "Nichts geworden", "Ruht oder ist ohne Auftrag ausgelaufen"]];
+  function vtErgebnis(passt) {
+    var zu = (VT.zu || []).filter(passt);
+    var tag = function (t) { return t ? t.slice(8, 10) + "." + t.slice(5, 7) + "." + t.slice(0, 4) : ""; };
+    return '<section class="vt-ergebnis"><h2>Ergebnis</h2><p class="vt-hinweis">Abgeschlossene Chancen: was ein Projekt wurde, was verloren ging und was nichts geworden ist.</p><div class="vt-erg-board">' +
+      VT_ENDE.map(function (s) {
+        var k = zu.filter(function (c) { return c.status === s[0]; });
+        return '<section class="vt-spalte"><header><h2>' + s[1] + " <span>" + k.length + '</span></h2><p>' + s[2] + "</p></header>" +
+          (k.length ? '<ul class="vt-karten">' + k.map(function (c) { var pers = vtPersonen(c);
+            return '<li><div class="vt-karte vt-karte-zu"><b>' + esc(c.titel) + "</b>" +
+              (pers.length ? '<span class="vt-firma">' + esc(pers.map(vtPName).join(", ")) + "</span>" : vtFirma(c) ? '<span class="vt-firma">' + esc(vtFirma(c)) + "</span>" : "") +
+              (c.ergebnis_grund ? '<span class="vt-schritt">' + esc(c.ergebnis_grund) + "</span>" : "") +
+              '<span class="vt-fuss">' + (VT.marke === "alle" ? esc(c.marke) + " · " : "") + "abgeschlossen am " + tag(c.geaendert_am) + "</span></div></li>"; }).join("") + "</ul>" :
+            '<p class="e-leer">Noch keine Chance.</p>') + "</section>";
+      }).join("") + "</div></section>";
   }
   function vertriebSeite() {
     zahlImMenue();
@@ -1485,7 +1508,7 @@
         return '<section class="vt-spalte"><header><h2>' + s[1] + " <span>" + k.length + '</span></h2><p>' + s[2] + "</p></header>" +
           (k.length ? '<ul class="vt-karten">' + k.map(vtKarte).join("") + "</ul>" : '<p class="e-leer">Keine Chance in dieser Stufe.</p>') + "</section>";
       }).join("") + "</div>" +
-      '<button type="button" class="e-k vt-neu" data-vt-neu>Chance anlegen</button></div></section>' +
+      '<button type="button" class="e-k vt-neu" data-vt-neu>Chance anlegen</button>' + vtErgebnis(passt) + "</div></section>" +
       '<div class="vt-schleier" hidden></div><aside class="vt-detail" hidden aria-label="Vertriebschance"></aside></div>';
     el.querySelectorAll("[data-vt-marke]").forEach(function (b) { b.onclick = function () { VT.marke = b.getAttribute("data-vt-marke"); try { localStorage.setItem("vertrieb-marke", VT.marke); } catch (x) {} vertriebSeite(); }; });
     el.querySelectorAll("[data-vt]").forEach(function (b) { b.onclick = function () { vtOeffnen(+b.getAttribute("data-vt")); }; });
@@ -1553,7 +1576,8 @@
     d.querySelectorAll("[data-vt-ende]").forEach(function (b) { b.onclick = function () { var s = b.getAttribute("data-vt-ende");
       var grund = window.prompt(s === "gewonnen" ? "Was ist beauftragt?" : s === "verloren" ? "Warum verloren?" : "Warum ruht die Chance, und bis wann?", "");
       if (grund === null) return;
-      vtSpeichern(c, { status: s, ergebnis_grund: grund || null }, grund).then(function (r) { if (!r || !r.error) { VT.l = VT.l.filter(function (x) { return x !== c; }); vtSchliessen(); vertriebSeite(); toast(c.titel + ": " + s + "."); } }); }; });
+      vtSpeichern(c, { status: s, ergebnis_grund: grund || null }, grund).then(function (r) { if (!r || !r.error) { VT.l = VT.l.filter(function (x) { return x !== c; });
+        (VT.zu = VT.zu || []).unshift(Object.assign({}, c, { status: s, ergebnis_grund: grund || null, geaendert_am: new Date().toISOString() })); vtSchliessen(); vertriebSeite(); toast(c.titel + ": " + s + "."); } }); }; });
     var kids = pers.map(function (p) { return p.kontakte.id; });
     if (!kids.length) { d.querySelector(".vt-stand-inhalt").innerHTML = '<p class="e-leer">Noch niemand zugeordnet.</p>'; return; }
     db.from("aktivitaeten").select("kontakt_id, datum, kanal, anlass, ergebnis").in("kontakt_id", kids).order("datum", { ascending: false }).limit(6).then(function (r) {
